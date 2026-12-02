@@ -7,12 +7,12 @@
      glass    the photo is a window: frost on it in winter, rain in spring, sun in summer and
               autumn (.hero-photo::before, and in spring a filter on the photo itself)
      brick    what the brick walls of the door finder and the footer wear: snow in the joints,
-              wet, light off the river, the shadow of branches (their ::after)
+              wet (their ::after), light off the river, the shadow of branches (.season-shade)
      edges    what rests on top edges and the crowns of arches: snow (winter only); in spring
               drops hang under edges and bead the painted arches
      ground   what lies along the top of the footer wall (winter's snow bank)
      moving   what site.js adds: things in the air (snow, rain, fluff) that stop under reduced
-              motion, and light and shade that drift (.season-shade) but stand still under it
+              motion, and light and shade that drift or sway (.season-shade) but stand still under it
 
    The pictures are rendered, never drawn: snow as a lit surface, drops that really bend the view,
    light gathered by waves, shadows cast by branches. They are kept in assets/img/seasons/ at twice
@@ -484,8 +484,8 @@ html:not(.js) #hero-img { display: none; } /* without JavaScript the photo is th
 /* Autumn ======================================================================================
    September to November. This is the site's own light, so its colours stay as they are. The sun
    stands low: it throws the long shadows of a tree's branches, a few last leaves still on them,
-   across the brick walls, the tiles and the headline, and they stir in the wind; and in the
-   photo, morning mist lies over the river and drifts. */
+   onto the brick walls and the tiles, and they move in the wind; and in the photo, morning mist
+   lies over the river and drifts. */
 :root[data-season="autumn"] .hero-photo::before {
   content: "";
   position: absolute;
@@ -502,46 +502,62 @@ html:not(.js) #hero-img { display: none; } /* without JavaScript the photo is th
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .season-shade.is-mist { opacity: 0.4; } }
 :root[data-theme="dark"] .season-shade.is-mist { opacity: 0.4; }
 
-/* the shadow of the branches, on the brick walls and across the tiles. It falls over everything,
-   as a shadow does, and sways a little from where the bough comes in. */
-:root[data-season="autumn"] :is(.door-finder, .site-footer, .bento)::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  background: url("../img/seasons/autumn/branches.webp") right -40px top -30px / 820px auto no-repeat;
-  mix-blend-mode: multiply;
-  opacity: 0.36;
-  transform-origin: 100% 0;
-  animation: season-bough 9s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-:root[data-season="autumn"] .site-footer::after { inset: 0 0 auto auto; width: min(100%, 980px); height: 100%; background-position: right -60px top -10px; background-size: 980px auto; opacity: 0.3; animation-duration: 11s; }
+/* the shadow of the branches, on the brick wall of the door finder, on the footer wall and on the
+   tiles. Each of them gets its own (site.js adds a .season-shade.is-bough), cut to its own shape,
+   so it only falls where there is something to fall on. The tiles share one tree: site.js tells
+   each tile where it sits in the grid (--ox, --oy) and how wide the grid is (--gw), so its shadow
+   is its own piece of one tree's shadow, and they all move together.
+   A tree is laid out in the coordinates of its group (the grid, or the wall itself): --tw is how
+   wide it is, --tr how far its limb reaches in from beyond the group's right edge, --tt where its
+   top is. --m is room around each piece for the swing, so its edge never comes into view.
+   Two trees: a near one, sharper and swinging in gusts from where its limb comes in, and a far
+   one, fainter and softer, swaying slowly on its own behind it. */
 :root[data-season="autumn"] .bento { position: relative; }
-:root[data-season="autumn"] .bento::after { z-index: 4; inset: -40px -10px auto auto; width: min(100%, 1100px); aspect-ratio: 1100 / 760; background: url("../img/seasons/autumn/branches.webp") right top / 100% 100% no-repeat; opacity: 0.15; animation-duration: 12s; animation-delay: -4s; }
-@keyframes season-bough { from { rotate: -0.7deg; } to { rotate: 0.9deg; } }
-@media (prefers-color-scheme: dark) { :root[data-season="autumn"]:not([data-theme="light"]) .bento::after { opacity: 0.3; } }
-:root[data-season="autumn"][data-theme="dark"] .bento::after { opacity: 0.3; }
-
-/* the same bough's shadow falls across the headlines (reaching out to the left, so it never widens
-   the page) */
-:root[data-season="autumn"] :is(.hero-copy, .page-head) { position: relative; }
-:root[data-season="autumn"] :is(.hero-copy, .page-head)::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  top: -90px;
-  right: 0;
-  width: 900px;
-  aspect-ratio: 1100 / 760;
-  background: url("../img/seasons/autumn/branches.webp") center / 100% 100% no-repeat;
-  -webkit-mask-image: linear-gradient(#000 45%, transparent 72%);
-  mask-image: linear-gradient(#000 45%, transparent 72%);
-  mix-blend-mode: multiply;
-  opacity: 0.17;
-  transform-origin: 100% 0;
-  animation: season-bough 10s ease-in-out -3s infinite alternate;
-  pointer-events: none;
+/* the limb itself stays beyond the right edge: what falls on the page is its twigs and last leaves */
+.season-shade.is-bough { z-index: 0; mix-blend-mode: multiply; --tw: 900px; --tr: 380px; --tt: -70px; --near: 0.5; --far: 0.36; }
+.tile > .season-shade.is-bough { z-index: 3; --tw: 980px; --tr: 480px; --tt: -60px; --near: 0.36; --far: 0.14; }
+.site-footer > .season-shade.is-bough { --tw: 1000px; --tr: 440px; --tt: -60px; }
+@media (min-width: 720px) { .tile > .season-shade.is-bough { --tw: 1300px; --tr: 420px; --tt: -80px; } }
+.season-shade.is-bough i {
+  --m: 90px;
+  --s: 1;
+  --w: calc(var(--tw) * var(--s));
+  inset: calc(-1 * var(--m));
+  background: url("../img/seasons/autumn/branches.webp") no-repeat;
+  background-size: var(--w) auto;
+  background-position: calc(var(--gw, 0px) + var(--tr) - var(--w) - var(--ox, 0px) + var(--m)) calc(var(--tt) - var(--oy, 0px) + var(--m));
+  /* where the limb comes in, about a tenth of the way down the picture */
+  transform-origin: calc(var(--gw, 0px) + var(--tr) - var(--ox, 0px) + var(--m)) calc(var(--tt) + var(--w) * 0.07 - var(--oy, 0px) + var(--m));
+  opacity: var(--near);
+  animation: season-gust 9s ease-in-out infinite;
 }
-@media (prefers-color-scheme: dark) { :root[data-season="autumn"]:not([data-theme="light"]) :is(.hero-copy, .page-head)::after { display: none; } }
-:root[data-season="autumn"][data-theme="dark"] :is(.hero-copy, .page-head)::after { display: none; }
+.season-shade.is-bough i + i {
+  --s: 1.3;
+  --tt2: calc(var(--tt) + 30px);
+  background-image: url("../img/seasons/autumn/branches-far.webp");
+  background-position: calc(var(--gw, 0px) + var(--tr) * 0.4 - var(--w) - var(--ox, 0px) + var(--m)) calc(var(--tt2) - var(--oy, 0px) + var(--m));
+  transform-origin: calc(var(--gw, 0px) + var(--tr) * 0.4 - var(--ox, 0px) + var(--m)) calc(var(--tt2) + var(--w) * 0.12 - var(--oy, 0px) + var(--m));
+  opacity: var(--far);
+  animation: season-sway-far 15s ease-in-out -6s infinite;
+}
+/* wind comes in gusts: a push, a give, a bigger push, then it lets go and the bough swings back
+   past where it rests */
+@keyframes season-gust {
+  0%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(0.9deg); }
+  18% { transform: rotate(0.35deg); }
+  30% { transform: rotate(1.9deg); }
+  38% { transform: rotate(1.15deg); }
+  47% { transform: rotate(1.6deg); }
+  61% { transform: rotate(-0.5deg); }
+  73% { transform: rotate(0.45deg); }
+  85% { transform: rotate(-0.9deg); }
+}
+@keyframes season-sway-far {
+  0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); }
+  38% { transform: rotate(-0.9deg) translate3d(-5px, 2px, 0); }
+  71% { transform: rotate(0.6deg) translate3d(4px, -2px, 0); }
+}
+/* at night the low sun is gone: only a faint shadow from the street lights */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .season-shade.is-bough { --near: 0.26; --far: 0.2; } }
+:root[data-theme="dark"] .season-shade.is-bough { --near: 0.26; --far: 0.2; }

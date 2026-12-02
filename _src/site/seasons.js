@@ -84,6 +84,30 @@ function shade(host, kind, place = (el) => host.prepend(el)) {
   return el;
 }
 
+// Autumn: the shadow of a tree's branches on a wall or a group of tiles. Each piece is cut to its
+// own tile (seasons.css), and is told where that tile sits in its group, so the pieces of a group
+// are parts of one tree's shadow. They move together, so they also rest together: when the group
+// is off the screen, not each piece on its own.
+function boughs(group, hosts) {
+  const pieces = hosts.map((host) => shade(host, 'bough'));
+  const lay = () => {
+    // the tree stands over the tiles it falls on, from the top of the first row of them
+    const top = Math.min(...hosts.map((host) => (host === group ? 0 : host.offsetTop)));
+    pieces.forEach((el, n) => {
+      const host = hosts[n];
+      // offsetLeft and offsetTop ignore transforms, so a tile sliding in doesn't move its shadow
+      const ox = host === group ? 0 : host.offsetLeft, oy = host === group ? 0 : host.offsetTop - top;
+      el.style.setProperty('--ox', `${ox}px`);
+      el.style.setProperty('--oy', `${oy}px`);
+      el.style.setProperty('--gw', `${group.offsetWidth}px`);
+    });
+  };
+  lay();
+  const fit = new ResizeObserver(lay);
+  [group, ...hosts].forEach((el) => fit.observe(el));
+  new IntersectionObserver(([e]) => pieces.forEach((el) => el.classList.toggle('is-off', !e.isIntersecting))).observe(group);
+}
+
 export function startSeasons() {
   const season = document.documentElement.dataset.season;
   // whatever moves rests while it is off the screen
@@ -94,7 +118,12 @@ export function startSeasons() {
     document.querySelectorAll('.door-finder, .site-footer').forEach((host) => watch.observe(shade(host, 'water')));
     document.querySelectorAll('.tile:not(.tile-map)').forEach((host) => watch.observe(shade(host, 'leaves')));
   }
-  if (season === 'autumn' && photo) watch.observe(shade(photo, 'mist', (el) => photo.querySelector('img').after(el)));
+  if (season === 'autumn') {
+    if (photo) watch.observe(shade(photo, 'mist', (el) => photo.querySelector('img').after(el)));
+    document.querySelectorAll('.door-finder, .site-footer').forEach((wall) => boughs(wall, [wall]));
+    const grid = document.querySelector('.bento');
+    if (grid) boughs(grid, [...grid.querySelectorAll('.tile:not(.tile-map)')]);
+  }
   const air = AIR[season];
   if (!air || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
