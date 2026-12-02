@@ -109,6 +109,10 @@ html:not(.js) #hero-img { display: none; } /* without JavaScript the photo is th
 /* the photo is a window: what is on its glass goes on its ::before, over the photo, in its shape */
 :root[data-season] .hero-photo::before { border-radius: 50% 50% var(--r-l) var(--r-l) / 30% 30% var(--r-l) var(--r-l); }
 @media (min-width: 720px) { :root[data-season] .hero-photo::before { border-radius: 50% 50% var(--r-xl) var(--r-xl) / 26% 26% var(--r-xl) var(--r-xl); } }
+/* it forms on the glass once its picture has arrived (the home page marks that), even if the photo
+   is already in, rather than appearing in one go */
+:root[data-season] .hero-photo::before { transition: opacity 1.2s ease; }
+html.js .hero-photo:not(.glass-ready)::before { opacity: 0; }
 
 /* the air: one layer per scene (the photo, the door finder, the footer, the 3D map) and, for snow
    and fluff, one behind the whole page. Every <i> is a flake, a streak of rain or a seed: it falls
@@ -561,3 +565,85 @@ html:not(.js) #hero-img { display: none; } /* without JavaScript the photo is th
 /* at night the low sun is gone: only a faint shadow from the street lights */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .season-shade.is-bough { --near: 0.26; --far: 0.2; } }
 :root[data-theme="dark"] .season-shade.is-bough { --near: 0.26; --far: 0.2; }
+
+/* Arriving ====================================================================================
+   The first moments of a page follow the season too. The same pieces come in, in the same order
+   as always (the street sign, the two lines of the headline and the photo on the home page; the
+   title on the other pages), but each season brings them in its own way:
+     winter  they settle from above out of a little blur, swaying as flakes do, and once they
+             have landed the snow settles on them; the photo's glass is fogged and clears
+     spring  they drop in, quick and light as rain; the photo is grey with the shower, then the
+             sun comes out
+     summer  they rise slowly out of a warm haze; the photo comes out of the glare of the sun
+     autumn  they drift in on the wind from the right, turning a little as leaves do, and mist
+             lifts off the photo
+   Further down, the tiles and sections come into view the same way, more quietly. Nothing moves
+   sideways further than the page's own margin, so the page never widens for a moment. The little
+   arched icon of a page title is left still: it flies in from its tile when one is tapped. All of
+   it is off when reduced motion is asked for (site.css switches every animation off then). */
+:root[data-season="winter"] { --arrive: arrive-winter; --arrive-t: 1.15s; --arrive-ease: cubic-bezier(0.22, 0.6, 0.3, 1); --arrive-photo: arrive-photo-winter; --arrive-photo-t: 1.6s; --reveal: reveal-winter; }
+:root[data-season="spring"] { --arrive: arrive-spring; --arrive-t: 0.7s; --arrive-ease: cubic-bezier(0.45, 0, 0.2, 1); --arrive-photo: arrive-photo-spring; --arrive-photo-t: 1.5s; --reveal: reveal-spring; }
+:root[data-season="summer"] { --arrive: arrive-summer; --arrive-t: 1.3s; --arrive-ease: cubic-bezier(0.2, 0.6, 0.2, 1); --arrive-photo: arrive-photo-summer; --arrive-photo-t: 1.7s; --reveal: reveal-summer; }
+:root[data-season="autumn"] { --arrive: arrive-autumn; --arrive-t: 1.35s; --arrive-ease: cubic-bezier(0.3, 0.5, 0.35, 1); --arrive-photo: arrive-photo-autumn; --arrive-photo-t: 1.8s; --reveal: reveal-autumn; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-season] :is(.hero-title > span, .tag) { animation-name: var(--arrive); animation-duration: var(--arrive-t); animation-timing-function: var(--arrive-ease); }
+  :root[data-season] .page-head .kicker > :not(.kicker-arch) { animation: var(--arrive) var(--arrive-t) var(--arrive-ease) both; }
+  :root[data-season] .page-title { animation: var(--arrive) var(--arrive-t) var(--arrive-ease) 0.08s both; }
+  :root[data-season] .hero-photo { animation-name: var(--arrive-photo); animation-duration: var(--arrive-photo-t); animation-timing-function: ease-out; }
+  @supports (animation-timeline: view()) {
+    :root[data-season] :is(.reveal, .tile, .qa, .place, .facts, .docs, .door-finder) { animation-name: var(--reveal); }
+  }
+
+  /* winter: once a thing has landed, the snow settles on it, a little after */
+  /* (pseudo-elements can't go inside :is(), so each is named on its own) */
+  :root[data-season="winter"] .masthead-bar::after { animation: snow-settle 0.9s var(--ease) 0.35s both; }
+  :root[data-season="winter"] .tag::before { animation: snow-settle 0.9s var(--ease) 0.85s both; }
+  :root[data-season="winter"] .hero-main[data-text]::after { animation: snow-settle 0.9s var(--ease) 1s both; }
+  :root[data-season="winter"] .page-title[data-text]::before { animation: snow-settle 0.9s var(--ease) 1s both; }
+  /* on the arches it gathers from the crown up */
+  :root[data-season="winter"] .symbol::after { transform-origin: 50% 75%; animation: snow-gather 1s var(--ease) 0.3s both; }
+  :root[data-season="winter"] .hero-photo::after { transform-origin: 50% 75%; animation: snow-gather 1s var(--ease) 1.05s both; }
+  :root[data-season="winter"] .page-head .kicker-arch::after { transform-origin: 50% 75%; animation: snow-gather 1s var(--ease) 0.6s both; }
+}
+
+@keyframes arrive-winter {
+  from { opacity: 0; translate: -5px -24px; filter: blur(6px); }
+  45% { opacity: 1; translate: 3px -8px; filter: blur(1.5px); }
+  75% { translate: -1px -2px; filter: blur(0); }
+}
+@keyframes arrive-photo-winter {
+  from { opacity: 0; translate: 0 14px; filter: blur(12px) brightness(1.18) saturate(0.55); }
+  35% { opacity: 1; }
+}
+@keyframes snow-settle { from { opacity: 0; translate: 0 -5px; } }
+@keyframes snow-gather { from { opacity: 0; scale: 1 0.35; } 40% { opacity: 1; } }
+@keyframes reveal-winter { from { opacity: 0; translate: 0 -18px; } }
+
+@keyframes arrive-spring { from { opacity: 0; translate: 0 -30px; scale: 1 1.05; } 55% { opacity: 1; scale: 1 1; } }
+@keyframes arrive-photo-spring {
+  from { opacity: 0; translate: 0 -10px; filter: blur(6px) brightness(0.82) saturate(0.6); }
+  40% { opacity: 1; }
+  70% { filter: blur(0) brightness(1.08) saturate(1.1); }
+}
+@keyframes reveal-spring { from { opacity: 0; translate: 0 -26px; scale: 1 1.03; } }
+
+@keyframes arrive-summer { from { opacity: 0; translate: 0 22px; filter: blur(4px); } 60% { filter: blur(0.5px); } }
+@keyframes arrive-photo-summer {
+  from { opacity: 0; translate: 0 16px; filter: brightness(1.9) saturate(0.4) contrast(0.7); }
+  30% { opacity: 1; }
+}
+@keyframes reveal-summer { from { opacity: 0; translate: 0 34px; scale: 0.985; } }
+
+/* (a turned box reaches a little further out than it is wide, so the turn counts against the margin
+   too: a tile still waiting below the screen sits at the start of its reveal all the while) */
+@keyframes arrive-autumn {
+  from { opacity: 0; translate: 10px -20px; rotate: 2.6deg; }
+  40% { opacity: 1; translate: -5px -6px; rotate: -1.2deg; }
+  72% { translate: 2px -1px; rotate: 0.4deg; }
+}
+@keyframes arrive-photo-autumn {
+  from { opacity: 0; translate: 8px 0; filter: blur(9px) contrast(0.7) brightness(1.15) saturate(0.7); }
+  35% { opacity: 1; }
+}
+@keyframes reveal-autumn { from { opacity: 0; translate: 6px -10px; rotate: 1deg; } }

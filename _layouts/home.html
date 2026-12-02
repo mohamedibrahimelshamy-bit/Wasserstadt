@@ -52,6 +52,30 @@ layout: default
           i.src = base + '1200.webp';
           i.alt = photo.alt;
           i.setAttribute('data-photo', s);
+
+          // The photo comes in only once it can be shown whole, together with the snow on its arch:
+          // until then the window waits (site.css), so it never comes in empty and paints in halfway
+          // through. What lies on its glass (frost, raindrops) is a bigger picture of its own: it forms
+          // on the glass whenever it has arrived (seasons.css). If either is slow, it comes anyway.
+          var f = i.parentNode;
+          var mark = function (name) { var done = false; return function () { if (!done) { done = true; f.classList.add(name); } }; };
+          var go = mark('is-ready'), glass = mark('glass-ready');
+          var ready = function (img) {
+            return new Promise(function (ok) {
+              if (img.complete) ok();
+              else { img.addEventListener('load', ok); img.addEventListener('error', ok); }
+            }).then(function () { return img.decode ? img.decode().catch(function () {}) : null; });
+          };
+          var pictures = function (part) {
+            var bg = getComputedStyle(f, part).backgroundImage, re = /url\("?([^")]+)"?\)/g, m, all = [];
+            while ((m = re.exec(bg))) { var pic = new Image(); pic.src = m[1]; all.push(ready(pic)); }
+            return all;
+          };
+          try {
+            Promise.all([ready(i)].concat(pictures('::after'))).then(go, go);
+            Promise.all(pictures('::before')).then(glass, glass);
+          } catch (e) { go(); glass(); }
+          setTimeout(function () { go(); glass(); }, 8000);
         })();
       </script>
     </figure>
