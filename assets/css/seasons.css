@@ -1,18 +1,24 @@
 /* Wasserstadt Spindlersfeld · the seasons
    The building stays as it is and the year moves over it. The head of every page sets data-season
    on <html> (winter, spring, summer or autumn) before the first paint, from the calendar, and
-   everything here hangs off that. Each season changes the same few things:
+   everything here hangs off that. Each season is weather and light on the same few things:
 
-     light    the page's colours, in light and in dark
-     brick    what the brickwork wears
-     ledges   what rests on top edges: the header bar, the street sign, the door finder, the tiles
-     arches   what crowns the arched windows, the large one around the photo and the small ones
-     ground   what lies along the top of the footer wall
-     air      what drifts through (site.js adds it, and adds nothing when reduced motion is asked for)
+     light    the page's colours, in light and in dark (every season)
+     glass    the photo is a window: frost on it in winter, rain in spring, sun in summer and
+              autumn (.hero-photo::before, and in spring a filter on the photo itself)
+     brick    what the brick walls of the door finder and the footer wear: snow in the joints,
+              wet, light off the river, the shadow of branches (their ::after)
+     edges    what rests on top edges and the crowns of arches: snow (winter only); in spring
+              drops hang under edges and bead the painted arches
+     ground   what lies along the top of the footer wall (winter's snow bank)
+     moving   what site.js adds: things in the air (snow, rain, fluff) that stop under reduced
+              motion, and light and shade that drift (.season-shade) but stand still under it
 
-   The pictures are rendered, not drawn: lit surfaces with shade and grain, kept in
-   assets/img/seasons/ at twice the size they are shown at. To look at a season out of season, add
-   ?season=winter (spring, summer, autumn) to any address; ?season=auto follows the calendar again. */
+   The pictures are rendered, never drawn: snow as a lit surface, drops that really bend the view,
+   light gathered by waves, shadows cast by branches. They are kept in assets/img/seasons/ at twice
+   the size they are shown at (soft ones at the size shown), made by the scripts in _src/seasons/.
+   To look at a season out of season, add ?season=winter (spring, summer, autumn) to any address;
+   ?season=auto follows the calendar again. */
 
 /* Shared ------------------------------------------------------------------------------------- */
 .season-defs { position: absolute; }
@@ -30,11 +36,11 @@ html:not(.js) #hero-img { display: none; } /* without JavaScript the photo is th
   pointer-events: none;
 }
 
-/* Ledges: the header bar, the street sign, the door finder, the tiles. What rests on one is a
-   picture in three parts, two ends and a middle that repeats, laid out as a border image.
-   --ledge is how tall it is shown; the ledge itself runs through the picture at --ledge-line of
-   its height, so the rest stands above the edge. A season names the pictures (--ledge-pic, and
-   --ledge-pic-deep for the wide wall of the door finder); a season without them shows nothing. */
+/* Ledges: the header bar, the street sign, the door finder, the tiles. Only snow settles on them.
+   What rests on one is a picture in three parts, two ends and a middle that repeats, laid out as a
+   border image. --ledge is how tall it is shown; the ledge itself runs through the picture at
+   --ledge-line of its height, so the rest stands above the edge. --ledge-pic names the picture,
+   and --ledge-pic-deep the one for the wide wall of the door finder. */
 :root[data-season="winter"] .door-finder { overflow: visible; }
 :root[data-season] .tag { position: relative; }
 :root[data-season="winter"] :is(.tag, .door-finder, .tile:not(.tile-map))::before,
@@ -55,11 +61,11 @@ html:not(.js) #hero-img { display: none; } /* without JavaScript the photo is th
 :root[data-season="winter"] .masthead-bar::after { --ledge: 30px; --ledge-in: 12px; } /* only on the flat of the bar, not its round ends */
 :root[data-season="winter"] .tag::before { --ledge: 34px; --ledge-in: -4px; }
 :root[data-season="winter"] .door-finder::before { --ledge: 58px; --ledge-in: -8px; --ledge-line: var(--ledge-line-deep, 0.59); border-image-source: var(--ledge-pic-deep, var(--ledge-pic)); }
-/* what lies on a tile leaves it when the tile is picked up (--ledge-off: where to), and comes back afterwards */
+/* what lies on a tile slides off when the tile is picked up, and comes back afterwards */
 :root[data-season="winter"] .tile:not(.tile-map)::before { --ledge: 44px; --ledge-in: -4px; transition: translate 0.8s var(--ease) 0.45s, opacity 0.5s 0.45s; }
-:root[data-season="winter"] .tile:not(.tile-map):hover::before { translate: var(--ledge-off, 0 22px); opacity: 0; transition: translate 0.55s cubic-bezier(0.5, 0, 0.9, 0.4), opacity 0.3s 0.2s; }
+:root[data-season="winter"] .tile:not(.tile-map):hover::before { translate: 0 22px; opacity: 0; transition: translate 0.55s cubic-bezier(0.5, 0, 0.9, 0.4), opacity 0.3s 0.2s; }
 
-/* Arches: what rests on the crown of the photo's arch (one picture for its shape on phones, one
+/* Arches: the snow on the crown of the photo's arch (one picture for its shape on phones, one
    from 720px), and on the small arched windows: the icons and door-number plates. Each picture
    knows its own proportions and how much of it stands above the arch. */
 :root[data-season="winter"] .hero-photo::after {
@@ -104,9 +110,10 @@ html:not(.js) #hero-img { display: none; } /* without JavaScript the photo is th
 :root[data-season] .hero-photo::before { border-radius: 50% 50% var(--r-l) var(--r-l) / 30% 30% var(--r-l) var(--r-l); }
 @media (min-width: 720px) { :root[data-season] .hero-photo::before { border-radius: 50% 50% var(--r-xl) var(--r-xl) / 26% 26% var(--r-xl) var(--r-xl); } }
 
-/* the air: one layer per scene (the photo, the door finder, the footer, the 3D map) and one
-   behind the whole page. Every <i> is a flake, petal, seed or leaf: it falls the height of its
-   scene (--fall), drifts sideways (--dx) and sways (--sw) as it goes. */
+/* the air: one layer per scene (the photo, the door finder, the footer, the 3D map) and, for snow
+   and fluff, one behind the whole page. Every <i> is a flake, a streak of rain or a seed: it falls
+   the height of its scene (--fall), drifts sideways (--dx) and sways (--sw) as it goes. Like
+   everything that moves here, it rests while it is off the screen (.is-off). */
 .season-air { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; contain: strict; }
 .season-air.is-sky { position: fixed; z-index: -1; --fall: calc(100vh + 80px); }
 .season-air i {
@@ -119,7 +126,7 @@ html:not(.js) #hero-img { display: none; } /* without JavaScript the photo is th
   will-change: transform;
   animation: season-fall var(--t) linear var(--d) infinite, season-sway var(--tw) ease-in-out var(--d) infinite alternate;
 }
-.season-air.is-off i, .season-run.is-off i::before, .season-run.is-off i::after { animation-play-state: paused; }
+.season-air.is-off i, .season-shade.is-off i, .season-run.is-off i::before, .season-run.is-off i::after { animation-play-state: paused; }
 @keyframes season-fall { to { translate: var(--dx) var(--fall); } }
 @keyframes season-sway { from { transform: translateX(calc(var(--sw) * -1)); } to { transform: translateX(var(--sw)) rotate(var(--rot)); } }
 @media (prefers-reduced-motion: reduce) { .season-air { display: none; } }
@@ -477,8 +484,8 @@ html:not(.js) #hero-img { display: none; } /* without JavaScript the photo is th
 /* Autumn ======================================================================================
    September to November. This is the site's own light, so its colours stay as they are. The sun
    stands low: it throws the long shadows of a tree's branches, a few last leaves still on them,
-   across the brick walls and the tiles, and they stir in the wind; the headlines cast long, soft
-   shadows of their own; and in the photo, morning mist lies over the river and drifts. */
+   across the brick walls, the tiles and the headline, and they stir in the wind; and in the
+   photo, morning mist lies over the river and drifts. */
 :root[data-season="autumn"] .hero-photo::before {
   content: "";
   position: absolute;
@@ -489,7 +496,7 @@ html:not(.js) #hero-img { display: none; } /* without JavaScript the photo is th
   pointer-events: none;
 }
 /* mist over the river: two banks of it drifting past each other (site.js adds them) */
-.season-shade.is-mist { z-index: 1; opacity: 0.6; }
+.season-shade.is-mist { z-index: 1; opacity: 0.75; }
 .season-shade.is-mist i { --w: 1000px; inset: 4% auto 44% 0; width: calc(100% + var(--w)); background: url("../img/seasons/autumn/mist.webp") 0 0 / var(--w) 100% repeat-x; animation: season-water 140s linear infinite; }
 .season-shade.is-mist i + i { --w: 1400px; inset: 14% auto 34% 0; opacity: 0.7; animation-duration: 190s; animation-direction: reverse; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .season-shade.is-mist { opacity: 0.4; } }
@@ -516,7 +523,25 @@ html:not(.js) #hero-img { display: none; } /* without JavaScript the photo is th
 @media (prefers-color-scheme: dark) { :root[data-season="autumn"]:not([data-theme="light"]) .bento::after { opacity: 0.3; } }
 :root[data-season="autumn"][data-theme="dark"] .bento::after { opacity: 0.3; }
 
-/* headlines: the low sun casts the letters' shadows long and soft, down and to the right */
-:root[data-season="autumn"] :is(.hero-pre, .hero-main, .page-title) { text-shadow: 0.07em 0.05em 0.08em rgba(120, 64, 20, 0.16); }
-@media (prefers-color-scheme: dark) { :root[data-season="autumn"]:not([data-theme="light"]) :is(.hero-pre, .hero-main, .page-title) { text-shadow: 0.07em 0.05em 0.08em rgba(0, 0, 0, 0.5); } }
-:root[data-season="autumn"][data-theme="dark"] :is(.hero-pre, .hero-main, .page-title) { text-shadow: 0.07em 0.05em 0.08em rgba(0, 0, 0, 0.5); }
+/* the same bough's shadow falls across the headlines (reaching out to the left, so it never widens
+   the page) */
+:root[data-season="autumn"] :is(.hero-copy, .page-head) { position: relative; }
+:root[data-season="autumn"] :is(.hero-copy, .page-head)::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -90px;
+  right: 0;
+  width: 900px;
+  aspect-ratio: 1100 / 760;
+  background: url("../img/seasons/autumn/branches.webp") center / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(#000 45%, transparent 72%);
+  mask-image: linear-gradient(#000 45%, transparent 72%);
+  mix-blend-mode: multiply;
+  opacity: 0.17;
+  transform-origin: 100% 0;
+  animation: season-bough 10s ease-in-out -3s infinite alternate;
+  pointer-events: none;
+}
+@media (prefers-color-scheme: dark) { :root[data-season="autumn"]:not([data-theme="light"]) :is(.hero-copy, .page-head)::after { display: none; } }
+:root[data-season="autumn"][data-theme="dark"] :is(.hero-copy, .page-head)::after { display: none; }

@@ -58,6 +58,9 @@ shadow = np.clip(shadow * 1.15, 0, 1)
 im = Image.fromarray((shadow * 255).astype(np.uint8))
 im = im.transform((W, H), Image.AFFINE, (0.82, 0.36, 0, 0, 1.0, 0), resample=Image.BICUBIC)
 shadow = np.asarray(im, float) / 255
+# it fades out before the picture ends, where the tree's shadow is lost in the shade of others
+yy, xx = np.mgrid[0:H, 0:W]
+shadow *= smoothstep(0, 220, xx) * smoothstep(H, H - 200, yy)
 col = np.dstack([np.full((H, W), 0.22), np.full((H, W), 0.12), np.full((H, W), 0.07)])   # warm, as shade in low sun is
 save_rgba(OUT + '/branches.webp', np.dstack([col, shadow]), quality=80, alpha_quality=70)
 

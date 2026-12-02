@@ -301,5 +301,5 @@ if (finder) {
   });
 }
 
-// Snow, petals, fluff or leaves, depending on the season
+// Snow, rain, light and shade, depending on the season
 startSeasons();
