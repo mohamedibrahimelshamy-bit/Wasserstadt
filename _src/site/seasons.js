@@ -14,23 +14,15 @@ const AIR = {
     { share: 0.34, size: [3.4, 6.5], time: [8, 14], o: [0.6, 0.95] },
     { share: 0.08, size: [11, 24], time: [3.6, 6.5], o: [0.35, 0.6] },
   ] },
-  spring: { density: 3.4, sway: [14, 38], drift: [70, 230], turn: 360, flip: 540, looks: [
-    { share: 0.31, size: [9, 16], time: [7, 13], o: [0.85, 1] },
-    { share: 0.31, size: [9, 16], time: [7, 13], o: [0.85, 1] },
-    { share: 0.31, size: [9, 16], time: [7, 13], o: [0.85, 1] },
-    { share: 0.07, size: [22, 34], time: [4, 6.5], o: [0.7, 0.9] },
+  // rain: a piece is a streak, its size is its length; it falls in a straight slant (seasons.css),
+  // and only through the scenes, not behind the words of the page
+  spring: { density: 9, sway: [0, 0], drift: [0, 0], turn: 0, sky: false, looks: [
+    { share: 0.8, size: [12, 22], time: [0.75, 1.1], o: [0.22, 0.42] },
+    { share: 0.2, size: [30, 46], time: [0.5, 0.7], o: [0.14, 0.24] },
   ] },
   summer: { density: 2.6, sway: [16, 44], drift: [80, 260], turn: 0, flip: 0, looks: [
     { share: 0.7, size: [3, 6], time: [18, 34], o: [0.5, 0.9] },
     { share: 0.3, size: [9, 18], time: [12, 22], o: [0.3, 0.55] },
-  ] },
-  autumn: { density: 2.6, sway: [18, 48], drift: [-30, 170], turn: 540, flip: 720, looks: [
-    { share: 0.19, size: [14, 26], time: [6, 11], o: [0.9, 1] },
-    { share: 0.19, size: [14, 26], time: [6, 11], o: [0.9, 1] },
-    { share: 0.19, size: [14, 26], time: [6, 11], o: [0.9, 1] },
-    { share: 0.19, size: [14, 26], time: [6, 11], o: [0.9, 1] },
-    { share: 0.19, size: [14, 26], time: [6, 11], o: [0.9, 1] },
-    { share: 0.05, size: [36, 52], time: [3.4, 5.2], o: [0.75, 0.9] },
   ] },
 };
 const between = ([a, b]) => a + Math.random() * (b - a);
@@ -49,20 +41,54 @@ function piece(air, looks) {
   return i;
 }
 
-// Summer: the shade of leaves overhead on the brick walls, as two layers CSS lets drift
-function shade(selector) {
-  const host = document.querySelector(selector);
-  if (!host) return;
+// Spring: the picture of the drops on the photo's glass is only fetched in spring, and only the one
+// for the size of the screen (season-defs.html)
+function glass() {
+  document.querySelectorAll('.season-defs feImage[data-href]').forEach((img) => {
+    const media = matchMedia(img.dataset.media);
+    const load = () => { if (media.matches && !img.hasAttribute('href')) img.setAttribute('href', img.dataset.href); };
+    load();
+    media.addEventListener('change', load);
+  });
+}
+
+// Spring: now and then a drop runs down the photo's glass
+function runs(host) {
   const el = document.createElement('div');
-  el.className = 'season-shade';
+  el.className = 'season-run';
+  el.setAttribute('aria-hidden', 'true');
+  for (let n = 0; n < 4; n++) {
+    const i = document.createElement('i');
+    const t = 16 + Math.random() * 10;
+    i.style.cssText = `--x:${(8 + n * 22 + Math.random() * 14).toFixed(1)}%;--y:${(24 + Math.random() * 22).toFixed(1)}%;--len:${(90 + Math.random() * 110).toFixed(0)}px;`
+      + `--t:${t.toFixed(1)}s;--d:${(-n * t / 4 - Math.random() * 3).toFixed(1)}s`;
+    el.appendChild(i);
+  }
+  host.querySelector('img').after(el);
+  return el;
+}
+
+// Summer: light off the river on the brick walls, and the shade of leaves on the tiles, each as
+// two layers that CSS lets drift against each other
+function shade(host, kind, place = (el) => host.prepend(el)) {
+  const el = document.createElement('div');
+  el.className = `season-shade is-${kind}`;
   el.setAttribute('aria-hidden', 'true');
   el.append(document.createElement('i'), document.createElement('i'));
-  host.prepend(el);
+  // every tile stands under a different part of the tree, and moves in its own time
+  el.style.cssText = `--at:${Math.round(Math.random() * 300)}px ${Math.round(Math.random() * 300)}px;--d:${(-Math.random() * 17).toFixed(1)}s`;
+  place(el);
 }
 
 export function startSeasons() {
   const season = document.documentElement.dataset.season;
-  if (season === 'summer') ['.door-finder', '.site-footer'].forEach(shade); // stands still under reduced motion
+  if (season === 'spring') glass();
+  if (season === 'summer') { // stands still under reduced motion
+    document.querySelectorAll('.door-finder, .site-footer').forEach((host) => shade(host, 'water'));
+    document.querySelectorAll('.tile:not(.tile-map)').forEach((host) => shade(host, 'leaves'));
+  }
+  const photo = document.querySelector('.hero-photo');
+  if (season === 'autumn' && photo) shade(photo, 'mist', (el) => photo.querySelector('img').after(el)); // stands still too
   const air = AIR[season];
   if (!air || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -93,7 +119,10 @@ export function startSeasons() {
     watch.observe(el);
   });
 
+  if (season === 'spring' && photo) watch.observe(runs(photo));
+
   // and a thin one behind the whole page
+  if (air.sky === false) return;
   const sky = layer(window.innerWidth, window.innerHeight, 0.25, 26, air.looks.slice(0, -1));
   sky.classList.add('is-sky');
   document.body.prepend(sky);

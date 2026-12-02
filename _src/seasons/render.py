@@ -38,10 +38,10 @@ def noise1(w, cells, octaves, rng, pers=0.5):
     return acc / tot
 
 
-def save_rgba(path, rgba, quality=88):
+def save_rgba(path, rgba, quality=88, alpha_quality=92):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     im = Image.fromarray(np.clip(rgba * 255 + 0.5, 0, 255).astype(np.uint8), 'RGBA' if rgba.shape[2] == 4 else 'RGB')
-    im.save(path, 'WEBP', quality=quality, alpha_quality=92, method=6)
+    im.save(path, 'WEBP', quality=quality, alpha_quality=alpha_quality, method=6)
     print(path, im.size, os.path.getsize(path), 'bytes')
     return im
 

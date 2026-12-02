@@ -1,6 +1,6 @@
 {%- comment -%}
   What the seasons need in the page itself (the rest is assets/css/seasons.css).
-  The filters turn a copy of a headline into the snow lying on its letters: the copy is pushed up
+  Winter: the filters turn a copy of a headline into the snow lying on its letters: the copy is pushed up
   and made uneven, everything the letters themselves cover is cut away, and what is left is lit
   from the upper left as a rounded surface, white on top and blue-grey in its own shade.
   -s is for smaller type. Each line of "sizes": name, push, unevenness, roundness, depth.
@@ -27,6 +27,22 @@
     <feOffset dx="0.5" dy="1.4"/>
     <feComponentTransfer result="shadow"><feFuncR type="discrete" tableValues="0.05"/><feFuncG type="discrete" tableValues="0.09"/><feFuncB type="discrete" tableValues="0.16"/><feFuncA type="linear" slope="0.2"/></feComponentTransfer>
     <feMerge><feMergeNode in="shadow"/><feMergeNode in="snow"/></feMerge>
+  </filter>
+  {%- endfor %}
+  {%- comment -%}
+    Spring: rain on the glass of the photo. The picture of the drops says how far each one bends
+    the view through it, and the filter moves the photo's pixels by that much, so every drop holds
+    a small, upside-down picture of the scene. Until the picture has loaded (site.js gives it its
+    address in spring only) the flat grey under it bends nothing. Each line: name, the size of the
+    screen it is for, the picture, how far it bends.
+  {%- endcomment -%}
+  {%- assign panes = "l,(min-width: 720px),wide,60|s,(max-width: 719.98px),tall,50" | split: "|" %}
+  {%- for pane in panes %}{% assign v = pane | split: "," %}
+  <filter id="season-rain-{{ v[0] }}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feFlood flood-color="#808080" result="flat"/>
+    <feImage data-media="{{ v[1] }}" data-href="{{ '/assets/img/seasons/spring/glass-map-' | append: v[2] | append: '.webp' | relative_url }}" preserveAspectRatio="xMidYMid slice" result="drops"/>
+    <feMerge result="bend"><feMergeNode in="flat"/><feMergeNode in="drops"/></feMerge>
+    <feDisplacementMap in="SourceGraphic" in2="bend" scale="{{ v[3] }}" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
   {%- endfor %}
 </svg>
