@@ -1,0 +1,100 @@
+// What drifts through the air in each season: snow, petals, poplar fluff, leaves.
+// The season is picked in the head of every page (data-season on <html>) and nearly all of its
+// look is CSS (assets/css/seasons.css). This file only adds the moving bits, as plain elements
+// that CSS animates, and it adds none when the phone or computer asks for reduced motion.
+
+// Per season: pieces per 100 000 px² of a scene, how far one sways and drifts sideways (px), how
+// far it turns and flips over (degrees), and its looks (classes a1, a2 ... in seasons.css). A look is a distance
+// from the eye: its share of the pieces, their size (px), the seconds one takes to fall through
+// its scene, and how see-through it is. The last look is the one closest to the eye; the layer
+// behind the whole page leaves it out, so nothing large passes behind the text.
+const AIR = {
+  winter: { density: 11, sway: [4, 18], drift: [-60, 20], turn: 0, looks: [
+    { share: 0.58, size: [1.6, 3.2], time: [14, 26], o: [0.5, 0.9] },
+    { share: 0.34, size: [3.4, 6.5], time: [8, 14], o: [0.6, 0.95] },
+    { share: 0.08, size: [11, 24], time: [3.6, 6.5], o: [0.35, 0.6] },
+  ] },
+  spring: { density: 3.4, sway: [14, 38], drift: [70, 230], turn: 360, flip: 540, looks: [
+    { share: 0.31, size: [9, 16], time: [7, 13], o: [0.85, 1] },
+    { share: 0.31, size: [9, 16], time: [7, 13], o: [0.85, 1] },
+    { share: 0.31, size: [9, 16], time: [7, 13], o: [0.85, 1] },
+    { share: 0.07, size: [22, 34], time: [4, 6.5], o: [0.7, 0.9] },
+  ] },
+  summer: { density: 2.6, sway: [16, 44], drift: [80, 260], turn: 0, flip: 0, looks: [
+    { share: 0.7, size: [3, 6], time: [18, 34], o: [0.5, 0.9] },
+    { share: 0.3, size: [9, 18], time: [12, 22], o: [0.3, 0.55] },
+  ] },
+  autumn: { density: 2.6, sway: [18, 48], drift: [-30, 170], turn: 540, flip: 720, looks: [
+    { share: 0.19, size: [14, 26], time: [6, 11], o: [0.9, 1] },
+    { share: 0.19, size: [14, 26], time: [6, 11], o: [0.9, 1] },
+    { share: 0.19, size: [14, 26], time: [6, 11], o: [0.9, 1] },
+    { share: 0.19, size: [14, 26], time: [6, 11], o: [0.9, 1] },
+    { share: 0.19, size: [14, 26], time: [6, 11], o: [0.9, 1] },
+    { share: 0.05, size: [36, 52], time: [3.4, 5.2], o: [0.75, 0.9] },
+  ] },
+};
+const between = ([a, b]) => a + Math.random() * (b - a);
+
+function piece(air, looks) {
+  const i = document.createElement('i');
+  let pick = Math.random() * looks.reduce((sum, l) => sum + l.share, 0), n = 0;
+  while (n < looks.length - 1 && pick > looks[n].share) pick -= looks[n++].share;
+  const look = looks[n];
+  const t = between(look.time);
+  const turn = (Math.random() < 0.5 ? -1 : 1) * air.turn * (0.5 + Math.random());
+  i.className = `a${n + 1}`;
+  // a negative delay starts each piece somewhere along its way, so the air is full from the start
+  i.style.cssText = `--x:${(Math.random() * 108 - 4).toFixed(1)}%;--s:${between(look.size).toFixed(1)}px;--t:${t.toFixed(1)}s;--d:${(-Math.random() * t).toFixed(1)}s;`
+    + `--tw:${(2.4 + Math.random() * 3).toFixed(1)}s;--sw:${between(air.sway).toFixed(0)}px;--dx:${between(air.drift).toFixed(0)}px;--rot:${turn.toFixed(0)}deg;--flip:${((air.flip || 0) * (0.5 + Math.random())).toFixed(0)}deg;--o:${between(look.o).toFixed(2)}`;
+  return i;
+}
+
+// Summer: the shade of leaves overhead on the brick walls, as two layers CSS lets drift
+function shade(selector) {
+  const host = document.querySelector(selector);
+  if (!host) return;
+  const el = document.createElement('div');
+  el.className = 'season-shade';
+  el.setAttribute('aria-hidden', 'true');
+  el.append(document.createElement('i'), document.createElement('i'));
+  host.prepend(el);
+}
+
+export function startSeasons() {
+  const season = document.documentElement.dataset.season;
+  if (season === 'summer') ['.door-finder', '.site-footer'].forEach(shade); // stands still under reduced motion
+  const air = AIR[season];
+  if (!air || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // a scene's pieces fall its own height, and rest while it is off the screen
+  const fit = new ResizeObserver((entries) => entries.forEach(({ target }) => target.style.setProperty('--fall', `${target.clientHeight + 60}px`)));
+  const watch = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('is-off', !e.isIntersecting)));
+
+  function layer(width, height, share, most, looks = air.looks) {
+    const el = document.createElement('div');
+    el.className = 'season-air';
+    el.setAttribute('aria-hidden', 'true');
+    const count = Math.max(3, Math.min(most, Math.round((width * height) / 100000 * air.density * share)));
+    for (let n = 0; n < count; n++) el.appendChild(piece(air, looks));
+    return el;
+  }
+  // [the scene, where its air goes, how full it is compared with the photo, the most pieces]
+  [
+    ['.hero-photo', (host, el) => host.querySelector('img').after(el), 1, 60],
+    ['.door-finder', (host, el) => host.prepend(el), 0.9, 26],
+    ['.site-footer', (host, el) => host.prepend(el), 0.5, 34],
+    ['.b3d-stage', (host, el) => host.querySelector('canvas').after(el), 0.5, 40],
+  ].forEach(([selector, place, share, most]) => {
+    const host = document.querySelector(selector);
+    if (!host) return;
+    const el = layer(host.clientWidth, host.clientHeight, share, most);
+    place(host, el);
+    fit.observe(el);
+    watch.observe(el);
+  });
+
+  // and a thin one behind the whole page
+  const sky = layer(window.innerWidth, window.innerHeight, 0.25, 26, air.looks.slice(0, -1));
+  sky.classList.add('is-sky');
+  document.body.prepend(sky);
+}
