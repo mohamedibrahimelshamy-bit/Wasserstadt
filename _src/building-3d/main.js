@@ -413,7 +413,7 @@ function createViewer(root, data, ui, reduceMotion) {
   // --- theme
   const MODEL_COLORS = {
     day: { plate: '#efe7dc', cornice: '#f1e8dc', cap: '#8d9694', roofbox: '#ece6dd', roofboxTop: '#c9c3b9', clay: '#ebe4d9', trunk: '#9c8670' },
-    night: { plate: '#2a2521', cornice: '#3a332d', cap: '#2b2f2f', roofbox: '#302b27', roofboxTop: '#24211e', clay: '#221e1b', trunk: '#3b332b' },
+    night: { plate: '#242a3a', cornice: '#31384b', cap: '#272c39', roofbox: '#2b303f', roofboxTop: '#202432', clay: '#1d2130', trunk: '#30343f' },
   };
   let dark = null;
   const sceneBtn = stage.querySelector('.b3d-scene');
@@ -434,7 +434,7 @@ function createViewer(root, data, ui, reduceMotion) {
     const C = { ...MODEL_COLORS[dark ? 'night' : 'day'] };
     if (season === 'winter') Object.assign(C, dark ? { cap: '#566070', roofboxTop: '#566070' } : { cap: '#eef2f5', roofboxTop: '#f3f6f9' }); // snow on the parapets
     // the stage's own background, as the browser resolved it (it changes with light, dark and the season)
-    const bg = getComputedStyle(stage).backgroundColor || (dark ? '#141110' : '#ece5da');
+    const bg = getComputedStyle(stage).backgroundColor || (dark ? '#070b17' : '#e6eaf3');
     scene.background = new Color(bg);
     scene.fog = new Fog(bg, 700, 1500);
     baseGround.material.color.set(bg);
@@ -443,7 +443,7 @@ function createViewer(root, data, ui, reduceMotion) {
     ground.geometry = buildGround(dark ? 'night' : 'day', season);
     // night is moonlight: a soft cool sky and a weak moon, so the street plan still reads
     hemi.color.set(dark ? 0x7a7c8c : 0xffffff);
-    hemi.groundColor.set(dark ? 0x241f1b : 0xe9dfd2);
+    hemi.groundColor.set(dark ? 0x1a1f2c : 0xe9dfd2);
     hemi.intensity = dark ? 2.4 : 2.0;
     sun.color.set(dark ? 0xc8d0e0 : 0xfff3e4);
     sun.intensity = dark ? 1.0 : 1.7;
@@ -452,7 +452,7 @@ function createViewer(root, data, ui, reduceMotion) {
     mats.uniforms.uGlow.value = dark ? 1.25 : 0;
     mats.uniforms.uClay.value.copy(srgb(C.clay));
     recolor(model.geometry, model.roles, C);
-    canopy.material.color.set(dark ? 0x4a5a46 : 0xffffff);
+    canopy.material.color.set(dark ? 0x415a55 : 0xffffff);
     trunks.material.color.set(C.trunk);
     roofTex.image = roofCanvas(dark, season);
     roofTex.needsUpdate = true;

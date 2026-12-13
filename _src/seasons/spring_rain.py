@@ -145,28 +145,9 @@ if __name__ == '__main__':
 
     # a drop running down the glass, on its own: its view is stood in for by fill
     save_rgba(OUT + '/run.webp', sprite(28, 36, [(14, 17, 10.5, 0.42)], rim=0.62, fill=0.28, caustic=0.45), quality=90)
-    # a drop hanging from an edge, before it lets go: drawn on a narrow neck
-    g = Glass(28, 40)
-    g.drop(14, 25, 9.5, 0.1, up=2.4, neck=0.72)
-    save_rgba(OUT + '/drip.webp', g.shading(rim=0.6, fill=0.3, caustic=0.5), quality=90)
-    # beads on a painted arch (the icons, the door-number plates): no view to bend, only the light
+    # beads on a lit window (the icons, the door-number plates): no view to bend, only the light
     rng = np.random.default_rng(33)
     g = Glass(120, 136)
     for _ in range(9): g.drop(rng.uniform(10, 110), rng.uniform(14, 126), rng.uniform(4.5, 8.5), 0.12)
     for _ in range(26): g.drop(rng.uniform(6, 114), rng.uniform(8, 130), rng.uniform(1.6, 3.2))
     save_rgba(OUT + '/beads.webp', g.shading(dark=(0.0, 0.0, 0.02), rim=0.32, glint=0.9, caustic=0.4), quality=90)
-
-    # wet brick: the rain darkens the top of a wall in streaks where water runs down it, and the
-    # joints, which drink it, most. One repeat is 8 bricks wide; it follows the brick pattern's grid.
-    rng = np.random.default_rng(34)
-    W, H = 768, 240                                  # 384 x 120 on the page
-    y, x = np.mgrid[0:H, 0:W].astype(float)
-    reach = 40 + 150 * noise1(W, 10, 3, rng) ** 1.6 + 50 * noise1(W, 48, 2, rng)
-    streak = noise1(W, 90, 2, rng)[None, :] * 0.5 + 0.5
-    wet = (1 - smoothstep(0.35, 1.0, y / reach[None, :])) * (0.55 + 0.45 * streak)
-    wet *= 0.85 + 0.3 * (fbm(H, W, (6, 24), 3, rng) - 0.5)
-    joint = ((y % 28) < 2.2) | ((((x + np.where((y // 28) % 2 == 1, 48, 0)) % 96) < 2.2))
-    joint = ndi.gaussian_filter(joint.astype(float), 0.5, mode='wrap')
-    a = np.clip(wet * (0.34 + 0.26 * joint), 0, 1)
-    col = np.dstack([np.full((H, W), 0.16), np.full((H, W), 0.04), np.full((H, W), 0.02)])
-    save_rgba(OUT + '/wet.webp', np.dstack([col, a]), quality=82)
