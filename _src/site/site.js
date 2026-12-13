@@ -2,6 +2,7 @@
 // it only reshapes the Markdown content into cards, rows and tap-to-open questions.
 import { parseDoor, doorHash } from '../building-3d/door.js';
 import { startSeasons } from './seasons.js';
+import { startSky } from './sky.js';
 
 document.documentElement.classList.add('js');
 
@@ -304,3 +305,4 @@ if (finder) {
 
 // Snow, rain, light and shade, depending on the season
 startSeasons();
+startSky();
