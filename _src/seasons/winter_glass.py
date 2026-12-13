@@ -1,4 +1,4 @@
-# Frost flowers (Eisblumen) on the glass of the photo, growing in from its edges, and icicles.
+# Frost flowers (Eisblumen) on the glass of the photo, growing in from its edges.
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from render import *
@@ -60,27 +60,3 @@ a = np.clip(lines * 0.92 + glow * 0.5 + haze + rime * 0.8, 0, 0.94) * inside
 col = np.dstack([np.full((H, W), 0.93), np.full((H, W), 0.97), np.ones((H, W))])
 col = np.clip(col * (0.9 + 0.1 * np.clip(lines * 2, 0, 1))[..., None], 0, 1)
 save_rgba(OUT + '/frost.webp', np.dstack([col, a]), quality=78)
-
-# icicles: a strip that repeats sideways; ice is clear, with a bright streak and darker edges
-W, H = 720, 150
-rng = np.random.default_rng(4)
-rgb = np.zeros((H, W, 3)); alpha = np.zeros((H, W))
-yy, xx = np.mgrid[0:H, 0:W].astype(float)
-cx = 14.0
-while cx < W - 14:
-    b0, L = rng.uniform(5, 11), rng.uniform(34, 132)
-    if rng.random() < 0.25: L *= 0.45
-    wob = 1 + 0.07 * np.sin(yy * rng.uniform(0.12, 0.22) + rng.uniform(0, 6))
-    half = b0 * np.clip(1 - (yy / L) ** 0.85, 0, 1) * wob
-    lean = (yy / L) * rng.uniform(-2.5, 2.5)
-    rel = (xx - cx - lean) / np.maximum(half, 1e-3)
-    m = smoothstep(1.0, 0.78, np.abs(rel)) * (yy < L) * (half > 0.35)
-    body = 0.80 - 0.20 * rel ** 2 + 0.34 * np.exp(-((rel + 0.38) / 0.2) ** 2) + 0.10 * np.exp(-((rel - 0.55) / 0.15) ** 2)
-    c = np.dstack([body * 0.92, body * 0.975, np.clip(body * 1.04, 0, 1)])
-    op = (0.5 + 0.34 * np.abs(rel) ** 1.5 + 0.3 * np.exp(-((rel + 0.38) / 0.2) ** 2)) * (0.95 - 0.3 * (yy / L))
-    keep = m > alpha
-    rgb = np.where(keep[..., None], c, rgb); alpha = np.where(keep, m * np.clip(op, 0, 1), alpha)
-    cx += rng.uniform(15, 52)
-band = smoothstep(7, 0, yy) * 0.9                         # the ice they hang from
-rgb = np.where((band > alpha)[..., None], np.array([0.93, 0.97, 1.0]), rgb); alpha = np.maximum(alpha, band)
-save_rgba(OUT + '/icicles.webp', np.dstack([np.clip(rgb, 0, 1), alpha]), quality=84)

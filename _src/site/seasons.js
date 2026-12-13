@@ -1,5 +1,6 @@
-// What moves in each season: snow, rain or poplar fluff in the air, drops running down the photo's
-// glass, light off the river, the shade of leaves, mist over the Spree.
+// What moves in each season: snow, rain, fireflies or poplar fluff, and dust in the air, drops
+// running down the photo's glass, light off the river, the shade of leaves, mist over the Spree,
+// the shadows of branches.
 // The season is picked in the head of every page (data-season on <html>) and nearly all of its
 // look is CSS (assets/css/seasons.css). This file only adds the moving bits, as plain elements
 // that CSS animates. When the phone or computer asks for reduced motion it adds nothing that only
@@ -25,6 +26,11 @@ const AIR = {
   summer: { density: 2.6, sway: [16, 44], drift: [80, 260], turn: 0, looks: [
     { share: 0.7, size: [3, 6], time: [18, 34], o: [0.5, 0.9] },
     { share: 0.3, size: [9, 18], time: [12, 22], o: [0.3, 0.55] },
+  ] },
+  // dust: motes drifting slowly through the low light, catching it as they turn (seasons.css)
+  autumn: { density: 2.2, sway: [6, 22], drift: [-50, 70], turn: 0, looks: [
+    { share: 0.78, size: [1.8, 3.4], time: [20, 36], o: [0.55, 0.95] },
+    { share: 0.22, size: [5, 10], time: [12, 20], o: [0.3, 0.55] },
   ] },
 };
 const between = ([a, b]) => a + Math.random() * (b - a);
@@ -70,9 +76,9 @@ function runs(host) {
   return el;
 }
 
-// Light and shade that drift: light off the river on the brick walls and the shade of leaves on the
-// tiles in summer, mist over the river in autumn. Each is two layers that CSS lets drift against
-// each other, so the pattern keeps changing.
+// Light and shade that drift: light off the river at the foot of the footer and the shade of leaves
+// on the tiles in summer, mist over the river in autumn. Each is two layers that CSS lets drift
+// against each other, so the pattern keeps changing.
 function shade(host, kind, place = (el) => host.prepend(el)) {
   const el = document.createElement('div');
   el.className = `season-shade is-${kind}`;
@@ -84,7 +90,7 @@ function shade(host, kind, place = (el) => host.prepend(el)) {
   return el;
 }
 
-// Autumn: the shadow of a tree's branches on a wall or a group of tiles. Each piece is cut to its
+// Autumn: the shadow of a tree's branches on a panel or a group of tiles. Each piece is cut to its
 // own tile (seasons.css), and is told where that tile sits in its group, so the pieces of a group
 // are parts of one tree's shadow. They move together, so they also rest together: when the group
 // is off the screen, not each piece on its own.
@@ -115,12 +121,12 @@ export function startSeasons() {
   const photo = document.querySelector('.hero-photo');
   if (season === 'spring') glass();
   if (season === 'summer') {
-    document.querySelectorAll('.door-finder, .site-footer').forEach((host) => watch.observe(shade(host, 'water')));
+    document.querySelectorAll('.site-footer').forEach((host) => watch.observe(shade(host, 'water')));
     document.querySelectorAll('.tile:not(.tile-map)').forEach((host) => watch.observe(shade(host, 'leaves')));
   }
   if (season === 'autumn') {
     if (photo) watch.observe(shade(photo, 'mist', (el) => photo.querySelector('img').after(el)));
-    document.querySelectorAll('.door-finder, .site-footer').forEach((wall) => boughs(wall, [wall]));
+    document.querySelectorAll('.door-finder, .site-footer').forEach((panel) => boughs(panel, [panel]));
     const grid = document.querySelector('.bento');
     if (grid) boughs(grid, [...grid.querySelectorAll('.tile:not(.tile-map)')]);
   }
