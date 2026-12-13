@@ -27,10 +27,14 @@
     try { t = localStorage.getItem('theme'); } catch (e) {}
     if (t !== 'light' && t !== 'dark' && t !== 'system') t = 'dark';
     d.setAttribute('data-theme-pref', t);
-    if (t === 'system') return;
-    d.setAttribute('data-theme', t);
-    var m = document.querySelectorAll('meta[name="theme-color"]');
-    for (var i = 0; i < m.length; i++) m[i].setAttribute('content', t === 'dark' ? '#04060d' : '#eef1f8');
+    if (t !== 'system') d.setAttribute('data-theme', t);
+    // The browser's own bar takes the colour of the page: the season's day or night (seasons.css)
+    var bar = { winter: ['#edf2f8', '#05070b'], spring: ['#eef4ee', '#040806'], summer: ['#f5f0f2', '#070512'], autumn: ['#f3eee8', '#090706'] }[season];
+    var tags = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < tags.length; i++) {
+      var dark = t === 'dark' || (t === 'system' && /dark/.test(tags[i].getAttribute('media')));
+      tags[i].setAttribute('content', bar[dark ? 1 : 0]);
+    }
   })();
 </script>
 <meta property="og:title" content="{% if page.layout == 'home' %}{{ site.title }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}">

@@ -25,10 +25,17 @@ layout: default
 {%- assign img = '/assets/img/' | relative_url -%}
 <main id="main" class="home">
   {%- comment -%}
-    The top of the home page is a window onto the night sky, in light and in dark: the photo is a
-    horizon with light coming round its edge (the halo), and a glint rests on it.
+    The top of the home page is a window onto the sky: the night sky in dark mode, the same sky by
+    day in light mode. The photo is a horizon with light coming round its edge (the halo), and a
+    glint rests on it.
   {%- endcomment %}
-  <section class="home-top night sky" aria-labelledby="hero-title">
+  <section class="home-top sky" aria-labelledby="hero-title">
+    {%- comment -%}
+      The light that moves in the sky, behind everything in it (site.css, Light in motion): a second
+      colour breathing over each bloom, dust that twinkles, a beam of light with dust drifting
+      through it, a warm leak of light. sky.js adds the stars.
+    {%- endcomment %}
+    <div class="sky-light" aria-hidden="true"><i class="sky-bloom is-1"></i><i class="sky-bloom is-2"></i><i class="sky-bloom is-3"></i><i class="sky-dust"></i><i class="sky-dust"></i><i class="sky-beam"></i><span class="sky-motes"><i></i></span><i class="sky-leak"></i></div>
     <div class="hero-copy">
       <p class="tag"><span class="glint" aria-hidden="true"></span><span class="tag-name">Berlin-Köpenick</span><span class="tag-district">{{ t.district }}</span></p>
       <h1 class="hero-title" id="hero-title"><span class="hero-pre">Wasserstadt</span> <span class="hero-main">Spindlersfeld</span></h1>
@@ -40,7 +47,7 @@ layout: default
       <img id="hero-img" sizes="{{ hero_sizes }}" width="1792" height="1008" fetchpriority="high" alt="">
       <noscript><img src="{{ img }}hero-autumn-1200.webp" srcset="{{ img }}hero-autumn-800.webp 800w, {{ img }}hero-autumn-1200.webp 1200w, {{ img }}hero-autumn-1792.webp 1792w" sizes="{{ hero_sizes }}" width="1792" height="1008" alt="{{ t.hero_alt }}"></noscript>
       <span class="hero-glass" aria-hidden="true"></span>
-      <span class="glint glint-horizon" aria-hidden="true"></span>
+      <span class="glint glint-horizon" aria-hidden="true"></span><span class="flare" aria-hidden="true"></span>
       <figcaption class="hero-chip"><b>1873</b>{{ t.hero_chip }}</figcaption>
       <script>
         // The photo follows the season, which the head of the page has already picked. The Christmas

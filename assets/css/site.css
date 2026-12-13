@@ -5,7 +5,10 @@
    with specks of coloured dust caught in the light (the dust is a picture: _src/sky/dust.py).
    The building is still in it: the arched window is the signature shape, now lit from inside, and
    every section still carries one of the dyes of the Spindler works (the wings use the same dyes),
-   shown as coloured light rather than paint. The seasons change the colour of the light (seasons.css).
+   shown as coloured light rather than paint. Each season brings its own colours, taken from the
+   photos the look comes from, one set for light mode and one for dark (seasons.css), and the light
+   in the sky moves: stars come and go, its colours drift, a beam of light catches the dust (Light
+   in motion, below).
    Type: Instrument Serif for the large words; D-DIN PRO (a revival of DIN 1451, the lettering of
    German street signs) for everything you read and every number.
    Dark is the site's own look; light is a daylight version of it. Phone first, widening at 720px
@@ -40,17 +43,34 @@
   --dye-ink: #ffffff;
   --laundry: #3a8fb4; /* laundry rooms on the map: the same in light and dark */
 
-  /* The light in the sky: a cool bloom, an ember edge, a breath of violet and a white core.
-     Each season tints it (seasons.css). The spectrum is the thin rainbow where light meets dark. */
-  --glow-1: #3a68ff;
-  --glow-2: #ff7a3d;
-  --glow-3: #a77bff;
-  --glow-core: #e9efff;
+  /* The palette, in two sets: --day-* for light mode and --night-* for dark mode (and for the
+     footer, which is the night sky in light mode too). Every colour of the site comes from these
+     (Colours, below); each season has its own (seasons.css), and these are the site's own, for a
+     page without a season (no JavaScript).
+     The light in the sky is four of them: a cool bloom (glow-1), a warm edge (glow-2), a breath of
+     colour high up (glow-3) and a white core, and a second colour breathes over each bloom
+     (glow-1b, 2b, 3b). The sky at the top of the home page is sky-1, 2 and 3 from its top down;
+     tint tints its hairlines, rims and glows, deep is the planet in the door finder (the darkest
+     of the night, the palest of the day) and pre the small words of the headline. The spectrum is
+     the thin rainbow where light meets dark. */
+  --day-bg: #eef1f8; --day-bg-2: #e2e7f2; --day-surface: #fbfcff; --day-surface-2: #f2f5fb;
+  --day-ink: #080e22; --day-ink-body: #1c2543; --day-ink-2: #384262; --day-ink-3: #5c6787;
+  --day-line: #d8deeb; --day-line-2: #c3cbdd; --day-accent: #2b54d6; --day-link: #2246c0; --day-ember: #c94d17;
+  --day-btn: #1b2756; --day-btn-2: #070c20; --day-shade: #0f193c; --day-b3d: #e6eaf3;
+  --day-glow-1: #3a68ff; --day-glow-2: #ff7a3d; --day-glow-3: #a77bff; --day-glow-core: #e9efff;
+  --day-sky-1: #f4f6fc; --day-sky-2: #e9eef9; --day-sky-3: #dce4f6; --day-tint: #5a72b8; --day-pre: #3a52b0; --day-deep: #f8faff;
+  --day-glow-1b: #7c5cff; --day-glow-2b: #ff5f9e; --day-glow-3b: #2fb8d8;
+  --night-bg: #04060d; --night-bg-2: #0a0f1d; --night-surface: #11182e; --night-surface-2: #243056;
+  --night-ink: #eef2fc; --night-ink-body: #cbd3e6; --night-ink-2: #adb8d3; --night-ink-3: #7c88a8;
+  --night-tint: #aac0ff; --night-accent: #8eaeff; --night-link: #a8bfff; --night-ember: #ff8d52; --night-btn-2: #c9d6ff; --night-b3d: #070b17;
+  --night-sky-1: #010208; --night-sky-2: #050816; --night-sky-3: #0a1024; --night-deep: #03050d; --night-pre: #c3cfff;
+  --night-glow-1: #3a68ff; --night-glow-2: #ff7a3d; --night-glow-3: #a77bff; --night-glow-core: #e9efff;
+  --night-glow-1b: #7c5cff; --night-glow-2b: #ff5096; --night-glow-3b: #3cc6e6;
   --spectrum: #ff5a4e, #ffa63d, #ffe56a, #73e08c, #3cc6e6, #5b7cff, #a86bff, #ff5aa5, #ff5a4e;
 
-  /* film grain (two noises: a light one and a dark one) and the dust that catches the light */
-  --grain-night: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.8 0 0 -0.38' result='b'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch' seed='19'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.72 0 0 0 -0.345'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  --grain-day: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0 0 -0.16' result='b'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch' seed='19'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.4 0 0 0 -0.2'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  /* film grain (two noises: a light one and a dark one), fine and still, and the dust that catches the light */
+  --grain-night: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.4 0 0 -0.19' result='b'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch' seed='19'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.36 0 0 0 -0.1725'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain-day: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0 0 -0.08' result='b'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch' seed='19'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.2 0 0 0 -0.1'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   --dust: url("../img/sky/dust.png");
 
   --b3d-font-label: "D-DIN PRO";
@@ -58,121 +78,185 @@
 
 /* Colours. Dark is the site's own look; the head of every page sets data-theme="dark" until someone
    picks Light (data-theme="light") or System (no data-theme: the phone or computer decides).
-   .night is always dark: the top of the home page and the footer are the night sky in light mode too.
+   .night is always dark: the footer is the night sky in light mode too. The sky at the top of the
+   home page follows the mode: a night sky in dark mode, a pale sky with the same light in light
+   mode (--sky-bloom and --sky-alt soften its light there, so the words over it stay clear).
    The 3D map has its own day/night switch, so the same two sets also apply to just the map
-   (.b3d-stage[data-scene]). */
+   (.b3d-stage[data-scene]). Both sets take their colours from the palette (above), which each season
+   replaces (seasons.css). (The page and the map's background stay plain colours: scripts read them,
+   for the browser's bar and the map's sky.) */
 :root, .b3d-stage[data-scene="day"] {
-  --bg: #eef1f8;
-  --bg-2: #e2e7f2;
+  --bg: var(--day-bg);
+  --bg-2: var(--day-bg-2);
   --surface: rgba(255, 255, 255, 0.76);
-  --surface-solid: #fbfcff;
-  --surface-2: #f2f5fb;
-  --ink: #080e22;
-  --ink-body: #1c2543;
-  --ink-2: #384262;
-  --ink-3: #5c6787;
-  --line: #d8deeb;
-  --line-2: #c3cbdd;
-  --accent: #2b54d6;
-  --accent-soft: rgba(43, 84, 214, 0.1);
-  --link: #2246c0;
-  --ember: #c94d17;
+  --surface-solid: var(--day-surface);
+  --surface-2: var(--day-surface-2);
+  --ink: var(--day-ink);
+  --ink-body: var(--day-ink-body);
+  --ink-2: var(--day-ink-2);
+  --ink-3: var(--day-ink-3);
+  --line: var(--day-line);
+  --line-2: var(--day-line-2);
+  --accent: var(--day-accent);
+  --accent-soft: color-mix(in srgb, var(--day-accent) 10%, transparent);
+  --link: var(--day-link);
+  --ember: var(--day-ember);
   --error: #b3261e;
-  --glass: rgba(249, 251, 255, 0.74);
-  --btn-bg: #1b2756;
-  --btn-bg-2: #070c20;
+  --glass: color-mix(in srgb, var(--day-surface) 74%, transparent);
+  --btn-bg: var(--day-btn);
+  --btn-bg-2: var(--day-btn-2);
   --btn-ink: #f4f6ff;
   --btn-edge: rgba(255, 255, 255, 0.2);
-  --btn-glow: rgba(36, 70, 200, 0.5);
-  --plate: linear-gradient(180deg, #1d2a58, #0a1027);
+  --btn-glow: color-mix(in srgb, var(--day-accent) 50%, transparent);
+  --plate: linear-gradient(180deg, var(--day-btn), var(--day-btn-2));
   --plate-ink: #eef2fc;
   --edge: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   --grain: var(--grain-day);
   --bloom: 24%;        /* how strongly coloured light shows on this ground */
   --sky-1: 13%;
   --sky-2: 9%;
-  --shadow-s: 0 1px 2px rgba(15, 25, 60, 0.08);
-  --shadow: 0 1px 2px rgba(15, 25, 60, 0.06), 0 16px 36px -22px rgba(15, 25, 60, 0.34);
-  --shadow-l: 0 2px 8px rgba(15, 25, 60, 0.08), 0 30px 64px -28px rgba(15, 25, 60, 0.42);
-  --b3d-bg: #e6eaf3;
+  --glow-1: var(--day-glow-1);
+  --glow-2: var(--day-glow-2);
+  --glow-3: var(--day-glow-3);
+  --glow-core: var(--day-glow-core);
+  --sky-top: var(--day-sky-1);
+  --sky-mid: var(--day-sky-2);
+  --sky-low: var(--day-sky-3);
+  --tint: var(--day-tint);
+  --pre: var(--day-pre);
+  --deep: var(--day-deep);
+  --glow-1b: var(--day-glow-1b);
+  --glow-2b: var(--day-glow-2b);
+  --glow-3b: var(--day-glow-3b);
+  --sky-bloom: 0.55;   /* how strong the light in the sky is, and its second colours */
+  --sky-alt: 0.4;
+  --ray: var(--day-glow-2);
+  --glint-glow: drop-shadow(0 0 2px color-mix(in srgb, var(--day-glow-2) 85%, transparent)) drop-shadow(0 0 7px color-mix(in srgb, var(--day-glow-1) 65%, transparent));
+  --star-glow: drop-shadow(0 0 1.5px color-mix(in srgb, var(--day-glow-2) 85%, transparent)) drop-shadow(0 0 5px color-mix(in srgb, var(--day-glow-1) 60%, transparent));
+  --dust-look: saturate(1.6) brightness(0.72);   /* dust that shows on the light */
+  --motes-look: saturate(1.6) brightness(0.72);
+  --shadow-s: 0 1px 2px color-mix(in srgb, var(--day-shade) 8%, transparent);
+  --shadow: 0 1px 2px color-mix(in srgb, var(--day-shade) 6%, transparent), 0 16px 36px -22px color-mix(in srgb, var(--day-shade) 34%, transparent);
+  --shadow-l: 0 2px 8px color-mix(in srgb, var(--day-shade) 8%, transparent), 0 30px 64px -28px color-mix(in srgb, var(--day-shade) 42%, transparent);
+  --b3d-bg: var(--day-b3d);
   --river-ink: #2f6fb0;
   --river-glow: rgba(255, 255, 255, 0.9);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #04060d;
-    --bg-2: #0a0f1d;
-    --surface: rgba(17, 24, 46, 0.62);
-    --surface-solid: #0d1324;
-    --surface-2: rgba(36, 48, 86, 0.5);
-    --ink: #eef2fc;
-    --ink-body: #cbd3e6;
-    --ink-2: #adb8d3;
-    --ink-3: #7c88a8;
-    --line: rgba(150, 175, 255, 0.13);
-    --line-2: rgba(150, 175, 255, 0.24);
-    --accent: #8eaeff;
-    --accent-soft: rgba(110, 145, 255, 0.15);
-    --link: #a8bfff;
-    --ember: #ff8d52;
+    --bg: var(--night-bg);
+    --bg-2: var(--night-bg-2);
+    --surface: color-mix(in srgb, var(--night-surface) 62%, transparent);
+    --surface-solid: color-mix(in srgb, var(--night-surface) 62%, var(--night-bg));
+    --surface-2: color-mix(in srgb, var(--night-surface-2) 50%, transparent);
+    --ink: var(--night-ink);
+    --ink-body: var(--night-ink-body);
+    --ink-2: var(--night-ink-2);
+    --ink-3: var(--night-ink-3);
+    --line: color-mix(in srgb, var(--night-tint) 13%, transparent);
+    --line-2: color-mix(in srgb, var(--night-tint) 24%, transparent);
+    --accent: var(--night-accent);
+    --accent-soft: color-mix(in srgb, var(--night-accent) 15%, transparent);
+    --link: var(--night-link);
+    --ember: var(--night-ember);
     --error: #ff9a90;
-    --glass: rgba(8, 12, 26, 0.62);
+    --glass: color-mix(in srgb, var(--night-bg-2) 62%, transparent);
     --btn-bg: #ffffff;
-    --btn-bg-2: #c9d6ff;
-    --btn-ink: #050816;
+    --btn-bg-2: var(--night-btn-2);
+    --btn-ink: var(--night-bg);
     --btn-edge: rgba(255, 255, 255, 0.9);
-    --btn-glow: rgba(110, 150, 255, 0.65);
-    --plate: linear-gradient(180deg, rgba(170, 192, 255, 0.2), rgba(170, 192, 255, 0.06));
-    --plate-ink: #eef2fc;
+    --btn-glow: color-mix(in srgb, var(--night-accent) 65%, transparent);
+    --plate: linear-gradient(180deg, color-mix(in srgb, var(--night-tint) 20%, transparent), color-mix(in srgb, var(--night-tint) 6%, transparent));
+    --plate-ink: var(--night-ink);
     --edge: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     --grain: var(--grain-night);
     --bloom: 36%;
     --sky-1: 15%;
     --sky-2: 8%;
+    --glow-1: var(--night-glow-1);
+    --glow-2: var(--night-glow-2);
+    --glow-3: var(--night-glow-3);
+    --glow-core: var(--night-glow-core);
+    --sky-top: var(--night-sky-1);
+    --sky-mid: var(--night-sky-2);
+    --sky-low: var(--night-sky-3);
+    --tint: var(--night-tint);
+    --pre: var(--night-pre);
+    --deep: var(--night-deep);
+    --glow-1b: var(--night-glow-1b);
+    --glow-2b: var(--night-glow-2b);
+    --glow-3b: var(--night-glow-3b);
+    --sky-bloom: 1;
+    --sky-alt: 1;
+    --ray: var(--night-tint);
+    --glint-glow: drop-shadow(0 0 4px rgba(255, 228, 200, 0.95)) drop-shadow(0 0 14px color-mix(in srgb, var(--night-tint) 62%, transparent));
+    --star-glow: drop-shadow(0 0 3px rgba(255, 236, 214, 0.9)) drop-shadow(0 0 8px color-mix(in srgb, var(--night-tint) 70%, transparent));
+    --dust-look: none;
+    --motes-look: brightness(1.9);
     --shadow-s: 0 1px 2px rgba(0, 0, 0, 0.5);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -22px rgba(0, 0, 0, 0.95);
     --shadow-l: 0 2px 10px rgba(0, 0, 0, 0.45), 0 30px 70px -30px rgba(0, 0, 0, 1);
-    --b3d-bg: #070b17;
+    --b3d-bg: var(--night-b3d);
     --river-ink: #8fc0ff;
     --river-glow: rgba(90, 150, 255, 0.6);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"], .night, .b3d-stage[data-scene="night"] {
-  --bg: #04060d;
-  --bg-2: #0a0f1d;
-  --surface: rgba(17, 24, 46, 0.62);
-  --surface-solid: #0d1324;
-  --surface-2: rgba(36, 48, 86, 0.5);
-  --ink: #eef2fc;
-  --ink-body: #cbd3e6;
-  --ink-2: #adb8d3;
-  --ink-3: #7c88a8;
-  --line: rgba(150, 175, 255, 0.13);
-  --line-2: rgba(150, 175, 255, 0.24);
-  --accent: #8eaeff;
-  --accent-soft: rgba(110, 145, 255, 0.15);
-  --link: #a8bfff;
-  --ember: #ff8d52;
+  --bg: var(--night-bg);
+  --bg-2: var(--night-bg-2);
+  --surface: color-mix(in srgb, var(--night-surface) 62%, transparent);
+  --surface-solid: color-mix(in srgb, var(--night-surface) 62%, var(--night-bg));
+  --surface-2: color-mix(in srgb, var(--night-surface-2) 50%, transparent);
+  --ink: var(--night-ink);
+  --ink-body: var(--night-ink-body);
+  --ink-2: var(--night-ink-2);
+  --ink-3: var(--night-ink-3);
+  --line: color-mix(in srgb, var(--night-tint) 13%, transparent);
+  --line-2: color-mix(in srgb, var(--night-tint) 24%, transparent);
+  --accent: var(--night-accent);
+  --accent-soft: color-mix(in srgb, var(--night-accent) 15%, transparent);
+  --link: var(--night-link);
+  --ember: var(--night-ember);
   --error: #ff9a90;
-  --glass: rgba(8, 12, 26, 0.62);
+  --glass: color-mix(in srgb, var(--night-bg-2) 62%, transparent);
   --btn-bg: #ffffff;
-  --btn-bg-2: #c9d6ff;
-  --btn-ink: #050816;
+  --btn-bg-2: var(--night-btn-2);
+  --btn-ink: var(--night-bg);
   --btn-edge: rgba(255, 255, 255, 0.9);
-  --btn-glow: rgba(110, 150, 255, 0.65);
-  --plate: linear-gradient(180deg, rgba(170, 192, 255, 0.2), rgba(170, 192, 255, 0.06));
-  --plate-ink: #eef2fc;
+  --btn-glow: color-mix(in srgb, var(--night-accent) 65%, transparent);
+  --plate: linear-gradient(180deg, color-mix(in srgb, var(--night-tint) 20%, transparent), color-mix(in srgb, var(--night-tint) 6%, transparent));
+  --plate-ink: var(--night-ink);
   --edge: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   --grain: var(--grain-night);
   --bloom: 36%;
   --sky-1: 15%;
   --sky-2: 8%;
+  --glow-1: var(--night-glow-1);
+  --glow-2: var(--night-glow-2);
+  --glow-3: var(--night-glow-3);
+  --glow-core: var(--night-glow-core);
+  --sky-top: var(--night-sky-1);
+  --sky-mid: var(--night-sky-2);
+  --sky-low: var(--night-sky-3);
+  --tint: var(--night-tint);
+  --pre: var(--night-pre);
+  --deep: var(--night-deep);
+  --glow-1b: var(--night-glow-1b);
+  --glow-2b: var(--night-glow-2b);
+  --glow-3b: var(--night-glow-3b);
+  --sky-bloom: 1;
+  --sky-alt: 1;
+  --ray: var(--night-tint);
+  --glint-glow: drop-shadow(0 0 4px rgba(255, 228, 200, 0.95)) drop-shadow(0 0 14px color-mix(in srgb, var(--night-tint) 62%, transparent));
+  --star-glow: drop-shadow(0 0 3px rgba(255, 236, 214, 0.9)) drop-shadow(0 0 8px color-mix(in srgb, var(--night-tint) 70%, transparent));
+  --dust-look: none;
+  --motes-look: brightness(1.9);
   --shadow-s: 0 1px 2px rgba(0, 0, 0, 0.5);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -22px rgba(0, 0, 0, 0.95);
   --shadow-l: 0 2px 10px rgba(0, 0, 0, 0.45), 0 30px 70px -30px rgba(0, 0, 0, 1);
-  --b3d-bg: #070b17;
+  --b3d-bg: var(--night-b3d);
   --river-ink: #8fc0ff;
   --river-glow: rgba(90, 150, 255, 0.6);
   color-scheme: dark;
@@ -216,7 +300,7 @@ a { color: var(--link); }
 ::selection { background: color-mix(in srgb, var(--accent) 40%, transparent); color: var(--ink); }
 
 /* A glint: a four-point star, a bright core with two thin rays that taper to nothing (the long one
-   lies flat). --g is how far its rays reach. It only shows on the dark. */
+   lies flat). --g is how far its rays reach. On the light its glow is coloured, so it still shows. */
 .glint {
   --g: 72px;
   position: absolute;
@@ -227,7 +311,7 @@ a { color: var(--link); }
     radial-gradient(circle closest-side, #fff 0 6%, rgba(255, 246, 234, 0.8) 12%, rgba(255, 216, 182, 0.26) 28%, transparent 60%),
     radial-gradient(50% 1.5px at 50% 50%, #fff, rgba(255, 250, 242, 0.5) 45%, transparent),
     radial-gradient(1.5px 34% at 50% 50%, #fff, rgba(255, 250, 242, 0.45) 45%, transparent);
-  filter: drop-shadow(0 0 4px rgba(255, 228, 200, 0.95)) drop-shadow(0 0 14px rgba(140, 172, 255, 0.55));
+  filter: var(--glint-glow);
 }
 
 /* The symbol: the Ringbau's plan in an arched window, lit from inside, the light strongest at its crown */
@@ -240,11 +324,11 @@ a { color: var(--link); }
   border-radius: 19px 19px 9px 9px;
   background:
     radial-gradient(120% 75% at 50% 0%, color-mix(in srgb, var(--glow-1) 80%, #fff), transparent 62%),
-    linear-gradient(180deg, #15224c, #060a17);
+    linear-gradient(180deg, color-mix(in srgb, var(--night-glow-1) 22%, var(--night-sky-2)), var(--night-sky-1));
   color: #f2f5ff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 0 0 1px rgba(165, 190, 255, 0.3), 0 0 22px -6px color-mix(in srgb, var(--glow-1) 85%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 0 0 1px color-mix(in srgb, var(--night-tint) 30%, transparent), 0 0 22px -6px color-mix(in srgb, var(--glow-1) 85%, transparent);
 }
-.symbol-plan { width: 23px; height: auto; margin-top: 4px; filter: drop-shadow(0 0 3px rgba(200, 215, 255, 0.6)); }
+.symbol-plan { width: 23px; height: auto; margin-top: 4px; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--night-tint) 60%, transparent)); }
 .symbol-s { width: 34px; height: 38px; border-radius: 17px 17px 8px 8px; }
 .symbol-s .symbol-plan { width: 20px; }
 
@@ -307,7 +391,7 @@ a { color: var(--link); }
   border-radius: 50% 50% 10px 10px / 28px 28px 10px 10px;
   background: var(--plate);
   color: var(--plate-ink);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(165, 190, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 1px color-mix(in srgb, var(--night-tint) 22%, transparent);
 }
 .arch b, .sign-seg b { font: 700 1.875rem/1 var(--font); font-variant-numeric: tabular-nums; letter-spacing: -0.005em; }
 .arch em, .sign-seg em { margin-top: 5px; font: 500 0.625rem/1 var(--font-label); font-style: normal; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; }
@@ -759,20 +843,24 @@ a.fact:hover .fact-act { background: linear-gradient(180deg, var(--btn-bg), var(
 /* Home ------------------------------------------------------------------------------------------------ */
 .home { padding: 0 0 72px; }
 
-/* The night sky at the top: deep at the top, cool light rising behind the photo, a warm edge low down,
-   a breath of violet high up, the dust gathered round the light, and the grain over all of it */
+/* The sky at the top: deep at the top, cool light rising behind the photo, a warm edge low down,
+   a breath of colour high up, the dust gathered round the light, and the grain over all of it. In
+   light mode it is the same sky by day: pale, its light softer (--sky-bloom). --bloom-y is how far
+   down the cool light is brightest: on a phone, low behind the door finder's glass, so the words
+   above it stay clear; on a wide screen, behind the photo. */
 .sky {
+  --bloom-y: 86%;
   position: relative;
   isolation: isolate;
   overflow: hidden;
   background-color: var(--bg);
   background-image:
     var(--grain),
-    radial-gradient(ellipse 62% 52% at 34% 76%, color-mix(in srgb, var(--glow-1) 52%, transparent), transparent 72%),
-    radial-gradient(ellipse 44% 34% at 62% 104%, color-mix(in srgb, var(--glow-2) 40%, transparent), transparent 72%),
-    radial-gradient(ellipse 38% 34% at 96% 4%, color-mix(in srgb, var(--glow-3) 24%, transparent), transparent 70%),
-    radial-gradient(ellipse 46% 36% at 16% 24%, color-mix(in srgb, var(--glow-1) 15%, transparent), transparent 72%),
-    linear-gradient(180deg, #010208, #050816 46%, #0a1024);
+    radial-gradient(ellipse 62% 52% at 34% var(--bloom-y), color-mix(in srgb, var(--glow-1) calc(52% * var(--sky-bloom)), transparent), transparent 72%),
+    radial-gradient(ellipse 44% 34% at 62% 104%, color-mix(in srgb, var(--glow-2) calc(40% * var(--sky-bloom)), transparent), transparent 72%),
+    radial-gradient(ellipse 38% 34% at 96% 4%, color-mix(in srgb, var(--glow-3) calc(24% * var(--sky-bloom)), transparent), transparent 70%),
+    radial-gradient(ellipse 46% 36% at 16% 24%, color-mix(in srgb, var(--glow-1) calc(15% * var(--sky-bloom)), transparent), transparent 72%),
+    linear-gradient(180deg, var(--sky-top), var(--sky-mid) 46%, var(--sky-low));
 }
 .sky::before {
   content: "";
@@ -780,8 +868,9 @@ a.fact:hover .fact-act { background: linear-gradient(180deg, var(--btn-bg), var(
   inset: 0;
   z-index: -1;
   background: var(--dust) 0 0 / 320px 320px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 72% at 36% 72%, #000 12%, rgba(0, 0, 0, 0.42) 56%, rgba(0, 0, 0, 0.16) 100%);
-  mask-image: radial-gradient(ellipse 70% 72% at 36% 72%, #000 12%, rgba(0, 0, 0, 0.42) 56%, rgba(0, 0, 0, 0.16) 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 72% at 36% calc(var(--bloom-y) - 4%), #000 12%, rgba(0, 0, 0, 0.42) 56%, rgba(0, 0, 0, 0.16) 100%);
+  mask-image: radial-gradient(ellipse 70% 72% at 36% calc(var(--bloom-y) - 4%), #000 12%, rgba(0, 0, 0, 0.42) 56%, rgba(0, 0, 0, 0.16) 100%);
+  filter: var(--dust-look);
   pointer-events: none;
 }
 
@@ -791,7 +880,7 @@ a.fact:hover .fact-act { background: linear-gradient(180deg, var(--btn-bg), var(
   margin: 10px 10px 0;
   padding: 28px max(18px, calc((100% - var(--wide)) / 2)) 18px;
   border-radius: var(--r-xl);
-  box-shadow: inset 0 0 0 1px rgba(150, 175, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 14%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 .home-top > * { min-width: 0; }
 
@@ -805,18 +894,18 @@ a.fact:hover .fact-act { background: linear-gradient(180deg, var(--btn-bg), var(
   margin: 0;
   padding: 9px 16px 9px 36px;
   border-radius: 999px;
-  background: rgba(190, 205, 255, 0.07);
-  box-shadow: inset 0 0 0 1px rgba(170, 192, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--tint) 7%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 20%, transparent), var(--edge);
   line-height: 1;
 }
 .tag .glint { --g: 34px; left: 1px; top: 50%; translate: 0 -50%; }
 .tag-name, .tag-district { font: 600 0.75rem/1 var(--font); letter-spacing: 0.14em; text-transform: uppercase; }
-.tag-district { font-weight: 500; color: var(--ink-3); }
-.tag-district::before { content: ""; display: inline-block; width: 14px; height: 1px; margin-right: 10px; vertical-align: 0.3em; background: var(--ink-3); }
+.tag-district { font-weight: 500; color: var(--ink-2); }
+.tag-district::before { content: ""; display: inline-block; width: 14px; height: 1px; margin-right: 10px; vertical-align: 0.3em; background: currentColor; opacity: 0.6; }
 
 .hero-title { margin: 22px 0 0; font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
-.hero-pre { display: block; font-size: clamp(2.125rem, 10.5vw, 3.75rem); font-style: italic; line-height: 1; letter-spacing: 0; color: #c3cfff; }
-.hero-main { display: block; margin-top: -0.04em; font-size: clamp(3.25rem, 15.4vw, 8.5rem); line-height: 0.95; letter-spacing: -0.02em; color: #f5f7ff; text-shadow: 0 0 42px rgba(130, 165, 255, 0.4); }
+.hero-pre { display: block; font-size: clamp(2.125rem, 10.5vw, 3.75rem); font-style: italic; line-height: 1; letter-spacing: 0; color: var(--pre); }
+.hero-main { display: block; margin-top: -0.04em; font-size: clamp(3.25rem, 15.4vw, 8.5rem); line-height: 0.95; letter-spacing: -0.02em; color: var(--ink); text-shadow: 0 0 42px color-mix(in srgb, var(--glow-1) calc(40% * var(--sky-bloom)), transparent); }
 
 /* The photo is a horizon: light comes round the edge of its glass (the halo), cool above and warm
    below, in a thin spectrum, and a glint rests on its crown */
@@ -830,7 +919,7 @@ a.fact:hover .fact-act { background: linear-gradient(180deg, var(--btn-bg), var(
   object-fit: cover;
   object-position: 40% 50%; /* keeps the whole ring in view */
   border-radius: var(--arch);
-  background: #0b1228;
+  background: var(--sky-low);
 }
 .halo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .halo::before { /* the spectrum, leaking out round the edge of the glass */
@@ -838,16 +927,16 @@ a.fact:hover .fact-act { background: linear-gradient(180deg, var(--btn-bg), var(
   position: absolute;
   inset: -4px -5px -2px;
   border-radius: var(--arch);
-  background: conic-gradient(from -8deg at 50% 46%, var(--glow-core) 0deg, #ffe56a 34deg, #73e08c 62deg, #3cc6e6 92deg, #5b7cff 122deg, #a86bff 150deg, #ff5a8a 172deg, var(--glow-2) 196deg, #ffa63d 222deg, #73e08c 252deg, #3cc6e6 282deg, #8a7bff 312deg, #ff6b9a 336deg, var(--glow-core) 360deg);
+  background: conic-gradient(from calc(var(--turn, 0deg) - 8deg) at 50% 46%, var(--glow-core) 0deg, #ffe56a 34deg, #73e08c 62deg, #3cc6e6 92deg, #5b7cff 122deg, #a86bff 150deg, #ff5a8a 172deg, var(--glow-2) 196deg, #ffa63d 222deg, #73e08c 252deg, #3cc6e6 282deg, #8a7bff 312deg, #ff6b9a 336deg, var(--glow-core) 360deg);
   filter: blur(16px) saturate(1.15);
-  opacity: 0.9;
+  opacity: calc(0.5 + 0.4 * var(--sky-bloom));
 }
-.halo::after { /* the bloom, spilling out into the dark */
+.halo::after { /* the bloom, spilling out into the sky */
   content: "";
   position: absolute;
   inset: -20% -14% -14%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow-1) 62%, transparent), color-mix(in srgb, var(--glow-1) 20%, transparent) 58%, transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow-1) calc(62% * var(--sky-bloom)), transparent), color-mix(in srgb, var(--glow-1) calc(20% * var(--sky-bloom)), transparent) 58%, transparent);
   filter: blur(8px);
 }
 /* the glass over the photo: the bright rim of the horizon along its crown, the edges going dark, grain */
@@ -856,11 +945,37 @@ a.fact:hover .fact-act { background: linear-gradient(180deg, var(--btn-bg), var(
   inset: 0;
   z-index: 1;
   border-radius: var(--arch);
-  background: var(--grain), radial-gradient(118% 92% at 50% 42%, transparent 58%, rgba(2, 4, 14, 0.5) 100%);
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(205, 218, 255, 0.2), inset 0 30px 36px -30px rgba(205, 222, 255, 0.85);
+  background: var(--grain), radial-gradient(118% 92% at 50% 42%, transparent 58%, color-mix(in srgb, var(--night-deep) 50%, transparent) 100%);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px color-mix(in srgb, var(--night-tint) 22%, transparent), inset 0 30px 36px -30px color-mix(in srgb, color-mix(in srgb, var(--night-tint) 70%, #fff) 85%, transparent);
   pointer-events: none;
 }
+.hero-glass::after { /* and a thin spectrum along its edge, turning with the halo */
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--turn, 0deg) at 50% 46%, var(--spectrum));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.7;
+}
 .glint-horizon { --g: 150px; z-index: 3; left: 63%; top: 1%; translate: -50% -50%; }
+/* now and then the glint flares: a long cross of light that opens and goes */
+.flare {
+  position: absolute;
+  z-index: 3;
+  left: 63%;
+  top: 1%;
+  width: 230px;
+  height: 230px;
+  translate: -50% -50%;
+  background: radial-gradient(50% 1px at 50% 50%, #fff, rgba(255, 250, 242, 0.35) 50%, transparent), radial-gradient(1px 50% at 50% 50%, #fff, rgba(255, 250, 242, 0.35) 50%, transparent);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--tint) 90%, transparent));
+  opacity: 0;
+  pointer-events: none;
+}
 
 .hero-chip {
   position: absolute;
@@ -873,21 +988,22 @@ a.fact:hover .fact-act { background: linear-gradient(180deg, var(--btn-bg), var(
   max-width: calc(100% - 24px);
   padding: 7px 14px 7px 7px;
   border-radius: 999px;
-  background: rgba(5, 9, 22, 0.56);
+  background: var(--glass);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   backdrop-filter: blur(14px) saturate(1.4);
-  box-shadow: inset 0 0 0 1px rgba(170, 192, 255, 0.2);
-  color: #eef2fc;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 20%, transparent);
+  color: var(--ink);
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.2;
 }
-.hero-chip b { flex: none; padding: 6px 10px; border-radius: 999px; background: linear-gradient(180deg, #fff, #cbd7ff); color: #050816; box-shadow: 0 0 16px -4px rgba(150, 180, 255, 0.9); font: 700 0.6875rem/1 var(--font-label); letter-spacing: 0.08em; }
-.hero-intro { padding-top: 0; font-size: 1.125rem; color: var(--ink-2); }
+.hero-chip b { flex: none; padding: 6px 10px; border-radius: 999px; background: linear-gradient(180deg, var(--btn-bg), var(--btn-bg-2)); color: var(--btn-ink); box-shadow: 0 0 16px -4px var(--btn-glow); font: 700 0.6875rem/1 var(--font-label); letter-spacing: 0.08em; }
+.hero-intro { padding-top: 0; font-size: 1.125rem; color: var(--ink-body); }
 .hero-intro h2 { margin: 0 0 0.25em; font: 400 2.25rem/1 var(--font-display); color: var(--ink); }
 .hero-intro > :last-child { margin-bottom: 0; }
 
-/* "Find a door": a pane of night glass with three arched windows, warm light low in one corner */
+/* "Find a door": a pane of glass with three arched windows, warm light low in one corner, and the
+   edge of a planet coming up behind it, lit from beyond (in light mode, a pale planet at dawn) */
 .door-finder {
   --horizon: 142px; /* how high the planet's edge stands above the bottom: just over the input */
   position: relative;
@@ -895,14 +1011,25 @@ a.fact:hover .fact-act { background: linear-gradient(180deg, var(--btn-bg), var(
   padding: 22px 18px 18px;
   border-radius: var(--r-xl);
   background:
-    radial-gradient(520px 250px at 50% calc(100% + 250px - var(--horizon)), #03050d 98.3%, rgba(255, 226, 192, 0.95) 99.25%, color-mix(in srgb, var(--glow-2) 72%, transparent) 100.2%, color-mix(in srgb, var(--glow-1) 34%, transparent) 104%, transparent 118%),
+    radial-gradient(520px 250px at 50% calc(100% + 250px - var(--horizon)), var(--deep) 98.3%, color-mix(in srgb, color-mix(in srgb, var(--glow-2) 25%, #fff) 95%, transparent) 99.25%, color-mix(in srgb, var(--glow-2) 72%, transparent) 100.2%, color-mix(in srgb, var(--glow-1) 34%, transparent) 104%, transparent 118%),
     radial-gradient(90% 70% at 104% 108%, color-mix(in srgb, var(--glow-2) 30%, transparent), transparent 70%),
     radial-gradient(80% 60% at -4% -10%, color-mix(in srgb, var(--glow-1) 30%, transparent), transparent 70%),
-    rgba(9, 14, 30, 0.6);
+    var(--glass);
   -webkit-backdrop-filter: blur(18px) saturate(1.3);
   backdrop-filter: blur(18px) saturate(1.3);
-  box-shadow: inset 0 0 0 1px rgba(160, 185, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 18%, transparent), var(--edge), var(--shadow-l);
   color: var(--ink);
+}
+.door-finder > :not(.sky-stars, .season-air, .season-shade) { position: relative; z-index: 1; }
+/* the planet's rim slowly changes colour: a second rim, in the season's other colours, fades in and out over it */
+.door-finder::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(520px 250px at 50% calc(100% + 250px - var(--horizon)), var(--deep) 98.3%, color-mix(in srgb, color-mix(in srgb, var(--glow-2b) 25%, #fff) 95%, transparent) 99.25%, color-mix(in srgb, var(--glow-2b) 72%, transparent) 100.2%, color-mix(in srgb, var(--glow-1b) 34%, transparent) 104%, transparent 118%);
+  opacity: 0;
+  pointer-events: none;
 }
 /* where the light comes over the planet's edge, a glint */
 .door-finder::after {
@@ -1045,7 +1172,7 @@ a.fact:hover .fact-act { background: linear-gradient(180deg, var(--btn-bg), var(
   background-image:
     var(--grain),
     radial-gradient(70% 240px at 50% 0%, color-mix(in srgb, var(--glow-1) 26%, transparent), transparent 75%),
-    linear-gradient(#050914, #010205 70%);
+    linear-gradient(var(--sky-mid), var(--sky-top) 70%);
   color: var(--ink-2);
   font-size: 0.9375rem;
   line-height: 1.55;
@@ -1061,11 +1188,24 @@ a.fact:hover .fact-act { background: linear-gradient(180deg, var(--btn-bg), var(
   mask-image: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.25));
   pointer-events: none;
 }
-.dye-strip { position: relative; height: 2px; margin-inline: calc(-1 * var(--gutter)); }
-.dye-line { position: absolute; inset: 0; display: flex; }
-.dye-line i { flex: 1; background: var(--c); box-shadow: 0 0 10px 1px var(--c), 0 0 26px 2px color-mix(in srgb, var(--c) 50%, transparent); }
-.dye-line i:first-child { -webkit-mask-image: linear-gradient(90deg, transparent, #000); mask-image: linear-gradient(90deg, transparent, #000); }
-.dye-line i:last-child { -webkit-mask-image: linear-gradient(90deg, #000, transparent); mask-image: linear-gradient(90deg, #000, transparent); }
+.dye-strip { --dye-tile: 390px; position: relative; height: 2px; margin-inline: calc(-1 * var(--gutter)); }
+/* the nine dyes run into each other in one band (--dyes, from the wings in footer.html), fading out at
+   both ends; a wide soft glow, a narrower one and the line itself. Each is one tile longer than the
+   footer, so it can flow along by a tile and start again without a seam (Light in motion). */
+.dye-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -20px;
+  height: 42px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
+}
+.dye-line i { position: absolute; left: 0; width: calc(100% + var(--dye-tile)); background: linear-gradient(90deg, var(--dyes)) 0 0 / var(--dye-tile) 100%; }
+.dye-line i:nth-child(1) { top: 14px; height: 14px; filter: blur(10px); opacity: 0.55; }
+.dye-line i:nth-child(2) { top: 18px; height: 6px; filter: blur(4px); opacity: 0.9; }
+.dye-line i:nth-child(3) { top: 20px; height: 2px; }
 .dye-strip::before { /* the light of the horizon, rising into the page above it */
   content: "";
   position: absolute;
@@ -1092,7 +1232,7 @@ a.fact:hover .fact-act { background: linear-gradient(180deg, var(--btn-bg), var(
   white-space: nowrap;
   user-select: none;
   color: transparent;
-  background: linear-gradient(180deg, rgba(196, 212, 255, 0.26), rgba(196, 212, 255, 0.04) 78%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tint) 26%, transparent), color-mix(in srgb, var(--tint) 4%, transparent) 78%);
   -webkit-background-clip: text;
   background-clip: text;
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -1129,11 +1269,11 @@ a.fact:hover .fact-act { background: linear-gradient(180deg, var(--btn-bg), var(
     var(--grain-night),
     radial-gradient(90% 120% at 100% 110%, color-mix(in srgb, var(--glow-2) 40%, transparent), transparent 70%),
     radial-gradient(80% 110% at 0% -10%, color-mix(in srgb, var(--glow-1) 55%, transparent), transparent 70%),
-    #060a18;
-  color: #eef2fc;
-  box-shadow: inset 0 0 0 1px rgba(160, 185, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--shadow);
+    var(--night-bg-2);
+  color: var(--night-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--night-tint) 20%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--shadow);
 }
-.calc-result strong { display: block; margin-top: 6px; font: 400 2.75rem/1 var(--font-display); letter-spacing: 0; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 0 30px rgba(140, 170, 255, 0.5); }
+.calc-result strong { display: block; margin-top: 6px; font: 400 2.75rem/1 var(--font-display); letter-spacing: 0; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 0 30px color-mix(in srgb, var(--night-glow-1) 50%, transparent); }
 
 /* 3D map -------------------------------------------------------------------------------------------- */
 .page-map { max-width: calc(var(--wide) + 2 * var(--gutter)); }
@@ -1446,9 +1586,97 @@ a.fact:hover .fact-act { background: linear-gradient(180deg, var(--btn-bg), var(
   .b3d-places-label { grid-column: 1 / -1; }
 }
 
+/* Light in motion -------------------------------------------------------------------------------------
+   The light in the sky is alive, slowly, like a long exposure still going: stars come and go, a
+   second colour breathes over each bloom, the spectrum travels round the photo's glass, a beam of
+   light from the top corner catches dust drifting through it, and now and then a warm leak of light
+   passes over the right edge, as on old film, which also flickers, very slightly. The grain stays
+   still. It is all in the season's colours (seasons.css), by day as by night; sky.js adds the stars
+   and lets everything rest while it is off the screen (.is-resting). Under reduced motion none of it moves: the beam and
+   its dust stay, as light; what only comes and goes isn't there.
+   Nearly everything changes only its opacity or transform, which the graphics chip does on its own;
+   the spectrum steps round ten times a second rather than every frame. */
+@property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+.sky-light { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; contain: strict; }
+.sky-light > * { position: absolute; }
+/* the second colours, each over its bloom of the sky (.sky draws the blooms themselves) */
+.sky-bloom { opacity: 0; }
+.sky-bloom.is-1 { left: -28%; top: calc(var(--bloom-y) - 52%); width: 124%; height: 104%; background: radial-gradient(closest-side, color-mix(in srgb, var(--glow-1b) calc(50% * var(--sky-alt)), transparent), transparent 72%); }
+.sky-bloom.is-2 { left: 18%; top: 70%; width: 88%; height: 68%; background: radial-gradient(closest-side, color-mix(in srgb, var(--glow-2b) calc(38% * var(--sky-alt)), transparent), transparent 72%); }
+.sky-bloom.is-3 { left: 58%; top: -30%; width: 76%; height: 68%; background: radial-gradient(closest-side, color-mix(in srgb, var(--glow-3b) calc(30% * var(--sky-alt)), transparent), transparent 70%); }
+/* dust that twinkles: two more layers of it, in their own rhythms, round the light */
+.sky-dust {
+  inset: 0;
+  background: var(--dust) 110px 70px / 260px 260px;
+  filter: var(--dust-look);
+  opacity: 0;
+  -webkit-mask-image: radial-gradient(ellipse 70% 72% at 36% calc(var(--bloom-y) - 4%), #000 12%, rgba(0, 0, 0, 0.42) 56%, rgba(0, 0, 0, 0.16) 100%);
+  mask-image: radial-gradient(ellipse 70% 72% at 36% calc(var(--bloom-y) - 4%), #000 12%, rgba(0, 0, 0, 0.42) 56%, rgba(0, 0, 0, 0.16) 100%);
+}
+.sky-dust + .sky-dust { background-position: 210px 160px; background-size: 380px 380px; }
+/* the beam, and the dust drifting through it, brighter where the light catches it. --beam is where
+   it points (0deg is up) and --beam-w how wide it opens. */
+.sky-light { --beam: 98deg; --beam-w: 30deg; }
+.sky-beam { inset: 0; background: conic-gradient(from var(--beam) at -30px 40px, transparent 0deg, color-mix(in srgb, var(--ray) 7%, transparent) calc(var(--beam-w) * 0.2), color-mix(in srgb, var(--ray) 16%, transparent) calc(var(--beam-w) * 0.5), color-mix(in srgb, var(--ray) 7%, transparent) calc(var(--beam-w) * 0.8), transparent var(--beam-w)); }
+.sky-motes { inset: 0; overflow: hidden; -webkit-mask-image: conic-gradient(from var(--beam) at -30px 40px, transparent 0deg, #000 calc(var(--beam-w) * 0.27), #000 calc(var(--beam-w) * 0.73), transparent var(--beam-w)); mask-image: conic-gradient(from var(--beam) at -30px 40px, transparent 0deg, #000 calc(var(--beam-w) * 0.27), #000 calc(var(--beam-w) * 0.73), transparent var(--beam-w)); }
+.sky-motes i { position: absolute; left: 0; top: 0; width: calc(100% + 320px); height: calc(100% + 320px); background: var(--dust) 0 0 / 320px 320px; filter: var(--motes-look); opacity: 0.9; }
+@media (min-width: 1024px) { .sky-light { --beam: 97deg; --beam-w: 16deg; } }
+/* the light leak, warm, over the right edge */
+.sky-leak { right: -160px; top: 14%; width: 420px; height: 520px; background: radial-gradient(closest-side, color-mix(in srgb, var(--glow-2) calc(55% * var(--sky-bloom)), transparent), color-mix(in srgb, var(--glow-2b) calc(25% * var(--sky-bloom)), transparent) 45%, transparent); opacity: 0; }
+/* stars: a four-point glint that comes, turns a little and goes (sky.js scatters them) */
+.sky-stars { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.star {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  translate: -50% -50%;
+  background: radial-gradient(circle closest-side, #fff 0 10%, rgba(255, 246, 234, 0.75) 22%, transparent 62%), radial-gradient(50% 1px at 50% 50%, #fff, rgba(255, 250, 242, 0.4) 50%, transparent), radial-gradient(1px 50% at 50% 50%, #fff, rgba(255, 250, 242, 0.4) 50%, transparent);
+  filter: var(--star-glow);
+  opacity: 0;
+}
+/* on the planet's edge in the door finder: --dx from its middle, and how far the edge has fallen there */
+.door-finder .star { translate: -50% 50%; left: calc(50% + var(--dx)); bottom: calc(var(--horizon) - var(--fall)); }
+@media (min-width: 720px) { .flare { width: 320px; height: 320px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky-bloom.is-1 { animation: sky-fade 21s ease-in-out infinite alternate; }
+  .sky-bloom.is-2 { animation: sky-fade 27s ease-in-out -9s infinite alternate; }
+  .sky-bloom.is-3 { animation: sky-fade 16.5s ease-in-out -4s infinite alternate; }
+  .sky-dust { animation: sky-twinkle 6.45s ease-in-out infinite; }
+  .sky-dust + .sky-dust { animation-duration: 9.15s; animation-delay: -3.6s; }
+  .sky-beam { animation: flicker 3.6s steps(1, end) -1.1s infinite; }
+  .sky-motes i { animation: sky-drift 69s linear infinite; }
+  .sky-leak { animation: sky-leak 19.5s ease-in-out infinite; }
+  .star { animation: star var(--t) ease-in-out var(--d) infinite; }
+  .halo { animation: flicker 3.6s steps(1, end) -1.9s infinite; }
+  .halo::before, .hero-glass::after { animation: spectrum-turn 39s steps(390) infinite; }
+  .tag .glint { animation: glint-turn 48s linear infinite, glint-breathe 5.1s ease-in-out infinite, flicker 3.6s steps(1, end) -0.7s infinite; }
+  .glint-horizon { animation: glint-turn 66s linear infinite, glint-breathe 6.45s ease-in-out -1s infinite, flicker 3.6s steps(1, end) -1.6s infinite; }
+  .flare { animation: flare 11.25s ease-out infinite; }
+  .door-finder::before { animation: sky-fade 24s ease-in-out infinite alternate; }
+  .door-finder::after { animation: glint-turn 57s linear infinite, glint-breathe 7.95s ease-in-out -2s infinite, flicker 3.6s steps(1, end) -0.3s infinite; }
+  .dye-strip::before { animation: flicker 3.6s steps(1, end) -1.3s infinite; }
+  .dye-line i { animation: dye-flow 24s linear infinite; }
+  .is-resting *, .is-resting *::before, .is-resting *::after { animation-play-state: paused; }
+}
+@keyframes sky-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sky-twinkle { 0%, 100% { opacity: 0; } 50% { opacity: 0.9; } }
+@keyframes sky-drift { to { transform: translate(-320px, -320px); } }
+@keyframes sky-leak { 0%, 62%, 100% { opacity: 0; } 74% { opacity: 0.5; } 86% { opacity: 0.18; } }
+@keyframes star { 0%, 100% { opacity: 0; scale: 0.25; rotate: 0deg; } 45% { opacity: 1; scale: 1; rotate: 14deg; } 60% { opacity: 0.9; scale: 0.85; } }
+@keyframes spectrum-turn { to { --turn: 360deg; } }
+/* a glint is the same turned half way round, so it can turn for ever without a jump */
+@keyframes glint-turn { to { rotate: 180deg; } }
+@keyframes glint-breathe { 0%, 100% { scale: 0.92; } 20% { scale: 1.1; } 35% { scale: 0.96; } 55% { scale: 1.05; } 75% { scale: 0.98; } }
+/* film: the light dips a few per cent, at odd moments, a frame at a time */
+@keyframes flicker { 0% { opacity: 1; } 11% { opacity: 0.95; } 19% { opacity: 1; } 37% { opacity: 0.97; } 52% { opacity: 0.94; } 58% { opacity: 1; } 76% { opacity: 0.96; } 88% { opacity: 0.99; } }
+@keyframes flare { 0%, 72%, 100% { opacity: 0; scale: 0.5; } 80% { opacity: 1; scale: 1.5; } 88% { opacity: 0; scale: 1.8; } }
+@keyframes dye-flow { to { transform: translateX(calc(-1 * var(--dye-tile))); } }
+
 /* Motion ---------------------------------------------------------------------------------------------
    One quiet language everywhere: things ease out, nothing bounces, nothing takes much longer than a
-   third of a second (the light itself is slower: a glint breathes), and all of it switches off when
+   third of a second (the light itself is much slower: Light in motion, above), and all of it switches off when
    the phone or computer asks for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -1460,9 +1688,6 @@ a.fact:hover .fact-act { background: linear-gradient(180deg, var(--btn-bg), var(
   @keyframes rise { from { opacity: 0; translate: 0 26px; } }
   /* the photo waits until it can be shown whole: the home page marks it ready once it has arrived */
   html.js .hero-photo:not(.is-ready) { animation-play-state: paused; }
-  /* the glint on the horizon breathes, slowly */
-  .glint-horizon { animation: glint 6s ease-in-out infinite; }
-  @keyframes glint { 0%, 100% { scale: 0.92; opacity: 0.88; } 50% { scale: 1.06; opacity: 1; } }
   @supports (animation-timeline: view()) {
     .reveal, .tile, .qa, .place, .facts, .docs, .door-finder {
       animation: reveal linear both;
@@ -1523,6 +1748,7 @@ a.fact:hover .fact-act { background: linear-gradient(180deg, var(--btn-bg), var(
   .door-finder { --horizon: 154px; padding: 28px; }
   .hero-photo img { aspect-ratio: 16 / 10; }
   .glint-horizon { --g: 210px; }
+  .dye-strip { --dye-tile: 720px; }
   .footer-inner { grid-template-columns: auto minmax(0, 1fr); gap: 32px; padding-top: 56px; }
   .guide { margin-top: 72px; }
 }
@@ -1562,6 +1788,7 @@ a.fact:hover .fact-act { background: linear-gradient(180deg, var(--btn-bg), var(
     padding-top: 64px;
     padding-bottom: 48px;
   }
+  .sky { --bloom-y: 76%; }
   .hero-copy { grid-area: copy; }
   .hero-photo { grid-area: photo; }
   .hero-intro { grid-area: intro; padding-bottom: 6px; }

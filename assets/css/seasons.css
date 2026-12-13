@@ -1,10 +1,12 @@
 /* Wasserstadt Spindlersfeld · the seasons
-   The night stays; what changes with the year is its light, and what drifts through it. The head of
+   The sky stays; what changes with the year is its colours, and what drifts through it. The head of
    every page sets data-season on <html> (winter, spring, summer or autumn) before the first paint,
    from the calendar, and everything here hangs off that. Each season is:
 
-     light    the colour of the light in the sky: the cool bloom, the warm edge and the breath of
-              colour high up (--glow-1, --glow-2, --glow-3 in site.css), in light and in dark
+     colours  a palette taken from one of the photos of light the site's look comes from: one set for
+              the daylight page and one for the night (the --day-* and --night-* tokens of site.css):
+              its grounds, inks, lines and accents, and the light in the sky (the blooms, the warm
+              edge, the colour high up, and the second colours that breathe over them)
      glass    the photo is a window: frost on it in winter, rain in spring, warm light in summer and
               autumn (.hero-photo::before, and in spring a filter on the photo itself)
      moving   what seasons.js adds: things in the air (snow, rain, fireflies or fluff, dust) that stop
@@ -52,8 +54,8 @@ html.js .hero-photo:not(.glass-ready)::before { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .season-air { display: none; } }
 
 /* scenes keep their own things above the air */
-:root[data-season] .door-finder > :not(.season-air, .season-shade),
-:root[data-season] .site-footer > :not(.season-air, .season-shade) { position: relative; z-index: 1; }
+:root[data-season] .door-finder > :not(.season-air, .season-shade, .sky-stars),
+:root[data-season] .site-footer > :not(.season-air, .season-shade, .sky-stars) { position: relative; z-index: 1; }
 .hero-photo :is(.season-air, .season-shade, .season-run) { border-radius: var(--arch); }
 
 /* Light and shade that move (seasons.js adds them, two layers each that drift against each other,
@@ -62,14 +64,25 @@ html.js .hero-photo:not(.glass-ready)::before { opacity: 0; }
 .season-shade i { position: absolute; inset: -40%; will-change: transform; }
 
 /* Winter ======================================================================================
-   December to February. The light turns to ice: a cold blue bloom, a white core, a rose edge low
-   down where the last of the sun lies on the snow. Frost flowers grow in from the edges of the
-   photo's glass, and snow keeps falling through the light, near and far. */
+   December to February. Ice light, from the photos of pale light swirling over the dark and rising
+   over a black horizon: a cold, almost colourless night, an ice-blue bloom, silver high up and a
+   thin amber edge where the low sun lies, with violet, rose and glacier blue breathing over them.
+   By day the page is frosted white, its ink steel blue. Frost flowers grow in from the edges of
+   the photo's glass, and snow keeps falling through the light, near and far. */
 :root[data-season="winter"] {
-  --glow-1: #4b8bff;
-  --glow-2: #ff9d8a;
-  --glow-3: #79d3ff;
-  --glow-core: #f2f8ff;
+  --day-bg: #edf2f8; --day-bg-2: #e0e8f2; --day-surface: #fafcff; --day-surface-2: #f1f5fa;
+  --day-ink: #0a1220; --day-ink-body: #1c283b; --day-ink-2: #39475d; --day-ink-3: #5b6a80;
+  --day-line: #d5dee9; --day-line-2: #bfcbda; --day-accent: #2b5fc0; --day-link: #2353b0; --day-ember: #a9561a;
+  --day-btn: #1a2b47; --day-btn-2: #08101e; --day-shade: #0f1a30; --day-b3d: #e5ebf3;
+  --day-glow-1: #3f80e0; --day-glow-2: #e8955a; --day-glow-3: #79b0e8; --day-glow-core: #f4f8ff;
+  --day-sky-1: #f6f9fd; --day-sky-2: #e8eff8; --day-sky-3: #d8e4f2; --day-tint: #5f82b4; --day-pre: #2f5d9a; --day-deep: #f8fbff;
+  --day-glow-1b: #7f8ff0; --day-glow-2b: #e0909a; --day-glow-3b: #5cc6e6;
+  --night-bg: #05070b; --night-bg-2: #0b1019; --night-surface: #121a28; --night-surface-2: #26324a;
+  --night-ink: #eef3fa; --night-ink-body: #cbd5e3; --night-ink-2: #aab7ca; --night-ink-3: #7d8aa0;
+  --night-tint: #b6c9e6; --night-accent: #92bdf6; --night-link: #abcdfa; --night-ember: #f0a868; --night-btn-2: #cfe0f7; --night-b3d: #070a10;
+  --night-sky-1: #020305; --night-sky-2: #070b12; --night-sky-3: #0d1626; --night-deep: #030508; --night-pre: #c4d6f2;
+  --night-glow-1: #5a92e6; --night-glow-2: #e3a26a; --night-glow-3: #a8c6ef; --night-glow-core: #eef6ff;
+  --night-glow-1b: #7f8ff0; --night-glow-2b: #e89aa0; --night-glow-3b: #7fd8f0;
 }
 
 /* the photo is a window: frost flowers grow in from the edges of its glass */
@@ -88,18 +101,18 @@ html.js .hero-photo:not(.glass-ready)::before { opacity: 0; }
 :root[data-season="winter"] #hero-img[data-photo="autumn"] { filter: saturate(0.42) brightness(1.06) contrast(0.94) hue-rotate(-8deg); }
 
 /* air: snow at three distances. Far flakes are small, slow and sharp; the ones close to the eye
-   are large, fast and out of focus. On the daylight page they show grey against the bright sky. */
+   are large, fast and out of focus. In light mode they show grey-blue against the bright sky. */
 :root[data-season="winter"] .season-air i { border-radius: 50%; background: radial-gradient(circle, #fff 38%, rgba(255, 255, 255, 0) 72%); }
 :root[data-season="winter"] .season-air .a2 { background: radial-gradient(circle, #fff 26%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0) 74%); }
 :root[data-season="winter"] .season-air .a3 { background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 10%, rgba(255, 255, 255, 0.55) 44%, rgba(255, 255, 255, 0) 72%); filter: blur(calc(var(--s) * 0.14)); }
-:root[data-season="winter"][data-theme="light"] .season-air.is-sky i { filter: brightness(0.7) saturate(1.6) sepia(0.2) hue-rotate(170deg); }
-@media (prefers-color-scheme: light) { :root[data-season="winter"]:not([data-theme]) .season-air.is-sky i { filter: brightness(0.7) saturate(1.6) sepia(0.2) hue-rotate(170deg); } }
+:root[data-season="winter"][data-theme="light"] :is(.season-air.is-sky, .door-finder .season-air) i { filter: brightness(0.7) saturate(1.6) sepia(0.2) hue-rotate(170deg); }
+@media (prefers-color-scheme: light) { :root[data-season="winter"]:not([data-theme]) :is(.season-air.is-sky, .door-finder .season-air) i { filter: brightness(0.7) saturate(1.6) sepia(0.2) hue-rotate(170deg); } }
 
 /* Christmas, 1 December to 6 January: the light warms to candlelight, a candle burns in each of
    the arched windows, the glints turn to gold, and a string of tiny warm lights hangs under the
    horizon of the footer. The string glows steadily, and a second picture with more light on some
    of them fades slowly in and out. */
-:root[data-season="winter"][data-festive] { --glow-2: #ffb35e; }
+:root[data-season="winter"][data-festive] { --night-glow-2: #ffb35e; --day-glow-2: #f2a24e; }
 :root[data-season="winter"][data-festive] :is(.tile-arch, .kicker-arch) { position: relative; z-index: 0; }
 :root[data-season="winter"][data-festive] :is(.tile-arch, .kicker-arch)::before {
   content: "";
@@ -132,15 +145,27 @@ html.js .hero-photo:not(.glass-ready)::before { opacity: 0; }
 @media (min-width: 720px) { :root[data-season="winter"][data-festive] .footer-inner { padding-top: 76px; } }
 
 /* Spring ======================================================================================
-   March to May: April weather, a shower passing through. The light is fresh, a little green in
-   it and a blush of blossom low down. The photo is a window with rain on its glass, every drop
-   holding its own small upside-down view of the scene, and now and then one runs down; the lit
-   windows are beaded with water; a fine rain falls through the light; and over the window, where
-   the light comes through the shower, a rainbow. */
+   March to May: April weather, a shower passing through. The colours are the photo of green hills
+   in a mist under one golden star: a green-black night, a leaf-green bloom, aqua mist high up and
+   a gold edge, with teal, blossom pink and new-leaf green breathing over them. By day the page is
+   a pale mint, its ink a deep forest green. The photo is a window with rain on its glass, every
+   drop holding its own small upside-down view of the scene, and now and then one runs down; the
+   lit windows are beaded with water; a fine rain falls through the light; and over the window,
+   where the light comes through the shower, a rainbow. */
 :root[data-season="spring"] {
-  --glow-1: #3c86ff;
-  --glow-2: #ff8fb6;
-  --glow-3: #52e0ac;
+  --day-bg: #eef4ee; --day-bg-2: #e0eae2; --day-surface: #fbfdfb; --day-surface-2: #f0f6f1;
+  --day-ink: #0a1a10; --day-ink-body: #1d3125; --day-ink-2: #385043; --day-ink-3: #5a7365;
+  --day-line: #d3e1d7; --day-line-2: #bccfc2; --day-accent: #1f7a4c; --day-link: #1a6c43; --day-ember: #8f6210;
+  --day-btn: #153a2a; --day-btn-2: #06180f; --day-shade: #0f2a1c; --day-b3d: #e5eee7;
+  --day-glow-1: #4caf55; --day-glow-2: #e8b33c; --day-glow-3: #3fb0c4; --day-glow-core: #fffbe6;
+  --day-sky-1: #f5faf4; --day-sky-2: #e6f1e8; --day-sky-3: #d4e8d9; --day-tint: #4f8a66; --day-pre: #24714a; --day-deep: #f7fcf7;
+  --day-glow-1b: #3fb8a0; --day-glow-2b: #ee8fb0; --day-glow-3b: #9cc94a;
+  --night-bg: #040806; --night-bg-2: #09120d; --night-surface: #10201a; --night-surface-2: #22392e;
+  --night-ink: #eff6ef; --night-ink-body: #cddbd0; --night-ink-2: #adc0b2; --night-ink-3: #7f9486;
+  --night-tint: #b5dcc4; --night-accent: #86d6ac; --night-link: #a2e2c0; --night-ember: #f2c25e; --night-btn-2: #d3eedd; --night-b3d: #060b08;
+  --night-sky-1: #020403; --night-sky-2: #06100b; --night-sky-3: #0b1d14; --night-deep: #030604; --night-pre: #c6e6d0;
+  --night-glow-1: #5cb85e; --night-glow-2: #f0c052; --night-glow-3: #6cc4d4; --night-glow-core: #fff8e2;
+  --night-glow-1b: #3fb8a0; --night-glow-2b: #f29ab8; --night-glow-3b: #b6e070;
 }
 
 /* the glass of the photo: the drops bend the photo behind them (season-defs.html), and the picture
@@ -235,19 +260,37 @@ html.js .hero-photo:not(.glass-ready)::before { opacity: 0; }
   animation: season-rain var(--t) linear var(--d) infinite;
 }
 :root[data-season="spring"] .season-air .a2 { width: 1.5px; filter: blur(0.6px); }
+/* in light mode the rain in the door finder shows grey against the pale glass */
+:root[data-season="spring"][data-theme="light"] .door-finder .season-air i { filter: brightness(0.45); }
+:root[data-season="spring"][data-theme="light"] .door-finder .season-air .a2 { filter: brightness(0.45) blur(0.6px); }
+@media (prefers-color-scheme: light) {
+  :root[data-season="spring"]:not([data-theme]) .door-finder .season-air i { filter: brightness(0.45); }
+  :root[data-season="spring"]:not([data-theme]) .door-finder .season-air .a2 { filter: brightness(0.45) blur(0.6px); }
+}
 @keyframes season-rain { from { translate: 0 0; } to { translate: calc(var(--fall) * -0.16) var(--fall); } }
 
 /* Summer ======================================================================================
-   June to August: a warm night. The light turns to gold, with a rose edge high up; warm light lies
-   on the photo's glass; light thrown up off the Spree plays over the foot of the footer in a slow,
-   wandering net; and fireflies drift through the dark, glowing and fading. On the daylight page a
-   tree overhead dapples the tiles with its shade, and poplar fluff floats past, as it does in
-   Berlin. */
+   June to August: a warm night, in the colours of the photo of the ring of light: a deep indigo
+   night, a cobalt bloom, a coral edge and pink high up, with violet, gold and the green at the
+   ring's edge breathing over them. By day the page is a warm blush white, its ink indigo. Warm
+   light lies on the photo's glass; light thrown up off the Spree plays over the foot of the footer
+   in a slow, wandering net; and fireflies drift through the dark, glowing and fading. In light
+   mode a tree overhead dapples the tiles with its shade, and poplar fluff floats past, as it does
+   in Berlin. */
 :root[data-season="summer"] {
-  --glow-1: #3f6cff;
-  --glow-2: #ffad42;
-  --glow-3: #ff7fae;
-  --glow-core: #fff5e0;
+  --day-bg: #f5f0f2; --day-bg-2: #eae2e6; --day-surface: #fffbfc; --day-surface-2: #f8f2f5;
+  --day-ink: #120f22; --day-ink-body: #29243c; --day-ink-2: #474158; --day-ink-3: #6a637b;
+  --day-line: #e5dbe0; --day-line-2: #d4c7ce; --day-accent: #3558d0; --day-link: #2e4cbd; --day-ember: #b54a22;
+  --day-btn: #22235e; --day-btn-2: #0b0a26; --day-shade: #1e143c; --day-b3d: #efe8ec;
+  --day-glow-1: #4677e0; --day-glow-2: #f07a4c; --day-glow-3: #e083b0; --day-glow-core: #fff4f2;
+  --day-sky-1: #fbf6f8; --day-sky-2: #f2e8ef; --day-sky-3: #e5dbee; --day-tint: #7a6aae; --day-pre: #4446b8; --day-deep: #fdf9fb;
+  --day-glow-1b: #7c6cf0; --day-glow-2b: #f2a93c; --day-glow-3b: #3fc4bc;
+  --night-bg: #070512; --night-bg-2: #0e0b20; --night-surface: #191536; --night-surface-2: #302a62;
+  --night-ink: #f4f1fb; --night-ink-body: #d6d1ea; --night-ink-2: #bab4d6; --night-ink-3: #8c86ad;
+  --night-tint: #cbbff4; --night-accent: #b4a6ff; --night-link: #c8bcff; --night-ember: #ff9a6a; --night-btn-2: #e2d6ff; --night-b3d: #090716;
+  --night-sky-1: #030210; --night-sky-2: #0a0820; --night-sky-3: #17123c; --night-deep: #05040d; --night-pre: #e3cdf2;
+  --night-glow-1: #4f6fe8; --night-glow-2: #ff8a5a; --night-glow-3: #ff9cc8; --night-glow-core: #fff0f4;
+  --night-glow-1b: #8a6cf0; --night-glow-2b: #ffc04c; --night-glow-3b: #5fd6b0;
 }
 /* warm light on the photo's glass */
 :root[data-season="summer"] .hero-photo::before {
@@ -274,8 +317,9 @@ html.js .hero-photo:not(.glass-ready)::before { opacity: 0; }
 :root[data-theme="dark"] .season-shade.is-leaves { display: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .season-shade.is-leaves { display: none; } }
 
-/* air: fireflies in the dark, glowing and fading as they drift; where it is day (the daylight page
-   behind everything, the 3D map by day) the same specks are poplar fluff, slow and sideways */
+/* air: fireflies in the dark, glowing and fading as they drift; where it is day (the page behind
+   everything and the door finder in light mode, the 3D map by day) the same specks are poplar
+   fluff, slow and sideways */
 :root[data-season="summer"] .season-air i {
   border-radius: 50%;
   background: radial-gradient(circle, #fff3b8 16%, rgba(255, 214, 110, 0.5) 44%, rgba(255, 214, 110, 0) 72%);
@@ -283,13 +327,13 @@ html.js .hero-photo:not(.glass-ready)::before { opacity: 0; }
 }
 :root[data-season="summer"] .season-air .a2 { filter: blur(calc(var(--s) * 0.12)); }
 :root[data-season="summer"] .b3d-stage[data-scene="day"] .season-air i,
-:root[data-season="summer"][data-theme="light"] .season-air.is-sky i {
+:root[data-season="summer"][data-theme="light"] :is(.season-air.is-sky, .door-finder .season-air) i {
   background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 18%, rgba(255, 255, 255, 0.42) 48%, rgba(255, 255, 255, 0) 72%);
   animation: season-fall var(--t) linear var(--d) infinite, season-sway var(--tw) ease-in-out var(--d) infinite alternate;
 }
-:root[data-season="summer"][data-theme="light"] .season-air.is-sky i { filter: brightness(0.72) sepia(0.35); }
+:root[data-season="summer"][data-theme="light"] :is(.season-air.is-sky, .door-finder .season-air) i { filter: brightness(0.72) sepia(0.35); }
 @media (prefers-color-scheme: light) {
-  :root[data-season="summer"]:not([data-theme]) .season-air.is-sky i {
+  :root[data-season="summer"]:not([data-theme]) :is(.season-air.is-sky, .door-finder .season-air) i {
     background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 18%, rgba(255, 255, 255, 0.42) 48%, rgba(255, 255, 255, 0) 72%);
     filter: brightness(0.72) sepia(0.35);
     animation: season-fall var(--t) linear var(--d) infinite, season-sway var(--tw) ease-in-out var(--d) infinite alternate;
@@ -297,10 +341,27 @@ html.js .hero-photo:not(.glass-ready)::before { opacity: 0; }
 }
 
 /* Autumn ======================================================================================
-   September to November. This is the site's own light (site.css): cobalt and ember, with a breath
-   of violet. The sun stands low: its warm light lies across the photo's glass, morning mist lies
-   over the river and drifts, the shadows of a tree's branches, a few last leaves still on them,
-   move in the wind wherever light falls, and motes of dust drift through the light, catching it. */
+   September to November, in the colours of the photos of a planet's rust-lit edge and of a smoky
+   dusk: a warm, smoky black, a rust bloom, an amber edge and periwinkle high up, with wine, gold and
+   slate blue breathing over them. By day the page is warm parchment, its accents rust. The sun
+   stands low: its warm light lies across the photo's glass, morning mist lies over the river and
+   drifts, the shadows of a tree's branches, a few last leaves still on them, move in the wind
+   wherever light falls, and motes of dust drift through the light, catching it. */
+:root[data-season="autumn"] {
+  --day-bg: #f3eee8; --day-bg-2: #e8dfd5; --day-surface: #fffcf8; --day-surface-2: #f7f1ea;
+  --day-ink: #1a110b; --day-ink-body: #33261c; --day-ink-2: #544438; --day-ink-3: #766558;
+  --day-line: #e3d8cc; --day-line-2: #d2c2b2; --day-accent: #b0491c; --day-link: #9f4118; --day-ember: #a9461b;
+  --day-btn: #3b2318; --day-btn-2: #170c07; --day-shade: #3a1e0c; --day-b3d: #ede6de;
+  --day-glow-1: #d2643a; --day-glow-2: #e89a48; --day-glow-3: #6a80cc; --day-glow-core: #fff4e8;
+  --day-sky-1: #faf6f1; --day-sky-2: #f2e9df; --day-sky-3: #e9dbcb; --day-tint: #a8764f; --day-pre: #a3461c; --day-deep: #fcf8f3;
+  --day-glow-1b: #b8485e; --day-glow-2b: #ecb94c; --day-glow-3b: #4f8fae;
+  --night-bg: #090706; --night-bg-2: #120e0c; --night-surface: #221a16; --night-surface-2: #3e2f27;
+  --night-ink: #f7f0e9; --night-ink-body: #ddd0c4; --night-ink-2: #c4b4a6; --night-ink-3: #968679;
+  --night-tint: #e6cdb7; --night-accent: #ffb27a; --night-link: #ffc59a; --night-ember: #ff9a5a; --night-btn-2: #f6dcc6; --night-b3d: #0c0908;
+  --night-sky-1: #040302; --night-sky-2: #0d0908; --night-sky-3: #1b110e; --night-deep: #070504; --night-pre: #ecd2bd;
+  --night-glow-1: #d4673c; --night-glow-2: #f0a250; --night-glow-3: #7d8fd6; --night-glow-core: #fff0e0;
+  --night-glow-1b: #b8485e; --night-glow-2b: #f5cf6e; --night-glow-3b: #5e9cb4;
+}
 :root[data-season="autumn"] .hero-photo::before {
   content: "";
   position: absolute;
@@ -355,9 +416,15 @@ html.js .hero-photo:not(.glass-ready)::before { opacity: 0; }
   opacity: var(--far);
   animation: season-sway-far 15s ease-in-out -6s infinite;
 }
-/* in the dark the tiles' light is coloured and small: the twigs over it want to be darker to show */
+/* in the dark the tiles' light is coloured and small: the twigs over it want to be darker to show;
+   in light mode the door finder is pale all over, and the shadow falls fainter, as on the tiles */
 :root[data-theme="dark"] .tile > .season-shade.is-bough { --near: 0.7; --far: 0.42; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tile > .season-shade.is-bough { --near: 0.7; --far: 0.42; } }
+:root[data-theme="light"] .door-finder > .season-shade.is-bough { --near: 0.3; --far: 0.14; -webkit-mask-image: var(--above-horizon); mask-image: var(--above-horizon); }
+@media (prefers-color-scheme: light) { :root:not([data-theme]) .door-finder > .season-shade.is-bough { --near: 0.3; --far: 0.14; -webkit-mask-image: var(--above-horizon); mask-image: var(--above-horizon); } }
+/* (and only above the planet's edge, as in the dark: the planet is far beyond the tree's shadow,
+   and the words on it stay clear) */
+.door-finder > .season-shade.is-bough { --above-horizon: linear-gradient(to top, transparent calc(var(--horizon) - 6px), #000 calc(var(--horizon) + 24px)); }
 /* wind comes in gusts: a push, a give, a bigger push, then it lets go and the bough swings back
    past where it rests */
 @keyframes season-gust {
@@ -387,9 +454,9 @@ html.js .hero-photo:not(.glass-ready)::before { opacity: 0; }
 :root[data-season="autumn"] .season-air i:nth-child(7n) { background: radial-gradient(circle, #e8fff0 14%, rgba(110, 230, 160, 0.5) 40%, rgba(110, 230, 160, 0) 72%); }
 :root[data-season="autumn"] .season-air i:nth-child(11n) { background: radial-gradient(circle, #eef3ff 14%, rgba(100, 140, 255, 0.6) 40%, rgba(100, 140, 255, 0) 72%); }
 :root[data-season="autumn"] .season-air .a2 { filter: blur(calc(var(--s) * 0.16)); }
-/* on the daylight page, motes in the sun: darker, so they show against the bright sky */
-:root[data-season="autumn"][data-theme="light"] .season-air.is-sky i { filter: brightness(0.55) saturate(1.2); }
-@media (prefers-color-scheme: light) { :root[data-season="autumn"]:not([data-theme]) .season-air.is-sky i { filter: brightness(0.55) saturate(1.2); } }
+/* in light mode, motes in the sun: darker, so they show against the bright sky */
+:root[data-season="autumn"][data-theme="light"] :is(.season-air.is-sky, .door-finder .season-air) i { filter: brightness(0.55) saturate(1.2); }
+@media (prefers-color-scheme: light) { :root[data-season="autumn"]:not([data-theme]) :is(.season-air.is-sky, .door-finder .season-air) i { filter: brightness(0.55) saturate(1.2); } }
 
 /* Arriving ====================================================================================
    The first moments of a page follow the season too. The same pieces come in, in the same order
