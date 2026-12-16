@@ -13,7 +13,7 @@ npm run build
 - `building-3d/main.js`: the 3D view, the "Find a door" box and the wing buttons
 - `building-3d/door.js`: reads door numbers like `1.2.3` (wing.floor.door)
 - `site/site.js`: the menu button, tables and the "Find a door" box on the home page
-- `site/seasons.js`: what moves in each season (snow, rain, fireflies or fluff, and dust in the air, drops on the photo's glass, light and shade that drift)
+- `site/seasons.js`: the weather on the photo of the building (snow, rain on the glass, mist)
 
 Text shown by the map (wing descriptions, floor names, entrance addresses) lives in `_data/building.yml`,
 so it can be changed without touching any code.
@@ -23,12 +23,11 @@ so it can be changed without touching any code.
 The site changes with the calendar: winter is December to February, then spring, summer and autumn,
 three months each. The head of every page picks the season before the first paint
 (`_includes/head.html` sets `data-season` on `<html>`), `assets/css/seasons.css` holds each season's
-look, and `site/seasons.js` adds what moves. The site is a night sky, and what the seasons change is
-the colour of its light (`--glow-1`, `--glow-2`, `--glow-3` in `assets/css/site.css`) and what drifts
-through it: snow and frost on the photo's glass in winter, rain on the glass and a rainbow in spring,
-fireflies in summer, mist and dust in autumn. From 1 December to 6 January the site also wears its
-Christmas dress: the Christmas photo, fairy lights under the footer's horizon, candlelight in the
-arched windows, gold glints.
+look, and `site/seasons.js` adds what moves. A season brings its own colours, for light and dark
+mode, its own photo of the building on the home page, and the weather on that photo: snow in winter,
+rain on the glass in spring, mist over the river in autumn; summer is clear. From 1 December to
+6 January the site also wears its Christmas dress: the Christmas photo, and a string of lights along
+the top of the footer.
 The 3D map follows the season too (`building-3d/main.js`, `ground.js` and `textures.js`).
 
 To look at a season out of season, add `?season=winter` (or `spring`, `summer`, `autumn`) to any
@@ -39,24 +38,22 @@ The pictures a season uses are in `assets/img/seasons/<season>/`. They are rende
 
 ```bash
 pip install numpy scipy pillow
-for s in winter_glass winter_lights spring_rain summer_light autumn_light; do python3 _src/seasons/$s.py assets/img/seasons; done
+for s in winter_lights spring_rain autumn_light; do python3 _src/seasons/$s.py assets/img/seasons; done
 ```
 
 - `seasons/render.py`: noise that repeats seamlessly, and saving the pictures
-- `seasons/winter_glass.py`, `winter_lights.py`: the frost on the photo's glass, the fairy lights
-- `seasons/spring_rain.py`: the rain on the photo's glass (a picture of how far each drop bends the view, used by a filter in `_includes/season-defs.html`, and the light on the drops), a drop running down, and beads on the lit windows
-- `seasons/summer_light.py`: light thrown off the river (worked out by following rays of light through a rippled surface) and the shade of leaves, whose flecks of sun are small pictures of the sun's disc
-- `seasons/autumn_light.py`: the long shadow of a tree's branches in a low sun, and mist over the river
+- `seasons/winter_lights.py`: the lights along the footer at Christmas
+- `seasons/spring_rain.py`: the rain on the photo's glass (a picture of how far each drop bends the view, used by a filter in `_includes/season-defs.html`, and the light on the drops), and a drop running down
+- `seasons/autumn_light.py`: mist over the river
 
-The seasons show weather and light rather than drawn things: winter is frost and falling snow,
-spring is a shower, summer is a warm night, autumn a low sun. Leaves, petals or flowers drawn as
-objects did not hold up at the size they appear, so there are none.
+The seasons show weather rather than drawn things. Leaves, petals or flowers drawn as objects did not
+hold up at the size they appear, so there are none.
 
-## The night sky
+## The look
 
-The look itself lives in `assets/css/site.css`: the colours for dark and light at the top, then the
-textures. The film grain is an SVG noise written into the stylesheet, and the coloured dust that
-catches the light is a picture, `assets/img/sky/dust.png`, rendered by `sky/dust.py`
-(`python3 _src/sky/dust.py assets/img/sky`, needs numpy and Pillow). The map thumbnails on the home
-page (`assets/img/map-preview.webp` by day, `map-preview-night.webp` at night) are screenshots of
-the 3D map.
+The look lives in `assets/css/site.css`: the colours for dark and light at the top, then the parts of
+the page. It is deliberately plain: one typeface (D-DIN PRO), flat colour, small corners, and no
+glows, gradients, glass, grain or ambient animation. Colour comes from the building: the wing colours
+of the printed maps (`_data/building.yml`), which the sections of the guide share (`_data/sections.yml`).
+The map thumbnails on the home page (`assets/img/map-preview.webp` by day, `map-preview-night.webp` at
+night) are screenshots of the 3D map.
