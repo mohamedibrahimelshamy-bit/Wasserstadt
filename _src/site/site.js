@@ -2,7 +2,6 @@
 // it only reshapes the Markdown content into cards, rows and tap-to-open questions.
 import { parseDoor, doorHash } from '../building-3d/door.js';
 import { startSeasons } from './seasons.js';
-import { startSky } from './sky.js';
 
 document.documentElement.classList.add('js');
 
@@ -44,7 +43,7 @@ if (toggle && nav) {
   matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
 }
 
-// Light or dark: the site is the night sky (dark) until someone picks otherwise; "system" follows
+// Light or dark: the site is dark until someone picks otherwise; "system" follows
 // the phone or computer. The choice is remembered on this device, and the head of every page
 // applies it before the first paint (_includes/head.html).
 const root = document.documentElement;
@@ -303,6 +302,5 @@ if (finder) {
   });
 }
 
-// Snow, rain, light and shade, depending on the season
+// The season's weather on the photo of the building
 startSeasons();
-startSky();

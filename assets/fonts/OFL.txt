@@ -4,11 +4,7 @@ d-din-pro-*.woff2 (D-DIN PRO, by Charles Nix for Datto, a revival of DIN 1451, w
 Copyright (c) 2017, Datto Inc. (fonts@datto.com), with Reserved Font Name D-DIN.
 Converted from the original OTF files to WOFF2 for the web; the font data is otherwise unchanged.
 
-instrument-serif-*.woff2 (Instrument Serif, by Rodrigo Fuenzalida and Jordan Egstad for Instrument, regular and italic):
-Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif).
-The Latin and Latin Extended subsets as published by Fontsource; the font data is otherwise unchanged.
-
-Both are licensed under the SIL Open Font License, Version 1.1.
+It is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 https://openfontlicense.org
 

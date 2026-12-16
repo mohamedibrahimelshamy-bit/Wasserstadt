@@ -1,7 +1,6 @@
-{%- comment -%} The footer is the night side of a planet: its edge is a horizon of light in the nine dyes of the wings, running into each other and flowing slowly along it (site.css). {%- endcomment %}
-{%- capture dyes %}{% for w in site.data.building.wings %}{{ w.color }}, {% endfor %}{{ site.data.building.wings.first.color }}{% endcapture %}
+{%- comment -%} Along the top of the footer, the nine wings in their colours, as on the printed maps (_data/building.yml). {%- endcomment %}
 <footer class="site-footer night">
-  <div class="dye-strip" aria-hidden="true"><span class="dye-line" style="--dyes: {{ dyes | strip }}"><i></i><i></i><i></i></span></div>
+  <div class="dye-strip" aria-hidden="true">{% for w in site.data.building.wings %}<i style="background: {{ w.color }}"></i>{% endfor %}</div>
   <div class="footer-inner">
     <p class="footer-brand">{% include symbol.html class="symbol-s" %}<span>Wasserstadt Spindlersfeld</span></p>
     <div class="footer-text">
@@ -9,5 +8,4 @@
       <p>{{ t.footer_contribute }}</p>
     </div>
   </div>
-  <p class="footer-mark" aria-hidden="true">Spindlersfeld</p>
 </footer>
