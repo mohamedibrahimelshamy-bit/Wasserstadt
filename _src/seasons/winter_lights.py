@@ -2,6 +2,7 @@
 # LEDs along it. Light is easy to believe in where a drawn bulb is not, so each LED is just a hot
 # core and the glow it throws, and the wire casts a faint shadow on the wall behind it.
 #   lights.webp  the wire, its shadow and every LED, glowing steadily
+#   glow.webp    extra glow on about a third of them; the page fades it in and out, slowly
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from render import *
@@ -41,6 +42,7 @@ def glow_of(points, core, halo):
     return acc
 
 steady = glow_of([(p, rng.uniform(0.75, 1.0)) for p in leds], 1.0, 0.55)
+extra = glow_of([(p, 1.0) for p in leds if rng.random() < 0.36], 0.35, 0.9)
 
 warm = np.array([1.0, 0.74, 0.40])        # 2700 K, as a candle-coloured LED is
 hot = np.array([1.0, 0.97, 0.88])
@@ -59,3 +61,5 @@ base = (copper * wa[..., None] + np.array([0.12, 0.05, 0.03]) * (shadow * (1 - w
 out_a = a + base_a * (1 - a)
 out = (col * a[..., None] + base * (base_a * (1 - a))[..., None]) / np.maximum(out_a, 1e-6)[..., None]
 save_rgba(OUT + '/lights.webp', np.dstack([out, out_a]), quality=90)
+col, a = light(extra)
+save_rgba(OUT + '/glow.webp', np.dstack([col, a]), quality=88)

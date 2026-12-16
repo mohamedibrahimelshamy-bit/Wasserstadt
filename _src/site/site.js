@@ -43,37 +43,36 @@ if (toggle && nav) {
   matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
 }
 
-// Light or dark: the site is dark until someone picks otherwise; "system" follows
-// the phone or computer. The choice is remembered on this device, and the head of every page
-// applies it before the first paint (_includes/head.html).
+// Light or dark: "system" follows the phone or computer; a light or dark choice is remembered
+// on this device. The head of every page applies the saved choice before the first paint.
 const root = document.documentElement;
 const THEMES = ['system', 'light', 'dark'];
-const DEFAULT_THEME = 'dark';
-const savedTheme = () => { try { const t = localStorage.getItem('theme'); return THEMES.includes(t) ? t : DEFAULT_THEME; } catch { return DEFAULT_THEME; } };
+const savedTheme = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+let themeSet = root.hasAttribute('data-theme') && THEMES.includes(savedTheme());
 // The browser's own bar takes the colour of the page, which changes with light, dark and the season
 function paintBar() {
   const paper = getComputedStyle(document.body).backgroundColor;
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', paper));
 }
 function setTheme(pref) {
-  if (pref === 'light' || pref === 'dark') root.dataset.theme = pref;
-  else delete root.dataset.theme;
+  if (pref === 'light' || pref === 'dark') { root.dataset.theme = pref; themeSet = true; }
+  else if (themeSet) { delete root.dataset.theme; themeSet = false; } // leave a theme we didn't set alone
   root.dataset.themePref = pref;
   paintBar();
   document.querySelectorAll('[data-appearance] input').forEach((i) => { i.checked = i.value === pref; });
 }
-setTheme(savedTheme());
+setTheme(THEMES.includes(savedTheme()) ? savedTheme() : 'system');
 document.querySelectorAll('[data-appearance]').forEach((group) => group.addEventListener('change', (e) => {
   const pref = e.target.value;
-  try { localStorage.setItem('theme', pref); } catch { /* private mode: still switch this page */ }
+  try { if (pref === 'system') localStorage.removeItem('theme'); else localStorage.setItem('theme', pref); } catch { /* private mode: still switch this page */ }
   // one soft cross-fade between light and dark, where the browser can
   if (!document.startViewTransition || !motionOK()) { setTheme(pref); return; }
   root.classList.add('vt-theme');
   document.startViewTransition(() => setTheme(pref)).finished.finally(() => root.classList.remove('vt-theme'));
 }));
-window.addEventListener('storage', (e) => { if (e.key === 'theme') setTheme(savedTheme()); });
+window.addEventListener('storage', (e) => { if (e.key === 'theme') setTheme(THEMES.includes(e.newValue) ? e.newValue : 'system'); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paintBar);
-window.addEventListener('pageshow', (e) => { if (e.persisted) setTheme(savedTheme()); });
+window.addEventListener('pageshow', (e) => { if (e.persisted) setTheme(THEMES.includes(savedTheme()) ? savedTheme() : 'system'); });
 
 // Switching language keeps your place: an open question or a door number on the map has the
 // same #address in both languages
@@ -302,5 +301,5 @@ if (finder) {
   });
 }
 
-// The season's weather on the photo of the building
+// Snow, rain, light and shade, depending on the season
 startSeasons();

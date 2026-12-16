@@ -170,14 +170,14 @@ export function roofCanvas(night, season) {
   c.width = c.height = 512;
   const ctx = c.getContext('2d');
   ctx.scale(2, 2);
-  ctx.fillStyle = snow ? (night ? '#5d6878' : '#f3f6f9') : night ? '#272c38' : '#7c8684';
+  ctx.fillStyle = snow ? (night ? '#5d6878' : '#f3f6f9') : night ? '#2a2f30' : '#7c8684';
   ctx.fillRect(0, 0, 256, 256);
   const r = rng(99);
   for (let i = 0; i < 900; i++) {
     ctx.fillStyle = snow ? `rgba(${r() < 0.5 ? '120,140,160' : '255,255,255'},0.05)` : night ? 'rgba(255,255,255,0.03)' : `rgba(${r() < 0.5 ? '30,36,38' : '255,255,255'},0.05)`;
     ctx.fillRect(r() * 256, r() * 256, 2, 2);
   }
-  ctx.fillStyle = snow ? (night ? '#4a5463' : '#dfe6ec') : night ? '#333a48' : '#c3cac9';
+  ctx.fillStyle = snow ? (night ? '#4a5463' : '#dfe6ec') : night ? '#363c3d' : '#c3cac9';
   for (let y = 20; y < 256; y += 64) for (let x = 10; x < 256; x += 32) ctx.fillRect(x, y, 13, 18);
   return c;
 }
