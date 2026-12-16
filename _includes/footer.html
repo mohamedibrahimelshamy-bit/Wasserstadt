@@ -1,6 +1,5 @@
-{%- comment -%} Along the top of the footer, the nine wings in their colours, as on the printed maps (_data/building.yml). {%- endcomment %}
-<footer class="site-footer night">
-  <div class="dye-strip" aria-hidden="true">{% for w in site.data.building.wings %}<i style="background: {{ w.color }}"></i>{% endfor %}</div>
+<footer class="site-footer">
+  <div class="dye-strip" aria-hidden="true">{% for w in site.data.building.wings %}<i style="--c: {{ w.color }}"></i>{% endfor %}</div>
   <div class="footer-inner">
     <p class="footer-brand">{% include symbol.html class="symbol-s" %}<span>Wasserstadt Spindlersfeld</span></p>
     <div class="footer-text">
@@ -8,4 +7,5 @@
       <p>{{ t.footer_contribute }}</p>
     </div>
   </div>
+  <p class="footer-mark" aria-hidden="true" data-text="Spindlersfeld">Spindlersfeld</p>
 </footer>

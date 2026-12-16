@@ -6,7 +6,7 @@ import { STREETS, RIVER_BANK, MASSES, toWorld, UNIT } from './geometry.js';
 
 const GROUND_COLORS = {
   day: { base: '#e9e2d6', walk: '#f4efe7', road: '#dad2c5', lane: '#fbf8f3', plaza: '#efe9df', lawn: '#cddbb6', lawnEdge: '#bccd9f', sand: '#ecd9b6', river: '#a9cad6', river2: '#8fb7c7', bank: '#d6e0c4', footprint: '#d8cfc1' },
-  night: { base: '#333a4b', walk: '#3f4758', road: '#252b38', lane: '#6a7489', plaza: '#3a4253', lawn: '#2e4843', lawnEdge: '#37564e', sand: '#4a4a53', river: '#173b5e', river2: '#12314f', bank: '#2e443f', footprint: '#2c3241' },
+  night: { base: '#494235', walk: '#585043', road: '#36302a', lane: '#8a8070', plaza: '#524a3d', lawn: '#3b4e34', lawnEdge: '#46603e', sand: '#64563f', river: '#21465e', river2: '#1b3a4f', bank: '#3c4b33', footprint: '#433b31' },
 };
 
 // What a season changes on the ground: snow in winter, the colour of the grass and the river otherwise
@@ -15,7 +15,7 @@ const GROUND_SEASONS = {
     day: { base: '#eef2f5', walk: '#f7f9fb', road: '#d3d9df', lane: '#eef2f5', plaza: '#f1f4f7', lawn: '#fafbfc', lawnEdge: '#e2e8ee', sand: '#eef1f4', river: '#8fafc2', river2: '#7797ad', bank: '#e9eef2', footprint: '#d8dee5' },
     night: { base: '#3a4351', walk: '#465062', road: '#2b323d', lane: '#6f7c8d', plaza: '#414a59', lawn: '#4d586a', lawnEdge: '#3f4958', sand: '#444e5e', river: '#1b3c55', river2: '#163247', bank: '#434d5d', footprint: '#353d4a' },
   },
-  spring: { day: { lawn: '#c6e2a4', lawnEdge: '#b1d48d', bank: '#d1e7b8' }, night: { lawn: '#2f5242', lawnEdge: '#3a624f' } },
+  spring: { day: { lawn: '#c6e2a4', lawnEdge: '#b1d48d', bank: '#d1e7b8' }, night: { lawn: '#3f5636', lawnEdge: '#4a6840' } },
   summer: { day: { lawn: '#bdd88f', lawnEdge: '#a6c979', river: '#a2cde1', river2: '#82b8d3', sand: '#f0dcae', bank: '#c9dda9' }, night: {} },
   autumn: { day: { lawn: '#d3d6a3', lawnEdge: '#c4c68a', bank: '#d9d7b1' }, night: {} },
 };
