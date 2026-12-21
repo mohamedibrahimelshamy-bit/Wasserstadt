@@ -852,7 +852,7 @@ a.fact:hover .fact-act { background: var(--brick); color: var(--on-brick); }
 .calc-private p { margin: 0; }
 .calc-link { padding: 8px 0; border: 0; background: none; color: var(--link); font: 500 0.9375rem/1.2 var(--font); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .calc-private .calc-link { padding: 0; }
-.calc-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+.calc-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.25rem, (100% - 14px) / 2)), 1fr)); column-gap: 14px; }
 .calc-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
 .calc-label { font-weight: 600; font-size: 0.9375rem; }
 .calc-input { display: flex; align-items: center; gap: 8px; }
@@ -881,6 +881,36 @@ a.fact:hover .fact-act { background: var(--brick); color: var(--on-brick); }
 .calc-switch span { display: grid; place-items: center; min-height: 42px; padding: 0 8px; border-radius: 11px; font: 500 0.9375rem/1.15 var(--font-label); color: var(--ink-2); text-align: center; }
 .calc-switch input:checked + span { background: var(--card); color: var(--ink); box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line-2); }
 .calc-switch input:focus-visible + span { box-shadow: 0 0 0 3px var(--brick-tint), inset 0 0 0 1.5px var(--brick); }
+/* Where to find each number: a "?" next to the field opens a bubble under it */
+.calc-head { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.calc-tip, .calc-ask span { display: grid; place-items: center; flex: none; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: var(--brick-tint); color: var(--link); font: 700 0.8125rem/1 var(--font); }
+.calc-tip { position: relative; cursor: pointer; }
+.calc-tip::after { content: ""; position: absolute; inset: -11px; }
+.calc-tip[aria-expanded="true"], .calc-ask[aria-expanded="true"] span { background: var(--brick); color: var(--on-brick); }
+.calc-ask { display: flex; align-items: center; gap: 9px; min-height: 44px; margin: -8px 0 6px; padding: 0; border: 0; background: none; color: var(--link); font: 600 0.9375rem/1.2 var(--font); cursor: pointer; }
+.calc .calc-bubble { position: relative; grid-column: 1 / -1; margin: -4px 0 16px; padding: 12px 14px; border-radius: 14px; background: var(--brick-tint); color: var(--ink); font-size: 0.9375rem; line-height: 1.45; }
+.calc-bubble::before { content: ""; position: absolute; top: -6px; left: 22px; width: 12px; height: 12px; background: inherit; rotate: 45deg; }
+.calc-bubble.is-right::before { left: calc(50% + 28px); }
+.calc-ask + .calc-bubble { margin-top: 0; }
+.calc-ask + .calc-bubble::before { left: 5px; }
+.calc .calc-guide { padding: 18px; line-height: 1.5; overflow-wrap: break-word; }
+.calc-guide h3 { margin: 0 0 6px; font: 700 1.0625rem/1.3 var(--font); }
+.calc-guide p { margin: 0; }
+.calc-guide dl, .calc-guide dt, .calc-guide dd { margin: 0; padding: 0; }
+.calc-guide-list { display: grid; gap: 10px; }
+.calc-guide-list dt { font-weight: 700; }
+.calc-guide p + .calc-guide-list { margin-top: 12px; }
+.calc-guide-now { margin-top: 20px; padding-top: 20px; border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+.calc-guide-now p { margin-top: 12px; }
+/* A piece of the statement: paper stays white in the dark too */
+.calc-paper { margin: 18px 0 10px; padding: 14px; border-radius: 8px; background: #fff; color: #26211c; font: 400 0.875rem/1.35 Arial, Helvetica, sans-serif; box-shadow: var(--shadow-s); }
+.calc-paper strong { display: block; }
+.calc-paper dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr)); gap: 10px; margin-top: 12px; }
+.calc-paper dl div { min-width: 0; padding-top: 10px; border-top: 1px solid #ddd5ca; }
+.calc-paper dt { font-size: 0.8125rem; color: #6a6058; }
+.calc-paper dd span { display: block; margin: 2px 0 8px; font-size: 1.125rem; }
+.calc-paper b { display: inline-block; padding: 5px 10px; border-radius: 8px; background: #b4492f; color: #fff; font: 600 0.8125rem/1.2 var(--font); }
+.calc-guide .calc-paper-note { font-size: 0.8125rem; line-height: 1.45; color: var(--ink-2); }
 .calc-meters { padding: 12px 0 10px; border-top: 1px solid var(--line); }
 .calc-meters-head { display: flex; align-items: baseline; gap: 6px; margin: 0 0 6px; }
 .calc-meters-head output { margin-left: auto; font: 600 0.9375rem/1.2 var(--font-label); font-variant-numeric: tabular-nums; }

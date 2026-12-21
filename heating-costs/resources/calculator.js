@@ -29,7 +29,7 @@
 
   new Vue({
     el: '#app',
-    data: { input: remembered(), touched: false },
+    data: { input: remembered(), tip: null },
     computed: {
       out: function () { return bill.work(this.input); },
       years: function () { return bill.years(this.input.wing); },
@@ -73,8 +73,13 @@
         if (wing && wing !== this.input.wing) { this.input.wing = wing; this.newest(); }
       }
     },
-    created: function () { if (!this.years.includes(this.input.year)) this.newest(); },
+    created: function () {
+      if (!this.years.includes(this.input.year)) this.newest();
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') this.tip = null; });
+    },
     methods: {
+      // The explanations behind the question marks, one open at a time
+      ask: function (tip) { this.tip = this.tip === tip ? null : tip; },
       newest: function () { this.input.year = this.years[0]; },
       pickWing: function () {
         if (bill.wingOfDoor(this.input.door) !== this.input.wing) this.input.door = '';
