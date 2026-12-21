@@ -115,6 +115,7 @@ function tidyValue(a) {
 
 // Markdown tables with empty headings are label/value lists: turn them into fact rows
 document.querySelectorAll('.prose table').forEach((table) => {
+  if (table.closest('#app')) return; // the calculator looks after its own
   const heads = [...table.querySelectorAll('thead th')];
   const headerless = heads.length > 0 && heads.every((th) => !th.textContent.trim());
   const rows = [...table.querySelectorAll('tbody tr')];

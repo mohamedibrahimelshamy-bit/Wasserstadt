@@ -838,17 +838,29 @@ a.fact:hover .fact-act { background: var(--brick); color: var(--on-brick); }
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Heating cost calculator ----------------------------------------------------------------------------- */
-.calc { display: grid; gap: 14px; margin-top: 6px; }
-.calc fieldset { margin: 0; padding: 14px 18px 6px; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--card); }
-.calc legend { padding: 0 6px; margin-left: -6px; font: 500 0.75rem/1.2 var(--font-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
-.calc-field { display: grid; gap: 6px; margin-bottom: 14px; }
+/* Bill calculator (_includes/calculator.html). The result stays at the bottom of the screen while you type. */
+.calc { display: flex; flex-direction: column; gap: 14px; margin-top: 6px; }
+[v-cloak] { display: none !important; }
+.calc fieldset { min-width: 0; margin: 0; padding: 18px 18px 6px; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--card); }
+/* Floated, a legend sits inside the card like a heading instead of on its border */
+.calc legend { float: left; width: 100%; margin: 0; padding: 0 0 14px; font: 700 1.25rem/1.25 var(--font-display); color: var(--ink); }
+.calc legend + * { clear: both; }
+.calc small { font-size: 0.8125rem; line-height: 1.35; color: var(--ink-3); }
+.calc small.calc-error { display: block; color: var(--error); font-weight: 500; }
+.calc-private { display: flex; gap: 12px; padding: 14px 18px; border-radius: var(--r-l); background: var(--paper-2); font-size: 0.9375rem; line-height: 1.45; }
+.calc-private .icon { flex: none; width: 22px; height: 22px; margin-top: 1px; color: var(--ink-2); }
+.calc-private p { margin: 0; }
+.calc-link { padding: 8px 0; border: 0; background: none; color: var(--link); font: 500 0.9375rem/1.2 var(--font); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.calc-private .calc-link { padding: 0; }
+.calc-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+.calc-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
 .calc-label { font-weight: 600; font-size: 0.9375rem; }
-.calc-label small { display: block; font-weight: 400; color: var(--ink-3); font-size: 0.8125rem; }
-.calc-input { display: flex; align-items: center; gap: 10px; }
-.calc input, .calc select {
-  flex: 1;
+.calc-input { display: flex; align-items: center; gap: 8px; }
+.calc input[type="text"], .calc select {
+  flex: 1 1 auto;
+  width: 100%;
   min-width: 0;
+  min-height: 50px;
   height: 50px;
   padding: 0 14px;
   border: 1.5px solid var(--line-2);
@@ -858,10 +870,35 @@ a.fact:hover .fact-act { background: var(--brick); color: var(--on-brick); }
   font: 500 1.0625rem/1 var(--font-label);
   font-variant-numeric: tabular-nums;
 }
-.calc input:focus, .calc select:focus { outline: none; border-color: var(--brick); box-shadow: 0 0 0 3px var(--brick-tint); }
-.calc-unit { width: 3.2em; flex: none; color: var(--ink-3); font: 500 0.8125rem/1 var(--font-label); }
-.calc-result { margin: 0; padding: 18px 20px; border-radius: var(--r-l); background: var(--brick); color: var(--on-brick); }
-.calc-result strong { display: block; margin-top: 6px; font: 700 2.25rem/1.05 var(--font-display); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.calc-field > input[type="text"], .calc-field > select { flex: none; }
+.calc input::placeholder { color: var(--ink-3); opacity: 1; }
+.calc input[type="text"]:focus, .calc select:focus { outline: none; border-color: var(--brick); box-shadow: 0 0 0 3px var(--brick-tint); }
+.calc-unit { flex: none; color: var(--ink-3); font: 500 0.8125rem/1 var(--font-label); }
+.calc-help { margin: 0 0 14px; font-size: 0.875rem; line-height: 1.45; color: var(--ink-2); }
+.calc-switch { display: flex; gap: 4px; margin: 0 0 14px; padding: 4px; border-radius: 14px; background: var(--paper-2); }
+.calc-switch label { flex: 1; position: relative; cursor: pointer; }
+.calc-switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.calc-switch span { display: grid; place-items: center; min-height: 42px; padding: 0 8px; border-radius: 11px; font: 500 0.9375rem/1.15 var(--font-label); color: var(--ink-2); text-align: center; }
+.calc-switch input:checked + span { background: var(--card); color: var(--ink); box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line-2); }
+.calc-switch input:focus-visible + span { box-shadow: 0 0 0 3px var(--brick-tint), inset 0 0 0 1.5px var(--brick); }
+.calc-meters { padding: 12px 0 10px; border-top: 1px solid var(--line); }
+.calc-meters-head { display: flex; align-items: baseline; gap: 6px; margin: 0 0 6px; }
+.calc-meters-head output { margin-left: auto; font: 600 0.9375rem/1.2 var(--font-label); font-variant-numeric: tabular-nums; }
+.calc-readings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; margin-bottom: 6px; }
+.calc-readings label { display: grid; gap: 4px; }
+.calc-readings .calc-link { justify-self: start; }
+.calc-check { display: flex; align-items: center; gap: 12px; min-height: 44px; margin-bottom: 10px; font-weight: 500; cursor: pointer; }
+.calc-check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--brick); }
+.calc-result { margin: 0; padding: 14px 20px; border-radius: var(--r-l); background: var(--paper-2); color: var(--ink-2); }
+.calc-result p { margin: 0; }
+.calc-result.is-live { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 5; background: var(--brick); color: var(--on-brick); box-shadow: var(--shadow-l); }
+.calc-result.is-live p:first-child { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 14px; font-weight: 500; }
+.calc-result strong { font: 700 1.875rem/1.1 var(--font-display); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.calc-result-more { font-size: 0.875rem; line-height: 1.4; }
+.is-live .calc-result-more { margin-top: 4px; }
+.calc-lines { margin-top: 10px; }
+.calc-lines .figures strong { font-weight: 700; }
+.calc-notes { font-size: 0.9375rem; }
 
 /* 3D map -------------------------------------------------------------------------------------------- */
 .page-map { max-width: calc(var(--wide) + 2 * var(--gutter)); }

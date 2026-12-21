@@ -22,17 +22,14 @@ Die Warmwasserkosten werden zu 30 % nach der Wohnungsgröße (Wohnfläche) und z
 
 Die Preise für Heizung und Wasser sind je nach Gebäudeflügel unterschiedlich.
 
-Mit diesem Rechner kannst du deine Heiz- und Wasserkosten schätzen, auf Grundlage der Preise aus den Vorjahren:
+Der Rechner rechnet dir das ganze Jahr aus, zeigt, ob du Geld zurückbekommst, und listet jede Zeile auf, damit du deine Abrechnung prüfen kannst:
 
 - [Zum Rechner](./resources/heating-costs.html)
 
-Lies deine Zähler ab und rechne aus, wie viel seit der letzten Ablesung dazugekommen ist.
-Die vorherigen Werte findest du in deiner letzten Nebenkostenabrechnung oder im Übergabeprotokoll.
+Du brauchst deine Zählerstände, deine Wohnfläche und deine monatlichen Vorauszahlungen.
+Die Stände vom letzten Jahr stehen in deiner letzten Nebenkostenabrechnung oder im Übergabeprotokoll, die Vorauszahlungen in der Abrechnung oder in deinem Mietvertrag.
 
-Der Rechner schätzt dann deine gesamten Kosten für Heizung und Wasser.
-Zieh deine Vorauszahlungen davon ab, dann weißt du, ob du nachzahlen musst oder Geld zurückbekommst.
-
-Wie hoch deine Vorauszahlungen gerade sind, steht in deiner letzten Nebenkostenabrechnung oder in deinem Mietvertrag.
+Was du eingibst, bleibt auf deinem Gerät. Nichts davon wird verschickt.
 
 ## Betriebskosten {#operational-costs}
 

@@ -22,17 +22,14 @@ Hot water costs are distributed 30% according to apartment size (living area) an
 
 The rates for heating and water vary depending on the wing of the building.
 
-Here is a tool to estimate your heating and water costs, based on the rates from previous years:
+The calculator works out your whole year, shows whether you get money back, and lists every line so you can check your statement:
 
 - [Link to calculator](./resources/heating-costs.html)
 
-Read your meters and calculate the difference to the last reading.
-You will find those values on your last utility bill or your handover protocol.
+You need your meter readings, your living area and what you pay in advance each month.
+Last year's readings are on your last utility bill or in your handover protocol, your prepayments are on the bill or in your contract.
 
-The tool will calculate an estimate for your total heating and water costs.
-Subtract your prepayments to find out how much money you still have to pay or whether you will get money back.
-
-You can find the amount of your current prepayments on your last utility bill or your contract.
+What you type in stays on your device. Nothing is sent to anyone.
 
 ## Operational costs
 
