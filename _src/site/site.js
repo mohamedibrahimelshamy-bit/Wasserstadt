@@ -2,6 +2,7 @@
 // it only reshapes the Markdown content into cards, rows and tap-to-open questions.
 import { parseDoor, doorHash } from '../building-3d/door.js';
 import { startSeasons } from './seasons.js';
+import { startSanta } from './santa.js';
 
 document.documentElement.classList.add('js');
 
@@ -148,8 +149,10 @@ document.querySelectorAll('.prose table').forEach((table) => {
     table.replaceWith(list);
     return;
   }
-  table.classList.add(headerless ? 'headerless' : 'data');
-  if (!headerless) {
+  // tables of figures (marked {: .figures} in the page) stay tables on phones
+  const figures = table.classList.contains('figures');
+  if (!figures) table.classList.add(headerless ? 'headerless' : 'data');
+  if (!headerless && !figures) {
     const labels = heads.map((th) => th.textContent.trim());
     rows.forEach((tr) => [...tr.children].forEach((td, i) => { if (labels[i]) td.dataset.label = labels[i]; }));
   }
@@ -303,3 +306,4 @@ if (finder) {
 
 // Snow, rain, light and shade, depending on the season
 startSeasons();
+startSanta();

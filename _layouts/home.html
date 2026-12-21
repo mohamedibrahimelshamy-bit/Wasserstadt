@@ -30,7 +30,8 @@ layout: default
       <h1 class="hero-title" id="hero-title"><span class="hero-pre" data-text="Wasserstadt">Wasserstadt</span> <span class="hero-main" data-text="Spindlersfeld">Spindlersfeld</span></h1>
     </div>
 
-    <figure class="hero-photo">
+    {%- comment -%} Until 1 January 2027 the Santa in the Christmas photo comes to life (_src/site/santa.js) {%- endcomment %}
+    <figure class="hero-photo" data-santa="{{ '/assets/js/santa.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-santa-model="{{ '/assets/js/santa.bin' | relative_url }}?v={{ site.time | date: '%s' }}" data-santa-gone="{{ img }}seasons/winter/santa-gone.webp" data-santa-again="{{ t.santa_again }}">
       {%- assign hero_sizes = "(min-width: 1280px) 900px, (min-width: 1024px) calc((100vw - 64px) * 0.74), (min-width: 720px) calc((100vw - 64px) * 1.12), calc((100vw - 32px) * 1.43)" %}
       <img id="hero-img" sizes="{{ hero_sizes }}" width="1792" height="1008" fetchpriority="high" alt="">
       <noscript><img src="{{ img }}hero-autumn-1200.webp" srcset="{{ img }}hero-autumn-800.webp 800w, {{ img }}hero-autumn-1200.webp 1200w, {{ img }}hero-autumn-1792.webp 1792w" sizes="{{ hero_sizes }}" width="1792" height="1008" alt="{{ t.hero_alt }}"></noscript>
