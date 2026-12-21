@@ -1,2 +1,0 @@
-{%- comment -%} The small "?" next to a field of the bill calculator. id: which tip, label: the field's name {%- endcomment -%}
-<button type="button" class="calc-tip" aria-label="{{ include.label }}: {{ c.where }}" title="{{ c.where }}" aria-controls="tip-{{ include.id }}" v-bind:aria-expanded="tip === '{{ include.id }}' ? 'true' : 'false'" v-on:click="ask('{{ include.id }}')">?</button>

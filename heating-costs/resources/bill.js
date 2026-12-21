@@ -47,22 +47,37 @@ const bill = {
     const all = Object.values(TARIFFS[year]), result = {};
     Object.keys(all[0]).forEach((key) => {
       const values = all.map((t) => t[key]);
-      result[key] = wing === 'worst' ? Math.max(...values) : values.reduce((a, b) => a + b, 0) / values.length;
+      result[key] = values.reduce((a, b) => a + b, 0) / values.length;
     });
     return result;
   },
 
-  // What was used, from readings (one pair for each meter) or typed in directly
-  used: function (input, what) {
+  // What a flat of this size uses in a normal year, for everybody who does not know their own numbers. The building
+  // shares out 30% of the heating and hot water costs by area and 70% by use, so the two prices together tell how
+  // much is used for each m².
+  typical: function (what, prices, area, heated) {
+    if (!prices || !area) return null;
+    if (what === 'heat') return Math.round(heated * prices.heatingBase / prices.heatingConsumption * 7 / 3);
+    const perM2 = what === 'hot' ? prices.warmWaterBase / prices.warmWaterConsumption * 7 / 3 : COLD_WATER_PER_M2;
+    return Math.round(area * perM2 * 10) / 10;
+  },
+
+  // What was used: copied from the statement (one number for each meter), from two readings of each meter, or typical
+  used: function (input, what, typical) {
     const unit = what === 'heat' ? 'kwh' : 'm3';
-    if (input.mode === 'used') return { value: bill.number(input.used[what], unit) };
+    if (input.mode === 'typical' || (input.typical && input.typical[what])) return { value: typical, guess: true };
     let sum = null;
-    for (const meter of input.meters[what]) {
-      const from = bill.number(meter.from, unit), to = bill.number(meter.to, unit);
-      if (from === null && to === null) continue;
-      if (from === null || to === null) return { value: null };
-      if (to < from) return { value: null, backwards: true };
-      sum = (sum || 0) + to - from;
+    const add = (x) => { sum = (sum || 0) + x; };
+    if (input.mode === 'used') {
+      [].concat(input.used[what]).map((raw) => bill.number(raw, unit)).forEach((x) => { if (x !== null) add(x); });
+    } else {
+      for (const meter of input.meters[what]) {
+        const from = bill.number(meter.from, unit), to = bill.number(meter.to, unit);
+        if (from === null && to === null) continue;
+        if (from === null || to === null) return { value: null };
+        if (to < from) return { value: null, backwards: true };
+        add(to - from);
+      }
     }
     return { value: sum === null ? null : Math.round(sum * 1000) / 1000 };
   },
@@ -71,23 +86,24 @@ const bill = {
   work: function (input) {
     const wing = input.wing, area = bill.number(input.area, 'm2') || null;
     const out = { running: [], heating: [], missing: [], guessed: {}, used: {}, year: null, hasRunning: false };
+    // The heated part of a flat is 93% of its living area on average (wings 3 and 4 in 2025)
+    out.guess = { heatingArea: area ? Math.round(area * 0.93 * 10) / 10 : null, tax: null };
+    let heated = bill.number(input.heatingArea, 'm2');
+    if (heated === null && area) { heated = out.guess.heatingArea; out.guessed.heatingArea = true; }
+
+    const years = bill.years(wing), year = years.includes(input.year) ? input.year : years[0];
+    const p = wing ? bill.prices(wing, year) : null;
     ['heat', 'hot', 'cold'].forEach((what) => {
-      const u = bill.used(input, what);
-      u.odd = u.value !== null && u.value > (what === 'heat' ? 30000 : 400);
+      const u = bill.used(input, what, bill.typical(what, p, area, heated));
+      u.odd = !u.guess && u.value !== null && u.value > (what === 'heat' ? 30000 : 400);
       out.used[what] = u;
     });
     if (!wing) out.missing.push('wing');
     if (!area) out.missing.push('area');
     ['heat', 'hot', 'cold'].forEach((what) => { if (out.used[what].value === null) out.missing.push(what); });
 
-    // The heated part of a flat is 93% of its living area on average (wings 3 and 4 in 2025)
-    out.guess = { heatingArea: area ? Math.round(area * 0.93 * 10) / 10 : null, tax: null };
-    let heated = bill.number(input.heatingArea, 'm2');
-    if (heated === null && area) { heated = out.guess.heatingArea; out.guessed.heatingArea = true; }
-
     if (wing) {
-      const years = bill.years(wing), year = years.includes(input.year) ? input.year : years[0];
-      const p = bill.prices(wing, year), heat = out.used.heat.value, hot = out.used.hot.value, cold = out.used.cold.value;
+      const heat = out.used.heat.value, hot = out.used.hot.value, cold = out.used.cold.value;
       out.year = year;
       out.guessed.prices = !!p.estimated;
       const add = (id, price, amount, unit) => {

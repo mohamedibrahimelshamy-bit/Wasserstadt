@@ -56,11 +56,11 @@ round, waves, and flies away until he is the small Santa in the photo again. He 
 at the page, and again when the Santa in the photo is tapped. He does not fly for people who asked their
 device for less motion, and he leaves at once when somebody opens the menu, types a door number or presses Escape.
 
-He stops by himself at the end of 1 January 2027 (`UNTIL` in `site/santa.js`): from then on his files are
-no longer fetched. To have him back another year, change that date and run `npm run build:site`.
+He stops by himself at the end of 1 January 2027 (`data-santa-until` in `_layouts/home.html`): from then on his
+files are no longer fetched. To have him back another year, change that date.
 
 - `site/santa.js`: when he flies and when he does not
-- `santa/flight.js`: the way he flies, the light and the snow behind him; built into `assets/js/santa.js`, which is only fetched when he is about to fly
+- `santa/flight.js`: the way he flies, the light and the snow behind him; built into `assets/js/santa.js`, which is fetched along with the photo, so that he can set off at once
 - `santa/model.js`: his bones and how he moves; the sign on the back of the sleigh is a door number, 24.12
 - `santa/sculpt.py`: sculpts Santa, the reindeer and the sleigh and writes them to `assets/js/santa.bin`
 - `santa/photo.py`: the bit of river behind the painted Santa, shown while he is away. If the Christmas photo is ever replaced, run it again and change `PAINTED` in `santa/flight.js` and the place of `.santa-again` in `assets/css/seasons.css`

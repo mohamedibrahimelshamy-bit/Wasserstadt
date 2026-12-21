@@ -24,6 +24,25 @@ layout: default
 {%- include lang.html -%}
 {%- assign img = '/assets/img/' | relative_url -%}
 <main id="main" class="home">
+  {%- comment -%} What is new. Once closed it stays closed on that device; a new name in data-news shows the next one to everybody. {%- endcomment %}
+  <aside class="news" data-news="calculator-2025" aria-label="{{ t.news }}">
+    <a href="{{ lp | append: '/heating-costs/resources/heating-costs.html' | relative_url }}">
+      <span class="news-arch">{% include icon.html name="calculator" weight=2 %}</span>
+      <span class="news-text"><b>{{ t.news_title }}</b> <span>{{ t.news_text }}</span></span>
+      <span class="news-go">{{ t.news_go }}{% include icon.html name="arrow" weight=2 %}</span>
+    </a>
+    <button type="button" aria-label="{{ t.news_close }}">{% include icon.html name="close" weight=2 %}</button>
+    <script>
+      (function (news) {
+        var name = news.getAttribute('data-news');
+        try { if (localStorage.getItem('news-closed') === name) news.hidden = true; } catch (e) {}
+        news.querySelector('button').onclick = function () {
+          news.hidden = true;
+          try { localStorage.setItem('news-closed', name); } catch (e) {}
+        };
+      })(document.currentScript.parentNode);
+    </script>
+  </aside>
   <section class="home-top" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="tag"><span class="tag-name">Berlin-Köpenick</span><span class="tag-district">{{ t.district }}</span></p>
@@ -31,7 +50,7 @@ layout: default
     </div>
 
     {%- comment -%} Until 1 January 2027 the Santa in the Christmas photo comes to life (_src/site/santa.js) {%- endcomment %}
-    <figure class="hero-photo" data-santa="{{ '/assets/js/santa.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-santa-model="{{ '/assets/js/santa.bin' | relative_url }}?v={{ site.time | date: '%s' }}" data-santa-gone="{{ img }}seasons/winter/santa-gone.webp" data-santa-again="{{ t.santa_again }}">
+    <figure class="hero-photo" data-santa="{{ '/assets/js/santa.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-santa-model="{{ '/assets/js/santa.bin' | relative_url }}?v={{ site.time | date: '%s' }}" data-santa-gone="{{ img }}seasons/winter/santa-gone.webp" data-santa-again="{{ t.santa_again }}" data-santa-until="2027-01-01T23:00:00Z">
       {%- assign hero_sizes = "(min-width: 1280px) 900px, (min-width: 1024px) calc((100vw - 64px) * 0.74), (min-width: 720px) calc((100vw - 64px) * 1.12), calc((100vw - 32px) * 1.43)" %}
       <img id="hero-img" sizes="{{ hero_sizes }}" width="1792" height="1008" fetchpriority="high" alt="">
       <noscript><img src="{{ img }}hero-autumn-1200.webp" srcset="{{ img }}hero-autumn-800.webp 800w, {{ img }}hero-autumn-1200.webp 1200w, {{ img }}hero-autumn-1792.webp 1792w" sizes="{{ hero_sizes }}" width="1792" height="1008" alt="{{ t.hero_alt }}"></noscript>
@@ -53,6 +72,14 @@ layout: default
           i.src = base + '1200.webp';
           i.alt = photo.alt;
           i.setAttribute('data-photo', s);
+
+          // Santa sets off as soon as the photo is there, so his files are fetched along with it
+          var sleigh = i.parentNode.dataset;
+          if (s === 'winter' && Date.now() < Date.parse(sleigh.santaUntil) && !matchMedia('(prefers-reduced-motion: reduce)').matches && document.referrer.indexOf(location.origin + '/') !== 0) {
+            [{ rel: 'modulepreload', href: sleigh.santa }, { rel: 'preload', as: 'fetch', crossOrigin: 'anonymous', href: sleigh.santaModel }, { rel: 'preload', as: 'image', href: sleigh.santaGone }].forEach(function (what) {
+              document.head.appendChild(Object.assign(document.createElement('link'), what));
+            });
+          }
 
           // The photo comes in only once it can be shown whole, together with the snow on its arch:
           // until then the window waits (site.css), so it never comes in empty and paints in halfway

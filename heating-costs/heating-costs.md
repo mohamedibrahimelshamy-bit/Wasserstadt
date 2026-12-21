@@ -1,54 +1,32 @@
 # Heating and additional costs
 
-Your monthly payment includes a prepayment for heating, warm and cold water, as well as operational costs (Betriebskosten).
-The actual costs are calculated afterwards for each year.
-
-The statement for the previous year usually arrives in the last months of the year, so nearly a year after the accounting period. In 2026 it came between mid-October and late November, delivered entrance by entrance.
-Based on the prepayments and the actual consumption you either get money back or have to pay the difference.
-
-What wings 3, 4 and 5 used and paid in 2025 is [at the end of this page](#the-figures-for-2025).
-
-## Reading your statement
-
-- The last line is the total costs (Gesamtkosten) minus your prepayments (Gesamt-Vorauszahlung).
-- "Nachzahlung" means you have to pay the difference, "Guthaben" means you get money back. Don't let the minus sign confuse you, it is just part of the calculation.
-- Many residents saw a noticeably bigger property tax (Grundsteuer) share in the 2025 statement, after the property tax reform took effect in 2025.
-- If something looks wrong, for example costs from before you moved in, have the statement checked before you pay, for example by a tenants' association such as the [Berliner Mieterverein](https://www.berliner-mieterverein.de/).
-
-## Heating and water costs
-
-Heating costs are distributed 30% according to apartment size (heating area) and 70% according to consumption.
-Hot water costs are distributed 30% according to apartment size (living area) and 70% according to consumption.
-
-The rates for heating and water vary depending on the wing of the building.
-
-The calculator works out your whole year, shows whether you get money back, and lists every line so you can check your statement:
+Part of your rent is a payment in advance for heating, water and operational costs (Betriebskosten).
+Once a year the real costs are worked out. Then you get money back, or you pay the rest.
 
 - [Link to calculator](./resources/heating-costs.html)
 
-You need your meter readings, your living area and what you pay in advance each month.
-Last year's readings are on your last utility bill or in your handover protocol, your prepayments are on the bill or in your contract.
+The calculator asks a few easy questions and tells you which of the two it is. Your numbers stay on your device.
 
-What you type in stays on your device. Nothing is sent to anyone.
+## Reading your statement
 
-## Operational costs
+- **Guthaben** means you get money back.
+- **Nachzahlung** means you have to pay the difference.
+- **It comes late.** The statement for 2025 came between mid-October and late November 2026.
+- **Property tax (Grundsteuer)** went up for many in 2025, because of the tax reform.
+- **Something looks wrong?** Have it checked before you pay, for example by the [Berliner Mieterverein](https://www.berliner-mieterverein.de/).
 
-Tenants have no direct influence on the amount of most operating costs.
-However, there are some items where costs can be avoided:
-- Additional waste disposal if waste is not separated correctly. And in particular, disposal of bulky waste if it is disposed of illegally in the waste rooms.
-- Additional cleaning work in the hallways.
-- Additional garden maintenance work, e.g. for removing cigarette butts.
+## What you can save
 
-Operational costs are divided according to apartment size (living space).
-Tenants with larger apartments pay more, regardless of how much of the costs they themselves caused.
+- **Heating and hot water:** 70% of the cost depends on how much you use, and 30% on the size of your flat. So using less pays off.
+- **Operational costs** are shared by the size of the flats. We can keep them down together: sort the waste, take bulky waste away yourself, and leave no cigarette butts in the garden.
 
 ## The figures for 2025
 
-These are the totals from the 2025 statement for wings 3, 4 and 5 (Carl-Spindler-Str. 13 and 15), 9,410 m² of living space together.
-The year cost about 583,000 €: 344,000 € of operational costs and 240,000 € for heating and water.
-The other wings have their own statements. If you want their figures here too, [get in touch](../readme.md#contribution).
+Wings 3, 4 and 5 (Carl-Spindler-Str. 13 and 15) cost about 583,000 € together.
+For a flat of 50 m² that is about 260 € a month on average.
 
-### Water and heat
+<details class="fold" id="water-and-heat" markdown="1">
+<summary>Water and heat</summary>
 
 | | Used | Cost |
 |---|--:|--:|
@@ -57,14 +35,15 @@ The other wings have their own statements. If you want their figures here too, [
 | Heat for hot water | 344,854 kWh | 74,472 € |
 {: .figures}
 
-- With about 230 flats, that is around 47 m³ of water per flat, or 130 litres a day. A third of it (3,560 m³) was hot.
-- Of the water costs, 21,453 € were for fresh water, 25,315 € for sewage and 6,908 € for renting and reading the meters.
-- The heat is district heating. It caused 91.7 tonnes of CO₂, or 10.5 kg per m². That puts the building in the best class, and there the tenants pay the whole CO₂ levy (7,932 €, already included above) and the landlord nothing.
+- That is about 130 litres of water a day for each flat. A third of it was hot.
+- The heat is district heating. For CO₂ the building is in the best class, so the tenants pay the whole CO₂ levy (7,932 €, already included).
 
-### Prices for heating and water
+</details>
 
-Multiply these by your own readings to check your statement, or choose 2025 in the calculator [further up](#heating-and-water-costs).
-The prices for heating and hot water are for wings 3 and 4. The four for cold water and sewage apply to wing 5 as well.
+<details class="fold" id="prices-for-heating-and-water" markdown="1">
+<summary>Prices for heating and water</summary>
+
+The calculator uses these. The prices for heating and hot water are for wings 3 and 4, the four for cold water and sewage are for wing 5 too.
 
 | | Price | Multiplied by |
 |---|--:|---|
@@ -79,9 +58,12 @@ The prices for heating and hot water are for wings 3 and 4. The four for cold wa
 | Reading the meters <small>Verbrauchserfassung</small> | 0.402 € | m³ of cold water |
 {: .figures}
 
-All in, 1 m³ (1,000 litres) of cold water cost about 5.25 €, and 1 m³ of hot water about 18.50 €.
+All in, 1 m³ (1,000 litres) of cold water cost about 5.25 €, and 1 m³ of hot water about 18.50 €.
 
-### Operational costs by living area
+</details>
+
+<details class="fold" id="operational-costs-by-living-area" markdown="1">
+<summary>Operational costs</summary>
 
 | | All three wings | Per m² |
 |---|--:|--:|
@@ -101,7 +83,7 @@ All in, 1 m³ (1,000 litres) of cold water cost about 5.25 €, and 1 m³ of 
 | **Together** | **170,850 €** | **18.16 €** |
 {: .figures}
 
-A few costs are worked out for each wing, again per m²:
+These are worked out for each wing, per m²:
 
 | | Wing 3 | Wing 4 | Wing 5 |
 |---|--:|--:|--:|
@@ -112,9 +94,13 @@ A few costs are worked out for each wing, again per m²:
 | **With the 18.16 € from above** | **29.34 €** | **29.61 €** | **29.75 €** |
 {: .figures}
 
-So a 50 m² flat in wing 4 paid about 1,481 € for the year, plus whatever applies from this list:
+Not every flat pays the same for these:
 
-- Property tax (Grundsteuer): 54,918 € for all three wings. Each flat pays the amount in its own tax notice.
-- Smoke alarms (Wartung RWM): 1,293 € for 496 alarms, so 2.61 € for each one in your flat.
-- Air conditioning (Kosten Klimaanlage): 8,390 € for maintenance, shared by the 44 units with air conditioning, so 190.67 € each.
-- Bathroom fans (Wartung Lüfter): 953 € for cleaning, paid only by the flats where it was done.
+- Property tax (Grundsteuer): the amount in your own tax notice. All three wings together paid 54,918 €.
+- Smoke alarms (Wartung RWM): 2.61 € for each one in your flat.
+- Air conditioning (Kosten Klimaanlage): 190.67 €, only for the 44 units that have it.
+- Bathroom fans (Wartung Lüfter): only for the flats where they were cleaned.
+
+</details>
+
+Do you live in another wing? [Send us your figures](../readme.md#contribution) and we will add them.

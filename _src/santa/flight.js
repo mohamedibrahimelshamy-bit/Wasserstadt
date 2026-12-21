@@ -50,8 +50,9 @@ function route(W, H, home) {
   ];
 }
 // [seconds, which stop]: he sets off, comes round, slows down to wave, and flies away
-const CLOCK = [[0, 1], [0.7, 1.05], [3.9, 4.1], [5.2, 4.86], [8.8, 5.2], [10.6, 6.5], [12.6, 7.95], [16.2, 10]];
+const CLOCK = [[0, 1], [0.7, 1.25], [3.9, 4.1], [5.2, 4.86], [8.8, 5.2], [10.6, 6.5], [12.6, 7.95], [16.2, 10]];
 const END = CLOCK[CLOCK.length - 1][0];
+const OFF = 0.3; // he is already moving when he appears
 
 // a smooth curve through the clock that never runs backwards
 function clock(t) {
@@ -105,8 +106,8 @@ function powder(dark) {
   };
 }
 
-/** One flight. img is the photo, gone the picture that hides the painted Santa. */
-export async function fly({ img, gone, model, dark = false, onend }) {
+/** One flight. img is the photo, gone the picture that hides the painted Santa. He gets ready, and sets off after `when`. */
+export async function fly({ img, gone, model, dark = false, when, onend }) {
   const data = await load(model);
   const canvas = document.createElement('canvas');
   canvas.className = 'santa-flight';
@@ -226,9 +227,11 @@ export async function fly({ img, gone, model, dark = false, onend }) {
 
   // get everything ready before he sets off, but do not wait for ever
   await Promise.race([renderer.compileAsync(scene, camera).catch(() => {}), new Promise((ok) => setTimeout(ok, 4000))]);
+  await when;
+  lay(); // the photo has found its place by now
   document.body.append(canvas);
 
-  let done = false, request = 0, before = 0, t = 0, slow = 0, count = 0, hurry = 0;
+  let done = false, request = 0, before = 0, t = OFF, slow = 0, count = 0, hurry = 0;
   function end() {
     if (done) return;
     done = true;
@@ -248,8 +251,8 @@ export async function fly({ img, gone, model, dark = false, onend }) {
       if (count === 40 && slow / 40 > 0.03 && sharp > 1) { sharp = 1; renderer.shadowMap.enabled = false; sun.castShadow = false; lay(); }
     }
     if (hurry) hurry -= dt;
-    canvas.style.opacity = Math.min(smoothstep(t, 0, 0.55), 1 - smoothstep(t, END - 0.35, END + 0.25), hurry ? Math.max(hurry / 0.4, 0) : 1);
-    if (gone) gone.style.opacity = hurry ? Math.max(hurry / 0.4, 0) : Math.min(smoothstep(t, 0.1, 0.5), 1 - smoothstep(t, END - 0.4, END));
+    canvas.style.opacity = Math.min(smoothstep(t, OFF, OFF + 0.2), 1 - smoothstep(t, END - 0.35, END + 0.25), hurry ? Math.max(hurry / 0.4, 0) : 1);
+    if (gone) gone.style.opacity = hurry ? Math.max(hurry / 0.4, 0) : Math.min(smoothstep(t, OFF + 0.05, OFF + 0.25), 1 - smoothstep(t, END - 0.4, END));
     frame(Math.min(t, END), dt);
     if (t > END + 0.3 || hurry < 0) end();
     else request = requestAnimationFrame(tick);
