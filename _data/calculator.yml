@@ -14,9 +14,8 @@ en:
   average: Average of all wings
   worst: Most expensive wing
   area: Living area
-  area_help: Wohnfläche in your contract
   heating_area: Heating area
-  heating_area_help: Without balcony or terrace. Leave it empty if you don’t know.
+  can_stay_empty: Can stay empty
   year: Prices from
   use: What you used
   readings: Meter readings
@@ -29,15 +28,27 @@ en:
   meter: Meter
   add_meter: Add a second meter
   remove_meter: Remove
-  readings_help: Last year’s readings are on your last statement or in your handover protocol. Many flats have two meters each for hot and cold water, in the kitchen and in the bathroom.
-  used_help: On your statement, this is the column “Verbrauch”.
+  readings_help: Many flats have two meters each for hot and cold water, in the kitchen and in the bathroom.
+  where: Where do I find this?
+  where_readings: Where do I find the numbers?
+  tips:
+    area: "On the first page of your Betriebskostenabrechnung: the number in front of “m² Wohnfläche”. It is in your contract too."
+    heating_area: "The living area without balcony or terrace. It is on the first page of the Techem statement, under Heizkosten: the line “m² beh. NF”, column “Ihre Einheiten”. If you leave it empty, it is estimated."
+    tax: "On the first page of your Betriebskostenabrechnung: the line Grundsteuer, last column (“Ihr Anteil”). If you leave it empty, it is estimated."
+    alarms: "Count the ones on your ceilings. Or look at the line Wartung RWM on your Betriebskostenabrechnung, it says how many you have."
+    paid: "On page 2 of your Betriebskostenabrechnung. Under “Abzüglich Ihrer Vorauszahlung” are the sums for the whole year, under “Neue Vorauszahlungen” what you pay per month. If the amount changed during the year, use the whole year."
+  guide:
+    check_title: To check a statement
+    check: "Look for “Ihre Ablesewerte” on your Heiz-, Warm- und Kaltwasserkostenabrechnung from Techem. Cold water is at the top of the next page."
+    paper: "This is what it looks like for wings 3, 4 and 5, with made-up numbers. Other wings may look a little different. The letter is the room: F hallway, K kitchen, D shower."
+    now_title: To see where you stand this year
+    now: "The last reading is “Ablesewert neu” on your latest statement, or the one in your handover protocol if you have just moved in. The new reading is what your meter shows now. If some of its digits are red, they come after the decimal point."
+    now_when: "The calculator always counts a whole year, so it is most accurate with readings from around New Year."
   backwards: The new reading is lower than the last one.
   odd: That is a lot. Is the decimal point in the right place?
   costs: Operational costs
   tax: Property tax
-  tax_help: Your own amount, on your statement as Grundsteuer. Leave it empty for an estimate.
   alarms: Smoke alarms
-  alarms_help: How many are in your flat
   cooling: My flat has air conditioning
   paid: What you pay in advance
   month: Per month
@@ -151,9 +162,8 @@ de:
   average: Durchschnitt aller Flügel
   worst: Teuerster Flügel
   area: Wohnfläche
-  area_help: Steht im Mietvertrag
   heating_area: Heizfläche
-  heating_area_help: Ohne Balkon oder Terrasse. Lass das Feld leer, wenn du sie nicht kennst.
+  can_stay_empty: Kann leer bleiben
   year: Preise aus
   use: Dein Verbrauch
   readings: Zählerstände
@@ -166,15 +176,27 @@ de:
   meter: Zähler
   add_meter: Zweiten Zähler hinzufügen
   remove_meter: Entfernen
-  readings_help: Die Stände vom letzten Jahr findest du in deiner letzten Abrechnung oder im Übergabeprotokoll. Viele Wohnungen haben je zwei Zähler für Warm- und Kaltwasser, in der Küche und im Bad.
-  used_help: In deiner Abrechnung ist das die Spalte „Verbrauch“.
+  readings_help: Viele Wohnungen haben je zwei Zähler für Warm- und Kaltwasser, in der Küche und im Bad.
+  where: Wo finde ich das?
+  where_readings: Wo finde ich die Zahlen?
+  tips:
+    area: "Auf der ersten Seite deiner Betriebskostenabrechnung: die Zahl vor „m² Wohnfläche“. Sie steht auch im Mietvertrag."
+    heating_area: "Die Wohnfläche ohne Balkon oder Terrasse. Sie steht auf der ersten Seite der Techem-Abrechnung unter Heizkosten: Zeile „m² beh. NF“, Spalte „Ihre Einheiten“. Wenn du das Feld leer lässt, wird sie geschätzt."
+    tax: "Auf der ersten Seite deiner Betriebskostenabrechnung: Zeile Grundsteuer, letzte Spalte („Ihr Anteil“). Wenn du das Feld leer lässt, wird sie geschätzt."
+    alarms: "Zähl die Melder an deinen Decken. Oder schau in deiner Betriebskostenabrechnung in die Zeile Wartung RWM, da steht, wie viele du hast."
+    paid: "Auf Seite 2 deiner Betriebskostenabrechnung. Unter „Abzüglich Ihrer Vorauszahlung“ stehen die Summen fürs ganze Jahr, unter „Neue Vorauszahlungen“ die Beträge pro Monat. Wenn sich der Betrag im Lauf des Jahres geändert hat, nimm das ganze Jahr."
+  guide:
+    check_title: Wenn du eine Abrechnung prüfen willst
+    check: "Such in deiner Heiz-, Warm- und Kaltwasserkostenabrechnung von Techem nach „Ihre Ablesewerte“. Das Kaltwasser steht oben auf der nächsten Seite."
+    paper: "So sieht das für die Flügel 3, 4 und 5 aus, hier mit erfundenen Zahlen. Bei anderen Flügeln kann es etwas anders aussehen. Der Buchstabe ist der Raum: F Flur, K Küche, D Dusche."
+    now_title: Wenn du wissen willst, wo du dieses Jahr stehst
+    now: "Der letzte Stand ist der „Ablesewert neu“ aus deiner neuesten Abrechnung oder, wenn du gerade erst eingezogen bist, der aus dem Übergabeprotokoll. Der neue Stand ist das, was dein Zähler jetzt anzeigt. Rote Ziffern sind Nachkommastellen."
+    now_when: "Der Rechner rechnet immer mit einem ganzen Jahr. Am genauesten wird es mit Zählerständen von rund um Neujahr."
   backwards: Der neue Stand ist niedriger als der letzte.
   odd: Das ist sehr viel. Sitzt das Komma an der richtigen Stelle?
   costs: Betriebskosten
   tax: Grundsteuer
-  tax_help: Dein eigener Betrag, er steht in deiner Abrechnung. Ohne Angabe wird er geschätzt.
   alarms: Rauchwarnmelder
-  alarms_help: Anzahl in deiner Wohnung
   cooling: Meine Wohnung hat eine Klimaanlage
   paid: Deine Vorauszahlungen
   month: Pro Monat

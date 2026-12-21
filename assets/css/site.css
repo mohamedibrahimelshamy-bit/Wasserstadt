@@ -881,6 +881,36 @@ a.fact:hover .fact-act { background: var(--brick); color: var(--on-brick); }
 .calc-switch span { display: grid; place-items: center; min-height: 42px; padding: 0 8px; border-radius: 11px; font: 500 0.9375rem/1.15 var(--font-label); color: var(--ink-2); text-align: center; }
 .calc-switch input:checked + span { background: var(--card); color: var(--ink); box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line-2); }
 .calc-switch input:focus-visible + span { box-shadow: 0 0 0 3px var(--brick-tint), inset 0 0 0 1.5px var(--brick); }
+/* Where to find each number: a "?" next to the field opens a bubble under it */
+.calc-head { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.calc-tip, .calc-ask span { display: grid; place-items: center; flex: none; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: var(--brick-tint); color: var(--link); font: 700 0.8125rem/1 var(--font); }
+.calc-tip { position: relative; cursor: pointer; }
+.calc-tip::after { content: ""; position: absolute; inset: -11px; }
+.calc-tip[aria-expanded="true"], .calc-ask[aria-expanded="true"] span { background: var(--brick); color: var(--on-brick); }
+.calc-ask { display: flex; align-items: center; gap: 9px; min-height: 44px; margin: -8px 0 6px; padding: 0; border: 0; background: none; color: var(--link); font: 600 0.9375rem/1.2 var(--font); cursor: pointer; }
+.calc .calc-bubble { position: relative; grid-column: 1 / -1; margin: -4px 0 16px; padding: 12px 14px; border-radius: 14px; background: var(--brick-tint); color: var(--ink); font-size: 0.9375rem; line-height: 1.45; }
+.calc-bubble::before { content: ""; position: absolute; top: -6px; left: 22px; width: 12px; height: 12px; background: inherit; rotate: 45deg; }
+.calc-bubble.is-right::before { left: calc(50% + 28px); }
+.calc-ask + .calc-bubble { margin-top: 0; }
+.calc-ask + .calc-bubble::before { left: 5px; }
+.calc-guide h3 { margin: 0 0 4px; font: 700 1rem/1.3 var(--font); }
+.calc-guide p { margin: 0 0 10px; }
+.calc-guide p:last-child { margin-bottom: 0; }
+.calc-guide .calc-paper-note { margin-bottom: 18px; font-size: 0.8125rem; color: var(--ink-2); }
+/* A piece of the statement: paper stays white in the dark too */
+.calc .calc-paper { width: 100%; margin: 12px 0 8px; border: 0; border-radius: 6px; overflow: hidden; background: #fff; color: #26211c; font: 400 0.6875rem/1.3 Arial, Helvetica, sans-serif; table-layout: fixed; box-shadow: var(--shadow-s); }
+.calc .calc-paper :is(th, td) { padding: 4px; border: 0; color: inherit; font: inherit; letter-spacing: 0; text-transform: none; text-align: right; vertical-align: bottom; }
+.calc .calc-paper :is(th, td):first-child { width: 27%; padding-left: 9px; text-align: left; }
+.calc .calc-paper th { font-weight: 700; }
+.calc .calc-paper-name th { padding-top: 8px; white-space: nowrap; }
+.calc .calc-paper tbody tr.calc-paper-name > * { border-top: 1px solid #ddd5ca; }
+.calc .calc-paper tr:last-child td { padding-bottom: 9px; }
+.calc .calc-paper-marks :is(th, td) { padding: 7px 2px 3px; text-align: center; }
+@media (max-width: 389px) { .calc .calc-paper { font-size: 0.625rem; } .calc .calc-paper :is(th, td) { padding-inline: 2px; } .calc .calc-paper :is(th, td):first-child { padding-left: 7px; } }
+.calc-paper-marks b { visibility: hidden; display: block; padding: 4px 2px; border-radius: 6px; background: #b4492f; color: #fff; font: 600 0.6875rem/1.15 var(--font); }
+@media (max-width: 389px) { .calc-paper-marks b { padding-inline: 0; font-size: 0.625rem; } }
+.calc-paper.is-readings :is(.from, .to), .calc-paper.is-used .sum { background: #fbe9e1; }
+.calc-paper.is-readings :is(.from, .to) b, .calc-paper.is-used .sum b { visibility: visible; }
 .calc-meters { padding: 12px 0 10px; border-top: 1px solid var(--line); }
 .calc-meters-head { display: flex; align-items: baseline; gap: 6px; margin: 0 0 6px; }
 .calc-meters-head output { margin-left: auto; font: 600 0.9375rem/1.2 var(--font-label); font-variant-numeric: tabular-nums; }
