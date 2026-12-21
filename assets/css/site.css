@@ -789,6 +789,8 @@ a.fact:hover .fact-act { background: var(--brick); color: var(--on-brick); }
 .globe-view { position: relative; aspect-ratio: 1; margin-bottom: 6%; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .globe-view:active { cursor: grabbing; }
 .globe-view > div, .globe-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* the winter sky inside the glass: the white flakes need something to be seen against */
+.globe-view::before { content: ""; position: absolute; left: 4.6%; top: 9.1%; width: 90.8%; height: 90.8%; border-radius: 50%; background: var(--globe-sky, linear-gradient(#b9d3ea, #dbe8f3 46%, #eef3f7 62%)); }
 .globe-view > div { background-size: 100% 100%; pointer-events: none; }
 .globe-view > .globe-stand { inset: -6% 0; height: 112%; background-image: var(--globe-stand); }
 .globe-view > .globe-glass { background-image: var(--globe-glass); }

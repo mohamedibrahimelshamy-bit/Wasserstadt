@@ -33,8 +33,9 @@ export function startGlobe(globe, input) {
   }));
   const ready = (img) => img.complete && img.naturalWidth > 0;
 
-  let angle = 0, speed = calm.matches ? 0 : 0.012, goal = null; // degrees, degrees per millisecond
-  let held = null, touched = false, storm = 0, marked = null, stale = true, px = 0, seen = false, last = 0, running = false;
+  // degrees, and degrees per millisecond. When somebody comes near, the building turns into view once and rests.
+  let angle = calm.matches ? 0 : -150, speed = 0, goal = 0;
+  let held = null, storm = 0, marked = null, stale = true, px = 0, seen = false, last = 0, running = false;
 
   function size() {
     px = view.clientWidth;
@@ -75,13 +76,15 @@ export function startGlobe(globe, input) {
     pin.style.transform = `translate(${round(cx - half)}px, ${round(y)}px) translateY(calc(-100% - 12px))`;
   }
 
-  // the snow: flakes in a ball of water, in units of its radius per millisecond -----------------------
-  const flakes = Array.from({ length: 240 }, () => {
+  // the snow: flakes in a ball of water. Places are in units of the ball's radius, from its middle. Each flake
+  // falls at its own depth, so it lands further back or further to the front on the round ground.
+  const ground = (x, depth) => 0.37 + 0.43 * depth * sqrt(max(0, 1 - (x / 0.93) ** 2));
+  const flakes = Array.from({ length: 380 }, () => {
     const t = random() * 2 * PI, r = sqrt(random());
-    return { x: r * cos(t), y: r * sin(t), size: 0.6 + random() * 1.5, vx: 0, vy: 0, sway: random() * 6 };
+    return { x: r * cos(t), y: r * sin(t), depth: random() * 2 - 1, size: 0.6 + random() * 1.5, vx: 0, vy: 0, sway: random() * 6 };
   });
   function drawSnow(dt) {
-    const s = air.width, cx = s * 0.5, cy = s * 0.452, R = s * 0.402, grain = s / 560;
+    const s = air.width, cx = s * 0.5, cy = s * 0.545, R = s * 0.44, grain = s / 560;
     a.clearRect(0, 0, s, s);
     a.fillStyle = '#fff';
     for (const f of flakes) {
@@ -93,11 +96,13 @@ export function startGlobe(globe, input) {
         f.x += f.vx * dt + sin(f.sway) * 0.00002 * dt;
         f.y += f.vy * dt;
         const out = hypot(f.x, f.y);
-        if (out > 1) {
-          if (f.y > 0.3 && storm < 0.2) { const x = (random() * 2 - 1) * 0.95; f.x = x; f.y = -sqrt(1 - x * x); f.vx = 0; f.vy = sink; } // landed: another one starts at the top
-          else { f.x /= out; f.y /= out; f.vx *= -0.4; f.vy *= -0.4; }
+        if (out > 1) { f.x /= out; f.y /= out; f.vx *= -0.4; f.vy *= -0.4; }
+        if (f.y > ground(f.x, f.depth)) {
+          if (storm > 0.2) { f.y = ground(f.x, f.depth); f.vy = -Math.abs(f.vy) * 0.5; } // still stirred up
+          else { f.x = (random() * 2 - 1) * 0.95; f.y = -sqrt(1 - f.x * f.x); f.vx = 0; f.vy = sink; } // landed: another one starts at the top
         }
       }
+      if (f.y > ground(f.x, f.depth)) continue;
       a.globalAlpha = min(1, 0.55 + f.size * 0.25);
       a.beginPath();
       a.arc(cx + f.x * R, cy + f.y * R, f.size * grain, 0, 7);
@@ -111,13 +116,14 @@ export function startGlobe(globe, input) {
     running = false;
     const dt = min(50, now - last), before = angle;
     last = now;
-    if (goal !== null) {
-      angle += (goal - angle) * min(1, dt * 0.005);
-      if (Math.abs(goal - angle) < 0.1) { angle = goal; goal = null; }
-    } else if (held === null) {
+    if (held === null && goal === null && speed) {
       angle += speed * dt;
-      if (touched) speed *= 0.995 ** dt;
-      if (Math.abs(speed) < 0.0005) speed = 0;
+      speed *= 0.996 ** dt;
+      if (Math.abs(speed) < 0.03) rest();
+    } else if (held === null && goal !== null) {
+      const fast = 0.17 * dt;
+      angle += max(-fast, min(fast, (goal - angle) * min(1, dt * 0.006)));
+      if (Math.abs(goal - angle) < 0.15) { angle = goal; goal = null; }
     }
     if (angle !== before || stale) { stale = false; drawHouse(); drawPin(); }
     if (!calm.matches || storm) drawSnow(dt);
@@ -129,11 +135,15 @@ export function startGlobe(globe, input) {
     requestAnimationFrame((now) => { if (now - last > 200) last = now - 16; step(now); });
   }
 
+  // it only ever rests on one of the pictures, never between two
+  const whole = (a) => round(a / (360 / FRAMES)) * (360 / FRAMES);
+  function rest() { goal = whole(angle + speed * 120); speed = 0; if (calm.matches) { angle = goal; goal = null; stale = true; } wake(); }
+
   // turning ------------------------------------------------------------------------------------------
   let at = 0;
   view.addEventListener('pointerdown', (e) => {
     if (e.button) return;
-    held = e.clientX; at = e.timeStamp; touched = true; goal = null; speed = 0;
+    held = e.clientX; at = e.timeStamp; goal = null; speed = 0;
     view.setPointerCapture(e.pointerId);
     wake();
   });
@@ -145,7 +155,7 @@ export function startGlobe(globe, input) {
     speed = max(-0.5, min(0.5, by / dt));
     if (!calm.matches && Math.abs(by) > 6) storm = min(2.5, storm + Math.abs(by) * 0.02); // a quick turn stirs up the snow
   });
-  const drop = (e) => { if (held !== null) { held = null; if (calm.matches || e.timeStamp - at > 80) speed = 0; } };
+  const drop = (e) => { if (held === null) return; held = null; if (calm.matches || e.timeStamp - at > 80) speed = 0; if (Math.abs(speed) < 0.03) rest(); else wake(); };
   view.addEventListener('pointerup', drop);
   view.addEventListener('pointercancel', drop);
 
@@ -183,8 +193,7 @@ export function startGlobe(globe, input) {
       pin.style.setProperty('--dye', w.color);
       pin.style.setProperty('--dye-ink', w.ink);
       const towards = (atan2(CENTRE[1] - marked[1], marked[0] - CENTRE[0]) * 180) / PI, want = -90 - towards - (BASE * 180) / PI + (door.wing === 5 ? 40 : 0);
-      goal = angle + ((((want - angle) % 360) + 540) % 360) - 180;
-      touched = true;
+      goal = whole(angle + ((((want - angle) % 360) + 540) % 360) - 180);
       speed = 0;
       if (calm.matches) { angle = goal; goal = null; }
     }
