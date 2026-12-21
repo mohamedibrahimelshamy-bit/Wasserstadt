@@ -1,4 +1,4 @@
-# Heating and additional costs
+# Heating costs
 
 Part of your rent is a payment in advance for heating, water and operational costs (Betriebskosten).
 Once a year the real costs are worked out. Then you get money back, or you pay the rest.

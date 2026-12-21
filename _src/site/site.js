@@ -305,6 +305,16 @@ if (finder) {
   });
 }
 
+// The building in the snow globe is only fetched when somebody comes near it (globe.js)
+const globe = document.querySelector('.globe');
+if (globe && 'IntersectionObserver' in window) {
+  new IntersectionObserver((entries, watch) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    watch.disconnect();
+    import(globe.dataset.globe).then(({ startGlobe }) => startGlobe(globe, finder?.querySelector('input'))).catch(() => {}); // the still picture stays
+  }, { rootMargin: '500px' }).observe(globe);
+}
+
 // Snow, rain, light and shade, depending on the season
 startSeasons();
 startSanta();

@@ -1,4 +1,4 @@
-# Smart-Home-Lösungen
+# Ideen fürs Smart Home
 
 ## Worum es geht {#introduction}
 

@@ -1,0 +1,45 @@
+# The windows of the house front on the home page, in reading order. Each one opens a page.
+# picture: the scene behind the glass, assets/img/front/<picture>-*.webp (made by _src/front/windows.py)
+# url: where it leads (the German page is the same address under /de)
+# title: what is written on the sign: a plain name that says what is there
+# line: one more line for the sign, only shown where the sign is big enough (at most 34 letters, or it breaks)
+- picture: contacts
+  url: /contacts/contacts.html
+  title: Contacts and repairs
+  line: Who to call when something breaks
+  de: { title: Kontakte und Reparaturen, line: "Wen du anrufst, wenn etwas klemmt" }
+- picture: garbage
+  url: "/faq/faq.html#on-which-days-is-the-garbage-collected"
+  title: Garbage days
+  line: Which bin is emptied on which day
+  de: { title: Mülltage, line: "Welche Tonne an welchem Tag" }
+- picture: heating
+  url: /heating-costs/heating-costs.html
+  title: Heating costs
+  line: Your yearly bill, with a calculator
+  de: { title: Heizkosten, line: "Deine Abrechnung, mit Rechner" }
+- picture: questions
+  url: /faq/faq.html
+  title: Questions and answers
+  line: Keys, heating, internet, painting
+  de: { title: Fragen und Antworten, line: "Schlüssel, Heizung, Internet" }
+- picture: map
+  url: /maps/maps.html
+  title: Map of the building
+  line: Find a door or a laundry room
+  de: { title: Lageplan, line: "Türen und Waschräume finden" }
+- picture: nearby
+  url: /locations/locations.html
+  title: Doctors and shops nearby
+  line: Also vets, printing and recycling
+  de: { title: Ärzte und Läden, line: "In der Nähe, auch Tierärzte" }
+- picture: manuals
+  url: /manuals/manuals.html
+  title: Appliance manuals
+  line: Washing machine, fridge, intercom
+  de: { title: Anleitungen für Geräte, line: "Waschmaschine, Kühlschrank, Klima" }
+- picture: smart
+  url: /smart_home/smart_home_ideas.html
+  title: Smart home ideas
+  line: Cameras and door sensors
+  de: { title: Ideen fürs Smart Home, line: "Kameras und Türsensoren" }

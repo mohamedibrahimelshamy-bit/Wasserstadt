@@ -1,4 +1,4 @@
-# Kontakte
+# Kontakte und Reparaturen
 
 ## Bock Hausservice {#bock-hausservice}
 

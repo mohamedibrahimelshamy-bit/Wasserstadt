@@ -1,4 +1,4 @@
-# Lagepläne
+# Lageplan
 
 Hier findest du verschiedene nützliche Pläne.
 

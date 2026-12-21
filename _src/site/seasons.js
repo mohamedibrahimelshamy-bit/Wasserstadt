@@ -71,41 +71,27 @@ function runs(host) {
 }
 
 // Light and shade that drift: light off the river on the brick walls and the shade of leaves on the
-// tiles in summer, mist over the river in autumn. Each is two layers that CSS lets drift against
+// house front in summer, mist over the river in autumn. Each is two layers that CSS lets drift against
 // each other, so the pattern keeps changing.
 function shade(host, kind, place = (el) => host.prepend(el)) {
   const el = document.createElement('div');
   el.className = `season-shade is-${kind}`;
   el.setAttribute('aria-hidden', 'true');
   el.append(document.createElement('i'), document.createElement('i'));
-  // every tile stands under a different part of the tree, and moves in its own time
+  // every wall stands under a different part of the tree, and moves in its own time
   el.style.cssText = `--at:${Math.round(Math.random() * 300)}px ${Math.round(Math.random() * 300)}px;--d:${(-Math.random() * 17).toFixed(1)}s`;
   place(el);
   return el;
 }
 
-// Autumn: the shadow of a tree's branches on a wall or a group of tiles. Each piece is cut to its
-// own tile (seasons.css), and is told where that tile sits in its group, so the pieces of a group
-// are parts of one tree's shadow. They move together, so they also rest together: when the group
-// is off the screen, not each piece on its own.
-function boughs(group, hosts) {
-  const pieces = hosts.map((host) => shade(host, 'bough'));
-  const lay = () => {
-    // the tree stands over the tiles it falls on, from the top of the first row of them
-    const top = Math.min(...hosts.map((host) => (host === group ? 0 : host.offsetTop)));
-    pieces.forEach((el, n) => {
-      const host = hosts[n];
-      // offsetLeft and offsetTop ignore transforms, so a tile sliding in doesn't move its shadow
-      const ox = host === group ? 0 : host.offsetLeft, oy = host === group ? 0 : host.offsetTop - top;
-      el.style.setProperty('--ox', `${ox}px`);
-      el.style.setProperty('--oy', `${oy}px`);
-      el.style.setProperty('--gw', `${group.offsetWidth}px`);
-    });
-  };
-  lay();
-  const fit = new ResizeObserver(lay);
-  [group, ...hosts].forEach((el) => fit.observe(el));
-  new IntersectionObserver(([e]) => pieces.forEach((el) => el.classList.toggle('is-off', !e.isIntersecting))).observe(group);
+// Autumn: the shadow of a tree's branches on a wall. The styles need to know how wide the wall is,
+// because the tree's limb comes in from its right edge.
+function bough(wall) {
+  const el = shade(wall, 'bough');
+  const fit = () => el.style.setProperty('--gw', `${wall.offsetWidth}px`);
+  fit();
+  new ResizeObserver(fit).observe(wall);
+  return el;
 }
 
 export function startSeasons() {
@@ -116,13 +102,11 @@ export function startSeasons() {
   if (season === 'spring') glass();
   if (season === 'summer') {
     document.querySelectorAll('.door-finder, .site-footer').forEach((host) => watch.observe(shade(host, 'water')));
-    document.querySelectorAll('.tile:not(.tile-map)').forEach((host) => watch.observe(shade(host, 'leaves')));
+    document.querySelectorAll('.front-wall').forEach((host) => watch.observe(shade(host, 'leaves')));
   }
   if (season === 'autumn') {
     if (photo) watch.observe(shade(photo, 'mist', (el) => photo.querySelector('img').after(el)));
-    document.querySelectorAll('.door-finder, .site-footer').forEach((wall) => boughs(wall, [wall]));
-    const grid = document.querySelector('.bento');
-    if (grid) boughs(grid, [...grid.querySelectorAll('.tile:not(.tile-map)')]);
+    document.querySelectorAll('.door-finder, .front-wall, .site-footer').forEach((wall) => watch.observe(bough(wall)));
   }
   const air = AIR[season];
   if (!air || matchMedia('(prefers-reduced-motion: reduce)').matches) return;

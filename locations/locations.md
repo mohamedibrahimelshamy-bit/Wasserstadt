@@ -1,4 +1,4 @@
-# Locations
+# Doctors and shops nearby
 
 This page lists some of the important and useful locations around the area. If you have a recommendation, reach out using one of the methods described in the [Contribution](../readme.md#contribution) section.
 

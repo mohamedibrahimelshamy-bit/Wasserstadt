@@ -1,4 +1,4 @@
-# In der Nähe
+# Ärzte und Läden in der Nähe
 
 Hier findest du wichtige und nützliche Adressen in der Umgebung. Wenn du einen Tipp hast, melde dich gern auf einem der Wege, die unter [Mitmachen](../readme.md#contribution) stehen.
 

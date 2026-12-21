@@ -1,4 +1,4 @@
-# Frequently asked/answered questions
+# Questions and answers
 
 ## I have to paint the wall, what should I do?
 

@@ -1,4 +1,4 @@
-# Häufige Fragen
+# Fragen und Antworten
 
 ## Ich will eine Wand streichen. Welche Farbe brauche ich? {#i-have-to-paint-the-wall-what-should-i-do}
 

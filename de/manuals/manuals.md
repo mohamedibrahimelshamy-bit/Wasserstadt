@@ -1,4 +1,4 @@
-# Bedienungs&shy;anleitungen
+# Anleitungen für Geräte
 
 Hier sammeln wir die Bedienungsanleitungen für die Standardausstattung der Wohnungen. Falls dein Gerät fehlt, melde dich gern auf einem der Wege, die unter [Mitmachen](../readme.md#contribution) stehen.
 

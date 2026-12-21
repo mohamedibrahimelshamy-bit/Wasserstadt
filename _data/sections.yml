@@ -1,17 +1,9 @@
-# The sections shown in the menu and on the home page, in menu order.
+# The sections shown in the menu, in menu order. (The windows on the home page are in front.yml.)
 # title: menu name, url: page address, icon: name from _includes/icon.html,
-# kicker: small label above the page title, blurb: one line for the home page.
+# kicker: small label above the page title, blurb: one line for the menu on phones.
 # dye: the section's colour, one of the historic dyes the wings are named after
 # (see _data/building.yml); dye_ink: a text colour that stays readable on it.
 # de: the German title, kicker and blurb (the German pages are the same addresses under /de).
-- title: FAQ
-  url: /faq/faq.html
-  icon: faq
-  kicker: Questions and answers
-  blurb: Painting, garbage days, heating, moving big things
-  dye: "#E2BE34"
-  dye_ink: "#2b2106"
-  de: { title: FAQ, kicker: Fragen und Antworten, blurb: "Streichen, Mülltage, Heizung, Sperriges transportieren" }
 - title: Contacts
   url: /contacts/contacts.html
   icon: phone
@@ -20,14 +12,14 @@
   dye: "#C8463D"
   dye_ink: "#ffffff"
   de: { title: Kontakte, kicker: Wer zuständig ist, blurb: "Bock Hausservice, Hilpert Hausverwaltung, ROMI" }
-- title: Nearby
-  url: /locations/locations.html
-  icon: pin
-  kicker: Around the corner
-  blurb: Doctors, vets, printing, recycling
-  dye: "#2E9A84"
-  dye_ink: "#ffffff"
-  de: { title: In der Nähe, kicker: Gleich um die Ecke, blurb: "Ärzte, Tierärzte, Drucken, Recycling" }
+- title: Questions
+  url: /faq/faq.html
+  icon: faq
+  kicker: Good to know
+  blurb: Painting, garbage days, heating, moving big things
+  dye: "#E2BE34"
+  dye_ink: "#2b2106"
+  de: { title: Fragen, kicker: Gut zu wissen, blurb: "Streichen, Mülltage, Heizung, Sperriges transportieren" }
 - title: Heating costs
   url: /heating-costs/heating-costs.html
   icon: radiator
@@ -36,15 +28,22 @@
   dye: "#E8892B"
   dye_ink: "#2b1606"
   de: { title: Heizkosten, kicker: Deine Jahresabrechnung, blurb: "So funktioniert die Abrechnung, Zahlen für 2025, Rechner" }
-- title: Maps
+- title: Map
   url: /maps/maps.html
   icon: map
   kicker: Finding your way
   blurb: Find any wing, floor, entrance or laundry room in 3D
-  featured: true
   dye: "#4F82C0"
   dye_ink: "#ffffff"
-  de: { title: Lagepläne, kicker: Orientierung, blurb: "Jeden Flügel, jede Etage, jeden Eingang und die Waschräume in 3D finden" }
+  de: { title: Lageplan, kicker: Orientierung, blurb: "Jeden Flügel, jede Etage, jeden Eingang und die Waschräume in 3D finden" }
+- title: Nearby
+  url: /locations/locations.html
+  icon: pin
+  kicker: Around the corner
+  blurb: Doctors, vets, printing, recycling
+  dye: "#2E9A84"
+  dye_ink: "#ffffff"
+  de: { title: In der Nähe, kicker: Gleich um die Ecke, blurb: "Ärzte, Tierärzte, Drucken, Recycling" }
 - title: Manuals
   url: /manuals/manuals.html
   icon: book

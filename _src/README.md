@@ -14,6 +14,7 @@ npm run build
 - `building-3d/door.js`: reads door numbers like `1.2.3` (wing.floor.door)
 - `site/site.js`: the menu button, tables and the "Find a door" box on the home page
 - `site/seasons.js`: what moves in each season (snow, rain and fluff in the air, drops on the photo's glass, light and shade that drift)
+- `site/globe.js`: the snow globe on the home page, that turns and can be shaken; built into `assets/js/globe.js`, which is fetched when somebody comes near it
 - `site/santa.js`, `santa/`: the Santa who flies out of the Christmas photo, until 1 January 2027 (see below)
 
 Text shown by the map (wing descriptions, floor names, entrance addresses) lives in `_data/building.yml`,
@@ -48,6 +49,22 @@ for s in winter_snow winter_wall winter_glass winter_lights spring_rain summer_l
 The seasons show weather and light rather than drawn things: winter's snow lies on the edges as a
 lit surface, spring is a shower, summer is light, autumn a low sun. Leaves, petals or flowers drawn
 as objects did not hold up at the size they appear, so there are none.
+
+## The house front and the snow globe on the home page
+
+The windows of the house front are the menu of the home page. What is written on the signs, and where each window
+leads, is in `_data/front.yml`; the other words are in `_data/i18n.yml`. The front has snow on it in winter, tulips,
+geraniums or pumpkins on the window sills in the other seasons, and lights in the evening in the dark appearance.
+The building in the snow globe has the shape of the 3D map (`building-3d/geometry.js`), seen from 36 sides.
+
+All pictures are modelled and rendered by the scripts in `front/`, with Blender's Python module. They only need
+running again to change a picture (`front/render.sh` says how, and renders all of them):
+
+- `front/toys.py`: materials, trees, snow and the wooden neighbours
+- `front/windows.py`: the eight windows and what goes on behind them
+- `front/street.py`: the street, the roof and the flower boxes, for every season
+- `front/globe.py`: the building from all sides, the glass and the foot of the snow globe
+- `front/pictures.py`: turns the renders into the files in `assets/img/front/` and `assets/img/globe/`
 
 ## Santa, until 1 January 2027
 

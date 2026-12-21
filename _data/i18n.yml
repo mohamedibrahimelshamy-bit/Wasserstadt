@@ -27,7 +27,8 @@ en:
     <a href="mailto:spindlersfeldwasserstadt@gmail.com">email</a> or on
     <a href="https://github.com/wasserstadtspindlersfeld/home">GitHub</a>.
   # home page
-  district: On the Spree
+  hello: Hello, neighbours!
+  hello_lead: Everything about our building, in one place. Pick a window.
   hero_alt: The Ringbau from above in autumn, with the Spree behind it
   hero_alt_spring: The Ringbau from above in spring, with the trees in blossom
   hero_alt_summer: The Ringbau from above in summer, with the Spree behind it
@@ -38,17 +39,23 @@ en:
   news_text: Ask our new calculator, with 2025 prices for wings 3 to 5.
   news_go: Find out
   news_close: Close this message
-  hero_chip: The old Spindler dye works
+  street_alt: Neighbours in front of the house
+  map_title: Map of the building
+  map_lead: This is our building. You can turn it and shake it. Type a door number, and it turns to that wing.
+  map_open: Open the big map
+  globe_alt: A small model of the building in a snow globe
+  globe_shake: Shake the snow globe
+  join_title: Tell us what is missing
+  join_text: This page is made by people who live here. Do you know something that others in the building should know? Send an email or a message in the WhatsApp group, and we will add it.
+  join_mail: Write an email
+  join_coffee: Say thanks with a coffee
+  join_phone: Put this page on your phone
   find_door: Find<br>a door
   wing: Wing
   floor: Floor
   door: Door
   show_on_map: Show on the map
   door_help: Door numbers are <b>wing.floor.door</b>, so 1.2.3 is wing 1, 2nd floor, door 3.
-  guide: The guide
-  n_sections: sections
-  map_badge: 3D model
-  map_alt: The 3D model of the building
   # 3D map
   b3d_title: The building in 3D
   b3d_lead: Tap a wing, or type a door number to see its wing and floor. You can send the link to visitors.
@@ -100,7 +107,8 @@ de:
     <a href="mailto:spindlersfeldwasserstadt@gmail.com">E-Mail</a> oder auf
     <a href="https://github.com/wasserstadtspindlersfeld/home">GitHub</a>.
   # home page
-  district: An der Spree
+  hello: Hallo, Nachbarschaft!
+  hello_lead: Alles rund um unser Haus an einem Ort. Such dir ein Fenster aus.
   hero_alt: Der Ringbau von oben im Herbst, dahinter die Spree
   hero_alt_spring: Der Ringbau von oben im Frühling, die Bäume stehen in Blüte
   hero_alt_summer: Der Ringbau von oben im Sommer, dahinter die Spree
@@ -111,17 +119,23 @@ de:
   news_text: Frag unseren neuen Rechner, mit Preisen von 2025 (Flügel 3 bis 5).
   news_go: Jetzt ausrechnen
   news_close: Hinweis schließen
-  hero_chip: Die alte Spindler-Färberei
+  street_alt: Leute aus der Nachbarschaft vor dem Haus
+  map_title: Lageplan
+  map_lead: Das ist unser Haus. Du kannst es drehen und schütteln. Gib eine Türnummer ein, dann dreht es sich zu diesem Flügel.
+  map_open: Großen Lageplan öffnen
+  globe_alt: Ein kleines Modell des Hauses in einer Schneekugel
+  globe_shake: Schneekugel schütteln
+  join_title: Sag uns, was fehlt
+  join_text: Diese Seite machen Leute, die hier wohnen. Weißt du etwas, das auch andere im Haus wissen sollten? Schreib uns eine E-Mail oder eine Nachricht in der WhatsApp-Gruppe, dann nehmen wir es auf.
+  join_mail: E-Mail schreiben
+  join_coffee: Mit einem Kaffee danke sagen
+  join_phone: Diese Seite aufs Handy legen
   find_door: Tür<br>finden
   wing: Flügel
   floor: Etage
   door: Tür
   show_on_map: Auf dem Lageplan zeigen
   door_help: Türnummern sind aufgebaut als <b>Flügel.Etage.Tür</b>, 1.2.3 ist also Flügel 1, 2. OG, Tür 3.
-  guide: Wegweiser
-  n_sections: Bereiche
-  map_badge: 3D-Modell
-  map_alt: Das 3D-Modell des Gebäudes
   # 3D map
   b3d_title: Das Gebäude in 3D
   b3d_lead: Tippe auf einen Flügel oder gib eine Türnummer ein, dann siehst du Flügel und Etage. Den Link kannst du deinem Besuch schicken.
