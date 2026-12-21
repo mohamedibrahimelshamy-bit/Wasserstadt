@@ -63,23 +63,28 @@
     <div class="calc-bubble calc-guide" id="tip-readings" v-if="tip === 'readings'">
       <h3>{{ c.guide.check_title }}</h3>
       <p>{{ c.guide.check }}</p>
-      <table class="calc-paper" lang="de" aria-hidden="true" v-bind:class="'is-' + input.mode">
-        <thead>
-          <tr class="calc-paper-marks"><th>Ihre Ablesewerte</th><td class="from"><b lang="{{ lang }}">{{ c.from }}</b></td><td class="to"><b lang="{{ lang }}">{{ c.to }}</b></td><td class="sum"><b lang="{{ lang }}">{{ c.used }}</b></td></tr>
-          <tr><th>Raum</th><th class="from">Ablesewert alt</th><th class="to">Ablesewert neu</th><th class="sum">Verbrauch</th></tr>
-        </thead>
-        <tbody>
-          <tr class="calc-paper-name"><th>Wärmezähler</th><td class="from"></td><td class="to"></td><td class="sum"></td></tr>
-          <tr><td>F</td><td class="from">2.310,000</td><td class="to">4.430,000</td><td class="sum">2.120,000</td></tr>
-          <tr class="calc-paper-name"><th>Warmwasserzähler</th><td class="from"></td><td class="to"></td><td class="sum"></td></tr>
-          <tr><td>K</td><td class="from">6,200</td><td class="to">8,700</td><td class="sum">2,500</td></tr>
-          <tr><td>D</td><td class="from">74,000</td><td class="to">90,000</td><td class="sum">16,000</td></tr>
-        </tbody>
-      </table>
+      <dl class="calc-guide-list">
+        {%- for x in c.guide.pages %}
+        <div><dt>{{ x[0] }}</dt><dd>{{ x[1] }}</dd></div>
+        {%- endfor %}
+      </dl>
+      <div class="calc-paper">
+        <p lang="de"><strong>Ihre Ablesewerte</strong> Warmwasserzähler</p>
+        <dl>
+          <div v-if="input.mode === 'readings'"><dt lang="de">Ablesewert alt</dt><dd><span>6,200</span> <b>{{ c.from }}</b></dd></div>
+          <div v-if="input.mode === 'readings'"><dt lang="de">Ablesewert neu</dt><dd><span>8,700</span> <b>{{ c.to }}</b></dd></div>
+          <div v-if="input.mode === 'used'"><dt lang="de">Verbrauch</dt><dd><span>2,500</span> <b>{{ c.used }}</b></dd></div>
+        </dl>
+      </div>
       <p class="calc-paper-note">{{ c.guide.paper }}</p>
-      <h3>{{ c.guide.now_title }}</h3>
-      <p>{{ c.guide.now }}</p>
-      <p>{{ c.guide.now_when }}</p>
+      <div class="calc-guide-now" v-if="input.mode === 'readings'">
+        <h3>{{ c.guide.now_title }}</h3>
+        <dl class="calc-guide-list">
+          <div><dt>{{ c.from }}</dt><dd>{{ c.guide.now_from }}</dd></div>
+          <div><dt>{{ c.to }}</dt><dd>{{ c.guide.now_to }}</dd></div>
+        </dl>
+        <p>{{ c.guide.now_when }}</p>
+      </div>
     </div>
     <p class="calc-help" v-if="input.mode === 'readings'">{{ c.readings_help }}</p>
     {%- assign kinds = 'heat,hot,cold' | split: ',' -%}

@@ -852,7 +852,7 @@ a.fact:hover .fact-act { background: var(--brick); color: var(--on-brick); }
 .calc-private p { margin: 0; }
 .calc-link { padding: 8px 0; border: 0; background: none; color: var(--link); font: 500 0.9375rem/1.2 var(--font); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .calc-private .calc-link { padding: 0; }
-.calc-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+.calc-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.25rem, (100% - 14px) / 2)), 1fr)); column-gap: 14px; }
 .calc-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
 .calc-label { font-weight: 600; font-size: 0.9375rem; }
 .calc-input { display: flex; align-items: center; gap: 8px; }
@@ -893,24 +893,24 @@ a.fact:hover .fact-act { background: var(--brick); color: var(--on-brick); }
 .calc-bubble.is-right::before { left: calc(50% + 28px); }
 .calc-ask + .calc-bubble { margin-top: 0; }
 .calc-ask + .calc-bubble::before { left: 5px; }
-.calc-guide h3 { margin: 0 0 4px; font: 700 1rem/1.3 var(--font); }
-.calc-guide p { margin: 0 0 10px; }
-.calc-guide p:last-child { margin-bottom: 0; }
-.calc-guide .calc-paper-note { margin-bottom: 18px; font-size: 0.8125rem; color: var(--ink-2); }
+.calc .calc-guide { padding: 18px; line-height: 1.5; overflow-wrap: break-word; }
+.calc-guide h3 { margin: 0 0 6px; font: 700 1.0625rem/1.3 var(--font); }
+.calc-guide p { margin: 0; }
+.calc-guide dl, .calc-guide dt, .calc-guide dd { margin: 0; padding: 0; }
+.calc-guide-list { display: grid; gap: 10px; }
+.calc-guide-list dt { font-weight: 700; }
+.calc-guide p + .calc-guide-list { margin-top: 12px; }
+.calc-guide-now { margin-top: 20px; padding-top: 20px; border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+.calc-guide-now p { margin-top: 12px; }
 /* A piece of the statement: paper stays white in the dark too */
-.calc .calc-paper { width: 100%; margin: 12px 0 8px; border: 0; border-radius: 6px; overflow: hidden; background: #fff; color: #26211c; font: 400 0.6875rem/1.3 Arial, Helvetica, sans-serif; table-layout: fixed; box-shadow: var(--shadow-s); }
-.calc .calc-paper :is(th, td) { padding: 4px; border: 0; color: inherit; font: inherit; letter-spacing: 0; text-transform: none; text-align: right; vertical-align: bottom; }
-.calc .calc-paper :is(th, td):first-child { width: 27%; padding-left: 9px; text-align: left; }
-.calc .calc-paper th { font-weight: 700; }
-.calc .calc-paper-name th { padding-top: 8px; white-space: nowrap; }
-.calc .calc-paper tbody tr.calc-paper-name > * { border-top: 1px solid #ddd5ca; }
-.calc .calc-paper tr:last-child td { padding-bottom: 9px; }
-.calc .calc-paper-marks :is(th, td) { padding: 7px 2px 3px; text-align: center; }
-@media (max-width: 389px) { .calc .calc-paper { font-size: 0.625rem; } .calc .calc-paper :is(th, td) { padding-inline: 2px; } .calc .calc-paper :is(th, td):first-child { padding-left: 7px; } }
-.calc-paper-marks b { visibility: hidden; display: block; padding: 4px 2px; border-radius: 6px; background: #b4492f; color: #fff; font: 600 0.6875rem/1.15 var(--font); }
-@media (max-width: 389px) { .calc-paper-marks b { padding-inline: 0; font-size: 0.625rem; } }
-.calc-paper.is-readings :is(.from, .to), .calc-paper.is-used .sum { background: #fbe9e1; }
-.calc-paper.is-readings :is(.from, .to) b, .calc-paper.is-used .sum b { visibility: visible; }
+.calc-paper { margin: 18px 0 10px; padding: 14px; border-radius: 8px; background: #fff; color: #26211c; font: 400 0.875rem/1.35 Arial, Helvetica, sans-serif; box-shadow: var(--shadow-s); }
+.calc-paper strong { display: block; }
+.calc-paper dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr)); gap: 10px; margin-top: 12px; }
+.calc-paper dl div { min-width: 0; padding-top: 10px; border-top: 1px solid #ddd5ca; }
+.calc-paper dt { font-size: 0.8125rem; color: #6a6058; }
+.calc-paper dd span { display: block; margin: 2px 0 8px; font-size: 1.125rem; }
+.calc-paper b { display: inline-block; padding: 5px 10px; border-radius: 8px; background: #b4492f; color: #fff; font: 600 0.8125rem/1.2 var(--font); }
+.calc-guide .calc-paper-note { font-size: 0.8125rem; line-height: 1.45; color: var(--ink-2); }
 .calc-meters { padding: 12px 0 10px; border-top: 1px solid var(--line); }
 .calc-meters-head { display: flex; align-items: baseline; gap: 6px; margin: 0 0 6px; }
 .calc-meters-head output { margin-left: auto; font: 600 0.9375rem/1.2 var(--font-label); font-variant-numeric: tabular-nums; }

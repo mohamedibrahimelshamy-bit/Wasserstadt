@@ -39,11 +39,15 @@ en:
     paid: "On page 2 of your Betriebskostenabrechnung. Under “Abzüglich Ihrer Vorauszahlung” are the sums for the whole year, under “Neue Vorauszahlungen” what you pay per month. If the amount changed during the year, use the whole year."
   guide:
     check_title: To check a statement
-    check: "Look for “Ihre Ablesewerte” on your Heiz-, Warm- und Kaltwasserkostenabrechnung from Techem. Cold water is at the top of the next page."
-    paper: "This is what it looks like for wings 3, 4 and 5, with made-up numbers. Other wings may look a little different. The letter is the room: F hallway, K kitchen, D shower."
+    check: "Look for “Ihre Ablesewerte” on the statement from Techem."
+    pages:
+      - [Heating and hot water, "Page 1, at the bottom"]
+      - [Cold water, "Page 2, at the top"]
+    paper: "Made-up numbers. In wings other than 3, 4 and 5 it may look a little different."
     now_title: To see where you stand this year
-    now: "The last reading is “Ablesewert neu” on your latest statement, or the one in your handover protocol if you have just moved in. The new reading is what your meter shows now. If some of its digits are red, they come after the decimal point."
-    now_when: "The calculator always counts a whole year, so it is most accurate with readings from around New Year."
+    now_from: "“Ablesewert neu” from your latest statement. Just moved in? Then it is in your handover protocol."
+    now_to: "What your meter shows now. Red digits come after the decimal point."
+    now_when: "Readings from around New Year work best, because the calculator counts a whole year."
   backwards: The new reading is lower than the last one.
   odd: That is a lot. Is the decimal point in the right place?
   costs: Operational costs
@@ -186,17 +190,21 @@ de:
     alarms: "Zähl die Melder an deinen Decken. Oder schau in deiner Betriebskostenabrechnung in die Zeile Wartung RWM, da steht, wie viele du hast."
     paid: "Auf Seite 2 deiner Betriebskostenabrechnung. Unter „Abzüglich Ihrer Vorauszahlung“ stehen die Summen fürs ganze Jahr, unter „Neue Vorauszahlungen“ die Beträge pro Monat. Wenn sich der Betrag im Lauf des Jahres geändert hat, nimm das ganze Jahr."
   guide:
-    check_title: Wenn du eine Abrechnung prüfen willst
-    check: "Such in deiner Heiz-, Warm- und Kaltwasserkostenabrechnung von Techem nach „Ihre Ablesewerte“. Das Kaltwasser steht oben auf der nächsten Seite."
-    paper: "So sieht das für die Flügel 3, 4 und 5 aus, hier mit erfundenen Zahlen. Bei anderen Flügeln kann es etwas anders aussehen. Der Buchstabe ist der Raum: F Flur, K Küche, D Dusche."
-    now_title: Wenn du wissen willst, wo du dieses Jahr stehst
-    now: "Der letzte Stand ist der „Ablesewert neu“ aus deiner neuesten Abrechnung oder, wenn du gerade erst eingezogen bist, der aus dem Übergabeprotokoll. Der neue Stand ist das, was dein Zähler jetzt anzeigt. Rote Ziffern sind Nachkommastellen."
-    now_when: "Der Rechner rechnet immer mit einem ganzen Jahr. Am genauesten wird es mit Zählerständen von rund um Neujahr."
+    check_title: Eine Abrechnung prüfen
+    check: "Such auf der Abrechnung von Techem nach „Ihre Ablesewerte“."
+    pages:
+      - [Heizung und Warmwasser, "Seite 1, ganz unten"]
+      - [Kaltwasser, "Seite 2, ganz oben"]
+    paper: "Die Zahlen sind erfunden. In anderen Flügeln als 3, 4 und 5 kann es etwas anders aussehen."
+    now_title: Sehen, wo du dieses Jahr stehst
+    now_from: "„Ablesewert neu“ aus deiner letzten Abrechnung. Gerade erst eingezogen? Dann steht er im Übergabeprotokoll."
+    now_to: "Was dein Zähler jetzt anzeigt. Rote Ziffern sind Nachkommastellen."
+    now_when: "Am besten passen Zählerstände von rund um Neujahr, weil der Rechner ein ganzes Jahr rechnet."
   backwards: Der neue Stand ist niedriger als der letzte.
   odd: Das ist sehr viel. Sitzt das Komma an der richtigen Stelle?
   costs: Betriebskosten
   tax: Grundsteuer
-  alarms: Rauchwarnmelder
+  alarms: Rauchmelder
   cooling: Meine Wohnung hat eine Klimaanlage
   paid: Deine Vorauszahlungen
   month: Pro Monat
