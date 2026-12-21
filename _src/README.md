@@ -14,6 +14,7 @@ npm run build
 - `building-3d/door.js`: reads door numbers like `1.2.3` (wing.floor.door)
 - `site/site.js`: the menu button, tables and the "Find a door" box on the home page
 - `site/seasons.js`: what moves in each season (snow, rain and fluff in the air, drops on the photo's glass, light and shade that drift)
+- `site/santa.js`, `santa/`: the Santa who flies out of the Christmas photo, until 1 January 2027 (see below)
 
 Text shown by the map (wing descriptions, floor names, entrance addresses) lives in `_data/building.yml`,
 so it can be changed without touching any code.
@@ -47,3 +48,26 @@ for s in winter_snow winter_wall winter_glass winter_lights spring_rain summer_l
 The seasons show weather and light rather than drawn things: winter's snow lies on the edges as a
 lit surface, spring is a shower, summer is light, autumn a low sun. Leaves, petals or flowers drawn
 as objects did not hold up at the size they appear, so there are none.
+
+## Santa, until 1 January 2027
+
+On the home page, the small Santa in the Christmas photo comes to life: he lifts out of the photo in 3D, flies
+round, waves, and flies away until he is the small Santa in the photo again. He flies when somebody arrives
+at the page, and again when the Santa in the photo is tapped. He does not fly for people who asked their
+device for less motion, and he leaves at once when somebody opens the menu, types a door number or presses Escape.
+
+He stops by himself at the end of 1 January 2027 (`UNTIL` in `site/santa.js`): from then on his files are
+no longer fetched. To have him back another year, change that date and run `npm run build:site`.
+
+- `site/santa.js`: when he flies and when he does not
+- `santa/flight.js`: the way he flies, the light and the snow behind him; built into `assets/js/santa.js`, which is only fetched when he is about to fly
+- `santa/model.js`: his bones and how he moves; the sign on the back of the sleigh is a door number, 24.12
+- `santa/sculpt.py`: sculpts Santa, the reindeer and the sleigh and writes them to `assets/js/santa.bin`
+- `santa/photo.py`: the bit of river behind the painted Santa, shown while he is away. If the Christmas photo is ever replaced, run it again and change `PAINTED` in `santa/flight.js` and the place of `.santa-again` in `assets/css/seasons.css`
+
+```bash
+pip install numpy scipy scikit-image pyfqmr matplotlib opencv-python-headless pillow
+python3 _src/santa/sculpt.py assets/js/santa.bin
+python3 _src/santa/photo.py assets/img/hero-winter-1536.webp assets/img/seasons/winter/santa-gone.webp
+npm run build:santa
+```
