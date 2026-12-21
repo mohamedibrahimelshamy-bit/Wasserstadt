@@ -149,8 +149,10 @@ document.querySelectorAll('.prose table').forEach((table) => {
     table.replaceWith(list);
     return;
   }
-  table.classList.add(headerless ? 'headerless' : 'data');
-  if (!headerless) {
+  // tables of figures (marked {: .figures} in the page) stay tables on phones
+  const figures = table.classList.contains('figures');
+  if (!figures) table.classList.add(headerless ? 'headerless' : 'data');
+  if (!headerless && !figures) {
     const labels = heads.map((th) => th.textContent.trim());
     rows.forEach((tr) => [...tr.children].forEach((td, i) => { if (labels[i]) td.dataset.label = labels[i]; }));
   }

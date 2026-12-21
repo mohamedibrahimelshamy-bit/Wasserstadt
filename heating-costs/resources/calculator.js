@@ -1,18 +1,7 @@
 var app = new Vue( {
   el: '#app',
   data: {
-    tariffs: [
-      'Average tariff',
-      'Worst tariff',
-      'Wing 1 / 2',
-      'Wing 3 / 4',
-      'Wing 5',
-      'Wing 6 / 7',
-      'Wing 8 / 9'
-    ],
-    years: [
-      2022, 2023
-    ],
+    years: Object.keys(TARIFFS).map(Number),
     input: {
       Year: 2023,
       Tariff: 'Average tariff',
@@ -24,6 +13,18 @@ var app = new Vue( {
     },
     output: {
       CostEstimation: null
+    }
+  },
+  computed: {
+    // The wings there are prices for in the chosen year; an average needs more than one
+    tariffs: function () {
+      const wings = Object.keys(TARIFFS[this.input.Year]);
+      return wings.length > 1 ? ['Average tariff', 'Worst tariff'].concat(wings) : wings;
+    }
+  },
+  watch: {
+    tariffs: function (tariffs) {
+      if (!tariffs.includes(this.input.Tariff)) this.input.Tariff = tariffs[0];
     }
   },
   methods: {
@@ -58,16 +59,16 @@ var app = new Vue( {
         pricePerUnit = TARIFFS[year][tariff];
       }
 
+      const allWater = ALL_WATER_YEARS.includes(year) ? coldWater + warmWater : coldWater;
       const costs = (
           pricePerUnit.heatingBase * heatingArea +
           pricePerUnit.heatingConsumption * heatingUnits +
           pricePerUnit.additionalHeating * heatingArea +
           pricePerUnit.warmWaterBase * livingArea +
           pricePerUnit.warmWaterConsumption * warmWater +
-          pricePerUnit.coldWater * coldWater +
-          pricePerUnit.sewage * coldWater +
-          // I don't know what the following values are multiplied with. It's actually less than cold water units.
-          // Only exists for wing 1/2.
+          pricePerUnit.coldWater * allWater +
+          pricePerUnit.sewage * allWater +
+          // Renting and reading the cold water meters: cold water only
           pricePerUnit.deviceRent * coldWater +
           pricePerUnit.coldWaterLogging * coldWater
       );

@@ -32,10 +32,10 @@
   url: /heating-costs/heating-costs.html
   icon: radiator
   kicker: Your yearly bill
-  blurb: How heating and water are billed, plus a calculator
+  blurb: How your bill works, the figures for 2025, a calculator
   dye: "#E8892B"
   dye_ink: "#2b1606"
-  de: { title: Heizkosten, kicker: Deine Jahresabrechnung, blurb: "So werden Heizung und Wasser abgerechnet, mit Rechner" }
+  de: { title: Heizkosten, kicker: Deine Jahresabrechnung, blurb: "So funktioniert die Abrechnung, Zahlen für 2025, Rechner" }
 - title: Maps
   url: /maps/maps.html
   icon: map

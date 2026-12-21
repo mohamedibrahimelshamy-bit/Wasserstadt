@@ -112,5 +112,24 @@ const TARIFFS = {
       deviceRent: 0,
       coldWaterLogging: 0
     }
+  },
+  // Only wings 3 and 4 so far. additionalHeating is the facade heating (Fassadenheizung).
+  2025: {
+    'Wing 3 / 4': {
+      heatingBase: 2.991434,
+      heatingConsumption: 0.180872,
+      additionalHeating: 1.058002,
+      warmWaterBase: 2.223363,
+      warmWaterConsumption: 14.213525,
+      coldWater: 1.974183,
+      sewage: 2.329580,
+      deviceRent: 0.543548,
+      coldWaterLogging: 0.401826
+    }
   }
 };
+
+// In these years coldWater and sewage are prices for all the water used, cold and warm: warm water starts out
+// as cold water, and its own price is only for the heat. That is how the 2025 statement calculates it. The
+// years before are calculated as they always were here, until somebody checks them against a statement.
+const ALL_WATER_YEARS = [2025];
