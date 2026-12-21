@@ -1,0 +1,246 @@
+# Words of the bill calculator (_includes/calculator.html, heating-costs/resources/calculator.js).
+# lines: the lines of the yearly statement. statement: what they are called on paper, shown on the English page.
+# {x}, {costs}, {paid} and {year} are filled in by the calculator.
+en:
+  intro: See what a whole year of heating, water and operational costs comes to, whether you get money back, and check your statement line by line.
+  private: "<b>This is private.</b> Your numbers stay on this device. Nothing you type is sent to anyone, not even to the people who run this website."
+  delete: Delete my numbers
+  noscript: The calculator needs JavaScript.
+  flat: Your flat
+  door: Door number
+  door_error: Door numbers look like 4.1.2.
+  wing: Wing
+  choose: Choose
+  average: Average of all wings
+  worst: Most expensive wing
+  area: Living area
+  area_help: Wohnfläche in your contract
+  heating_area: Heating area
+  heating_area_help: Without balcony or terrace. Leave it empty if you don’t know.
+  year: Prices from
+  use: What you used
+  readings: Meter readings
+  used: Consumption
+  heat: Heating
+  hot: Hot water
+  cold: Cold water
+  from: Last reading
+  to: New reading
+  meter: Meter
+  add_meter: Add a second meter
+  remove_meter: Remove
+  readings_help: Last year’s readings are on your last statement or in your handover protocol. Many flats have two meters each for hot and cold water, in the kitchen and in the bathroom.
+  used_help: On your statement, this is the column “Verbrauch”.
+  backwards: The new reading is lower than the last one.
+  odd: That is a lot. Is the decimal point in the right place?
+  costs: Operational costs
+  tax: Property tax
+  tax_help: Your own amount, on your statement as Grundsteuer. Leave it empty for an estimate.
+  alarms: Smoke alarms
+  alarms_help: How many are in your flat
+  cooling: My flat has air conditioning
+  paid: What you pay in advance
+  month: Per month
+  whole_year: Whole year
+  paid_running: Operational costs
+  paid_running_help: BK-Vorauszahlung
+  paid_heating: Heating and water
+  paid_heating_help: HK-Vorauszahlung
+  no_running: "Only heating and water so far: we don’t have the operational costs for this wing yet."
+  no_running_link: Help us add them
+  lines_title: Line by line
+  lines_help: In the order of your statement, so you can put the two side by side. A cent more or less is just rounding.
+  lines_running: Operational costs
+  lines_heating: Heating and water
+  sum: Together
+  js:
+    unit_alarms: alarms
+    unit_flats: units
+    so_far: So far
+    missing: Still needed
+    missing_names: { wing: wing, area: living area, heat: heating, hot: hot water, cold: cold water }
+    costs_all: Your costs for the year, about
+    costs_heating: Heating and water for the year, about
+    monthly: "That is {x} a month."
+    add_paid: Add what you pay in advance to see if you get money back.
+    half_paid: Add the other prepayment too, to see if you get money back.
+    back: You get back about
+    owe: You still have to pay about
+    even: You are even
+    balance_all: "Costs {costs}, paid in advance {paid}"
+    balance_heating: "Heating and water {costs}, paid in advance {paid}. Without operational costs."
+    delete_sure: Delete all the numbers you typed in here?
+    guess: Estimated from your living area
+    own: From your statement
+    note_estimated: The prices for heating and hot water in wing 5 are estimates for now, worked out from the building’s totals.
+    note_old_water: "The water costs for {year} are probably too low. The 2025 statement charges fresh water and sewage for hot water too, and our prices for {year} don’t include that yet."
+    note_heating_area: The heating area is estimated as 93% of your living area, the average in wings 3 and 4.
+    note_tax: The property tax is estimated from your living area. Your own amount can be quite different.
+    note_fans: Cleaning the bathroom fans (Wartung Lüfter) is not included. Only some flats pay for it.
+    lines:
+      tax: Property tax
+      snow: Snow and ice
+      street: Street cleaning
+      waste: Waste disposal
+      recycling: Recycling
+      lifts: Lifts
+      garden: Garden
+      cleaning: Cleaning
+      caretaker: Caretaker
+      lights: Lights
+      yard: Courtyard lights
+      pump: Pump electricity
+      insurance: Insurance
+      lifting: Lifting pumps
+      alarms: Smoke alarms
+      roof: Roof and gutters
+      heating_care: Heating maintenance
+      smoke_vents: Smoke vents and fire doors
+      maintenance: Other maintenance
+      cooling: Air conditioning
+      heating_base: Heating, basic costs
+      heating_used: Heating, consumption
+      heating_facade: Facade heating
+      hot_base: Hot water, basic costs
+      hot_used: Hot water, consumption
+      water: Fresh water
+      sewage: Sewage
+      meter_rent: Renting the meters
+      meter_reading: Reading the meters
+    statement:
+      tax: Grundsteuer
+      snow: Eis- und Glättebeseitigung
+      street: Straßenreinigung
+      waste: Müllentsorgung
+      recycling: Recycling
+      lifts: Aufzugskosten
+      garden: Gartenpflege
+      cleaning: Hausreinigung
+      caretaker: Hauswart
+      lights: Hausbeleuchtung
+      yard: Beleuchtung Hof
+      pump: Strom Doppelhebeanlage
+      insurance: Versicherung
+      lifting: Wartung Hebeanlage
+      alarms: Wartung RWM
+      roof: Dachcheck
+      heating_care: Wartung Heizung/TGA
+      smoke_vents: Wartung RWA-Anlage
+      maintenance: Wartung
+      cooling: Kosten Klimaanlage
+      heating_base: Heizkosten, 30% Grundkosten
+      heating_used: Heizkosten, 70% Verbrauchskosten
+      heating_facade: Heizkosten, 100% Heizungskosten
+      hot_base: Warmwasserkosten, 30% Grundkosten
+      hot_used: Warmwasserkosten, 70% Verbrauchskosten
+      water: Kaltwasserkosten
+      sewage: Abwasserkosten
+      meter_rent: Gerätemiete Kaltwasser
+      meter_reading: Verbrauchserfassung KW
+
+de:
+  intro: Hier siehst du, was ein ganzes Jahr Heizung, Wasser und Betriebskosten kostet und ob du Geld zurückbekommst. Und du kannst deine Abrechnung Zeile für Zeile prüfen.
+  private: "<b>Das bleibt privat.</b> Deine Zahlen bleiben auf diesem Gerät. Nichts, was du hier eingibst, wird verschickt, auch nicht an die Leute hinter dieser Website."
+  delete: Meine Zahlen löschen
+  noscript: Der Rechner braucht JavaScript.
+  flat: Deine Wohnung
+  door: Türnummer
+  door_error: Eine Türnummer sieht so aus, 4.1.2.
+  wing: Flügel
+  choose: Auswählen
+  average: Durchschnitt aller Flügel
+  worst: Teuerster Flügel
+  area: Wohnfläche
+  area_help: Steht im Mietvertrag
+  heating_area: Heizfläche
+  heating_area_help: Ohne Balkon oder Terrasse. Lass das Feld leer, wenn du sie nicht kennst.
+  year: Preise aus
+  use: Dein Verbrauch
+  readings: Zählerstände
+  used: Verbrauch
+  heat: Heizung
+  hot: Warmwasser
+  cold: Kaltwasser
+  from: Letzter Stand
+  to: Neuer Stand
+  meter: Zähler
+  add_meter: Zweiten Zähler hinzufügen
+  remove_meter: Entfernen
+  readings_help: Die Stände vom letzten Jahr findest du in deiner letzten Abrechnung oder im Übergabeprotokoll. Viele Wohnungen haben je zwei Zähler für Warm- und Kaltwasser, in der Küche und im Bad.
+  used_help: In deiner Abrechnung ist das die Spalte „Verbrauch“.
+  backwards: Der neue Stand ist niedriger als der letzte.
+  odd: Das ist sehr viel. Sitzt das Komma an der richtigen Stelle?
+  costs: Betriebskosten
+  tax: Grundsteuer
+  tax_help: Dein eigener Betrag, er steht in deiner Abrechnung. Ohne Angabe wird er geschätzt.
+  alarms: Rauchwarnmelder
+  alarms_help: Anzahl in deiner Wohnung
+  cooling: Meine Wohnung hat eine Klimaanlage
+  paid: Deine Vorauszahlungen
+  month: Pro Monat
+  whole_year: Ganzes Jahr
+  paid_running: Betriebskosten
+  paid_running_help: BK-Vorauszahlung
+  paid_heating: Heizung und Wasser
+  paid_heating_help: HK-Vorauszahlung
+  no_running: "Bisher nur Heizung und Wasser: Die Betriebskosten für diesen Flügel fehlen uns noch."
+  no_running_link: Hilf uns, sie zu ergänzen
+  lines_title: Zeile für Zeile
+  lines_help: In der Reihenfolge deiner Abrechnung, damit du beides nebeneinanderlegen kannst. Ein Cent mehr oder weniger ist nur Rundung.
+  lines_running: Betriebskosten
+  lines_heating: Heizung und Wasser
+  sum: Zusammen
+  js:
+    unit_alarms: Melder
+    unit_flats: Einheiten
+    so_far: Bisher
+    missing: Es fehlt noch
+    missing_names: { wing: Flügel, area: Wohnfläche, heat: Heizung, hot: Warmwasser, cold: Kaltwasser }
+    costs_all: Deine Kosten im Jahr, etwa
+    costs_heating: Heizung und Wasser im Jahr, etwa
+    monthly: "Das sind {x} im Monat."
+    add_paid: Gib deine Vorauszahlungen ein, dann siehst du, ob du Geld zurückbekommst.
+    half_paid: Gib auch die andere Vorauszahlung ein, dann siehst du, ob du Geld zurückbekommst.
+    back: Du bekommst zurück, etwa
+    owe: Du musst nachzahlen, etwa
+    even: Es geht genau auf
+    balance_all: "Kosten {costs}, vorausgezahlt {paid}"
+    balance_heating: "Heizung und Wasser {costs}, vorausgezahlt {paid}. Ohne Betriebskosten."
+    delete_sure: Alle Zahlen löschen, die du hier eingegeben hast?
+    guess: Geschätzt nach deiner Wohnfläche
+    own: Aus deiner Abrechnung
+    note_estimated: Die Preise für Heizung und Warmwasser in Flügel 5 sind vorerst geschätzt, berechnet aus den Gesamtwerten des Gebäudes.
+    note_old_water: "Die Wasserkosten für {year} sind wahrscheinlich zu niedrig. In der Abrechnung 2025 werden Kaltwasser und Abwasser auch für das Warmwasser berechnet, in unseren Preisen für {year} fehlt das noch."
+    note_heating_area: Die Heizfläche ist mit 93 % deiner Wohnfläche geschätzt, dem Durchschnitt in den Flügeln 3 und 4.
+    note_tax: Die Grundsteuer ist nach deiner Wohnfläche geschätzt. Dein eigener Betrag kann deutlich abweichen.
+    note_fans: Die Reinigung der Badlüfter (Wartung Lüfter) ist nicht dabei. Die zahlen nur manche Wohnungen.
+    lines:
+      tax: Grundsteuer
+      snow: Eis- und Glättebeseitigung
+      street: Straßenreinigung
+      waste: Müllentsorgung
+      recycling: Recycling
+      lifts: Aufzugskosten
+      garden: Gartenpflege
+      cleaning: Hausreinigung
+      caretaker: Hauswart
+      lights: Hausbeleuchtung
+      yard: Beleuchtung Hof
+      pump: Strom Doppelhebeanlage
+      insurance: Versicherung
+      lifting: Wartung Hebeanlage
+      alarms: Wartung RWM
+      roof: Dachcheck
+      heating_care: Wartung Heizung/TGA
+      smoke_vents: Wartung RWA-Anlage
+      maintenance: Wartung
+      cooling: Kosten Klimaanlage
+      heating_base: Heizkosten, 30 % Grundkosten
+      heating_used: Heizkosten, 70 % Verbrauchskosten
+      heating_facade: Heizkosten, 100 % Heizungskosten
+      hot_base: Warmwasserkosten, 30 % Grundkosten
+      hot_used: Warmwasserkosten, 70 % Verbrauchskosten
+      water: Kaltwasserkosten
+      sewage: Abwasserkosten
+      meter_rent: Gerätemiete Kaltwasser
+      meter_reading: Verbrauchserfassung KW
