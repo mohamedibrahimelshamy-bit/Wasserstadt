@@ -841,8 +841,10 @@ a.fact:hover .fact-act { background: var(--brick); color: var(--on-brick); }
 /* Bill calculator (_includes/calculator.html). The result stays at the bottom of the screen while you type. */
 .calc { display: flex; flex-direction: column; gap: 14px; margin-top: 6px; }
 [v-cloak] { display: none !important; }
-.calc fieldset { min-width: 0; margin: 0; padding: 14px 18px 6px; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--card); }
-.calc legend { padding: 0 6px; margin-left: -6px; font: 500 0.75rem/1.2 var(--font-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.calc fieldset { min-width: 0; margin: 0; padding: 18px 18px 6px; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--card); }
+/* Floated, a legend sits inside the card like a heading instead of on its border */
+.calc legend { float: left; width: 100%; margin: 0; padding: 0 0 14px; font: 700 1.25rem/1.25 var(--font-display); color: var(--ink); }
+.calc legend + * { clear: both; }
 .calc small { font-size: 0.8125rem; line-height: 1.35; color: var(--ink-3); }
 .calc small.calc-error { display: block; color: var(--error); font-weight: 500; }
 .calc-private { display: flex; gap: 12px; padding: 14px 18px; border-radius: var(--r-l); background: var(--paper-2); font-size: 0.9375rem; line-height: 1.45; }
@@ -873,7 +875,7 @@ a.fact:hover .fact-act { background: var(--brick); color: var(--on-brick); }
 .calc input[type="text"]:focus, .calc select:focus { outline: none; border-color: var(--brick); box-shadow: 0 0 0 3px var(--brick-tint); }
 .calc-unit { flex: none; color: var(--ink-3); font: 500 0.8125rem/1 var(--font-label); }
 .calc-help { margin: 0 0 14px; font-size: 0.875rem; line-height: 1.45; color: var(--ink-2); }
-.calc-switch { display: flex; gap: 4px; margin: 6px 0 14px; padding: 4px; border-radius: 14px; background: var(--paper-2); }
+.calc-switch { display: flex; gap: 4px; margin: 0 0 14px; padding: 4px; border-radius: 14px; background: var(--paper-2); }
 .calc-switch label { flex: 1; position: relative; cursor: pointer; }
 .calc-switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .calc-switch span { display: grid; place-items: center; min-height: 42px; padding: 0 8px; border-radius: 11px; font: 500 0.9375rem/1.15 var(--font-label); color: var(--ink-2); text-align: center; }
