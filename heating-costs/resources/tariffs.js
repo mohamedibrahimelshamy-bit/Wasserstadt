@@ -155,6 +155,10 @@ const WING_TARIFF = {
 // years before are calculated as they always were here, until somebody checks them against a statement.
 const ALL_WATER_YEARS = [2025];
 
+// Cold water used in a year for each m² of living area: 7,307 m³ on 9,410 m² in wings 3 to 5 in 2025.
+// For everybody who does not know their own number (bill.typical).
+const COLD_WATER_PER_M2 = 0.777;
+
 // Operational costs (Betriebskosten), in the order of the statement: the year's total in euros and what it is
 // shared by. area = living area of all the wings on the statement, wing = living area of one wing (with a total
 // for each), tax = each flat's own amount, alarm = smoke alarms, cooling = units with air conditioning.

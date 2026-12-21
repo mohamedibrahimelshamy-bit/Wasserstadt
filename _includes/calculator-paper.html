@@ -1,0 +1,9 @@
+{%- comment -%} A piece of the statement, with the number to copy in a red circle. head, sub, and rows: "label|number;label|number" {%- endcomment -%}
+<div class="calc-paper" lang="de">
+  <i lang="{{ lang }}">{{ c.example }}</i>
+  <p><strong>{{ include.head }}</strong>{% if include.sub %} {{ include.sub }}{% endif %}</p>
+  {%- assign rows = include.rows | split: ';' %}
+  {%- for row in rows %}{% assign x = row | split: '|' %}
+  <p class="calc-paper-row"><span>{{ x[0] }}</span> <b>{{ x[1] }}</b></p>
+  {%- endfor %}
+</div>

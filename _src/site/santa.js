@@ -6,11 +6,11 @@
 // of the site, and again whenever the Santa in the photo is tapped. He stays away when the phone or
 // computer asks for reduced motion, and he hurries off as soon as somebody has something to do.
 
-const UNTIL = Date.UTC(2027, 0, 1, 23); // the end of 1 January 2027 in Berlin
-
 export function startSanta() {
   const photo = document.querySelector('.hero-photo[data-santa]'), img = photo?.querySelector('img');
-  if (!img || img.dataset.photo !== 'winter' || Date.now() >= UNTIL) return;
+  if (!img || img.dataset.photo !== 'winter') return;
+  const over = () => Date.now() >= Date.parse(photo.dataset.santaUntil); // the end of 1 January 2027 in Berlin
+  if (over()) return;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   if (calm.matches || !('DecompressionStream' in window)) return;
 
@@ -22,8 +22,8 @@ export function startSanta() {
   img.after(gone);
 
   let flight = null, busy = false;
-  async function fly() {
-    if (busy || calm.matches || Date.now() >= UNTIL) return;
+  async function fly(when) {
+    if (busy || calm.matches || over()) return;
     busy = true;
     again.hidden = true;
     const land = () => { flight = null; busy = false; again.hidden = false; gone.style.opacity = 0; };
@@ -31,7 +31,7 @@ export function startSanta() {
       const [{ fly: start }] = await Promise.all([import(photo.dataset.santa), gone.decode()]);
       const page = document.documentElement;
       const dark = page.dataset.theme ? page.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-      flight = await start({ img, gone, model: photo.dataset.santaModel, dark, onend: land });
+      flight = await start({ img, gone, model: photo.dataset.santaModel, dark, when, onend: land });
     } catch {
       land(); // no 3D here: the photo stays as it is
     }
@@ -43,7 +43,7 @@ export function startSanta() {
   again.className = 'santa-again';
   again.setAttribute('aria-label', photo.dataset.santaAgain);
   again.title = photo.dataset.santaAgain;
-  again.addEventListener('click', fly);
+  again.addEventListener('click', () => fly());
   photo.append(again);
 
   // he gets out of the way
@@ -56,13 +56,16 @@ export function startSanta() {
   const passing = how === 'back_forward' || (how !== 'reload' && document.referrer.startsWith(`${location.origin}/`));
   if (passing || navigator.connection?.saveData) return;
 
-  // once the page has loaded and the photo has settled, and as soon as the photo is in view
-  const ready = document.readyState === 'complete' ? Promise.resolve() : new Promise((ok) => addEventListener('load', ok, { once: true }));
-  ready.then(() => setTimeout(() => {
-    new IntersectionObserver((entries, watch) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      watch.disconnect();
-      fly();
-    }, { threshold: 0.6 }).observe(img);
-  }, 1500));
+  // As soon as the photo is in view he gets ready, and he sets off the moment it has come in (is-ready, home.html)
+  const shown = new Promise((ok) => {
+    const look = () => photo.classList.contains('is-ready') && (seen.disconnect(), setTimeout(ok, 300));
+    const seen = new MutationObserver(look);
+    seen.observe(photo, { attributes: true, attributeFilter: ['class'] });
+    look();
+  });
+  new IntersectionObserver((entries, watch) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    watch.disconnect();
+    fly(shown);
+  }, { threshold: 0.6 }).observe(img);
 }

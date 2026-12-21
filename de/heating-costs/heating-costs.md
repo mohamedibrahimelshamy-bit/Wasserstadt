@@ -1,54 +1,32 @@
 # Heiz- und Nebenkosten
 
-Mit deiner Miete zahlst du jeden Monat einen Abschlag für Heizung, Warm- und Kaltwasser und die Betriebskosten.
-Was du tatsächlich verbraucht hast, wird danach für jedes Jahr abgerechnet.
-
-Die Abrechnung für das Vorjahr kommt meistens in den letzten Monaten des Jahres, also fast ein Jahr nach Ende des Abrechnungszeitraums. 2026 kam sie zwischen Mitte Oktober und Ende November, Eingang für Eingang.
-Je nachdem, wie viel du vorausgezahlt und tatsächlich verbraucht hast, bekommst du Geld zurück oder musst nachzahlen.
-
-Was die Flügel 3, 4 und 5 im Jahr 2025 verbraucht und bezahlt haben, steht [am Ende dieser Seite](#the-figures-for-2025).
-
-## So liest du deine Abrechnung {#reading-your-statement}
-
-- Die letzte Zeile ist die Summe aller Kosten (Gesamtkosten) minus deine Vorauszahlungen (Gesamt-Vorauszahlung).
-- „Nachzahlung“ heißt, du musst die Differenz zahlen, „Guthaben“ heißt, du bekommst Geld zurück. Lass dich vom Minuszeichen nicht verwirren, das gehört nur zur Rechnung.
-- Bei vielen war der Anteil der Grundsteuer in der Abrechnung für 2025 deutlich höher, weil 2025 die Grundsteuerreform in Kraft getreten ist.
-- Wenn dir etwas komisch vorkommt, zum Beispiel Kosten aus der Zeit vor deinem Einzug, lass die Abrechnung prüfen, bevor du zahlst, etwa von einem Mieterverein wie dem [Berliner Mieterverein](https://www.berliner-mieterverein.de/).
-
-## Heiz- und Wasserkosten {#heating-and-water-costs}
-
-Die Heizkosten werden zu 30 % nach der Wohnungsgröße (Heizfläche) und zu 70 % nach dem Verbrauch verteilt.
-Die Warmwasserkosten werden zu 30 % nach der Wohnungsgröße (Wohnfläche) und zu 70 % nach dem Verbrauch verteilt.
-
-Die Preise für Heizung und Wasser sind je nach Gebäudeflügel unterschiedlich.
-
-Der Rechner rechnet dir das ganze Jahr aus, zeigt, ob du Geld zurückbekommst, und listet jede Zeile auf, damit du deine Abrechnung prüfen kannst:
+Mit deiner Miete zahlst du jeden Monat etwas im Voraus für Heizung, Wasser und Betriebskosten.
+Einmal im Jahr werden die echten Kosten abgerechnet. Dann bekommst du Geld zurück oder zahlst den Rest nach.
 
 - [Zum Rechner](./resources/heating-costs.html)
 
-Du brauchst deine Zählerstände, deine Wohnfläche und deine monatlichen Vorauszahlungen.
-Die Stände vom letzten Jahr stehen in deiner letzten Nebenkostenabrechnung oder im Übergabeprotokoll, die Vorauszahlungen in der Abrechnung oder in deinem Mietvertrag.
+Der Rechner stellt dir ein paar einfache Fragen und sagt dir, was von beidem es ist. Deine Zahlen bleiben auf deinem Gerät.
 
-Was du eingibst, bleibt auf deinem Gerät. Nichts davon wird verschickt.
+## So liest du deine Abrechnung {#reading-your-statement}
 
-## Betriebskosten {#operational-costs}
+- **Guthaben** heißt, du bekommst Geld zurück.
+- **Nachzahlung** heißt, du musst die Differenz zahlen.
+- **Sie kommt spät.** Die Abrechnung für 2025 kam zwischen Mitte Oktober und Ende November 2026.
+- **Die Grundsteuer** ist 2025 bei vielen gestiegen, wegen der Grundsteuerreform.
+- **Etwas kommt dir komisch vor?** Lass die Abrechnung prüfen, bevor du zahlst, zum Beispiel vom [Berliner Mieterverein](https://www.berliner-mieterverein.de/).
 
-Auf die meisten Betriebskosten haben Mieterinnen und Mieter keinen direkten Einfluss.
-Ein paar Kosten lassen sich aber vermeiden:
-- Zusätzliche Müllabfuhr, wenn der Müll nicht richtig getrennt wird, und vor allem die Entsorgung von Sperrmüll, der unerlaubt in den Müllräumen abgestellt wird.
-- Zusätzliche Reinigung in den Fluren.
-- Zusätzliche Gartenpflege, zum Beispiel, um Zigarettenkippen aufzusammeln.
+## Was du sparen kannst {#what-you-can-save}
 
-Die Betriebskosten werden nach der Wohnungsgröße (Wohnfläche) verteilt.
-Wer eine größere Wohnung hat, zahlt mehr, ganz egal, wie viel davon man selbst verursacht hat.
+- **Heizung und Warmwasser:** 70 % der Kosten hängen davon ab, wie viel du verbrauchst, 30 % von der Größe deiner Wohnung. Sparen lohnt sich also.
+- **Die Betriebskosten** werden nach der Größe der Wohnungen verteilt. Niedrig halten können wir sie gemeinsam: Müll trennen, Sperrmüll selbst wegbringen und keine Kippen im Garten liegen lassen.
 
 ## Die Zahlen für 2025 {#the-figures-for-2025}
 
-Das sind die Gesamtwerte aus der Abrechnung 2025 für die Flügel 3, 4 und 5 (Carl-Spindler-Str. 13 und 15), zusammen 9.410 m² Wohnfläche.
-Das Jahr hat rund 583.000 € gekostet: 344.000 € Betriebskosten und 240.000 € für Heizung und Wasser.
-Die anderen Flügel haben eigene Abrechnungen. Wenn du ihre Zahlen auch hier sehen möchtest, [melde dich](../readme.md#contribution).
+Die Flügel 3, 4 und 5 (Carl-Spindler-Str. 13 und 15) haben zusammen rund 583.000 € gekostet.
+Für eine Wohnung mit 50 m² sind das im Schnitt etwa 260 € im Monat.
 
-### Wasser und Wärme {#water-and-heat}
+<details class="fold" id="water-and-heat" markdown="1">
+<summary>Wasser und Wärme</summary>
 
 | | Verbrauch | Kosten |
 |---|--:|--:|
@@ -57,14 +35,15 @@ Die anderen Flügel haben eigene Abrechnungen. Wenn du ihre Zahlen auch hier seh
 | Wärme fürs Warmwasser | 344.854 kWh | 74.472 € |
 {: .figures}
 
-- Bei rund 230 Wohnungen sind das etwa 47 m³ Wasser pro Wohnung oder 130 Liter am Tag. Ein Drittel davon (3.560 m³) war Warmwasser.
-- Von den Wasserkosten entfielen 21.453 € auf Frischwasser, 25.315 € auf Abwasser und 6.908 € auf Miete und Ablesung der Zähler.
-- Geheizt wird mit Fernwärme. Dabei sind 91,7 Tonnen CO₂ entstanden, also 10,5 kg pro m². Damit liegt das Haus in der besten Stufe, und dort zahlen die Mieterinnen und Mieter die ganze CO₂-Abgabe (7.932 €, oben schon enthalten) und der Vermieter nichts.
+- Das sind etwa 130 Liter Wasser am Tag für jede Wohnung. Ein Drittel davon war Warmwasser.
+- Geheizt wird mit Fernwärme. Beim CO₂ liegt das Haus in der besten Stufe, deshalb zahlen die Mieterinnen und Mieter die ganze CO₂-Abgabe (7.932 €, schon enthalten).
 
-### Preise für Heizung und Wasser {#prices-for-heating-and-water}
+</details>
 
-Multipliziere sie mit deinen eigenen Werten, um deine Abrechnung zu prüfen, oder wähl im Rechner [weiter oben](#heating-and-water-costs) das Jahr 2025.
-Die Preise für Heizung und Warmwasser gelten für die Flügel 3 und 4. Die vier Preise für Kaltwasser und Abwasser gelten auch für Flügel 5.
+<details class="fold" id="prices-for-heating-and-water" markdown="1">
+<summary>Preise für Heizung und Wasser</summary>
+
+Damit rechnet der Rechner. Die Preise für Heizung und Warmwasser gelten für die Flügel 3 und 4, die vier für Kaltwasser und Abwasser auch für Flügel 5.
 
 | | Preis | Multipliziert mit |
 |---|--:|---|
@@ -79,9 +58,12 @@ Die Preise für Heizung und Warmwasser gelten für die Flügel 3 und 4. Die vier
 | Verbrauchserfassung Kaltwasser | 0,402 € | m³ Kaltwasser |
 {: .figures}
 
-Alles zusammen hat 1 m³ (1.000 Liter) Kaltwasser etwa 5,25 € gekostet und 1 m³ Warmwasser etwa 18,50 €.
+Alles zusammen hat 1 m³ (1.000 Liter) Kaltwasser etwa 5,25 € gekostet und 1 m³ Warmwasser etwa 18,50 €.
 
-### Betriebskosten nach Wohnfläche {#operational-costs-by-living-area}
+</details>
+
+<details class="fold" id="operational-costs-by-living-area" markdown="1">
+<summary>Betriebskosten</summary>
 
 | | Alle drei Flügel | Pro m² |
 |---|--:|--:|
@@ -101,7 +83,7 @@ Alles zusammen hat 1 m³ (1.000 Liter) Kaltwasser etwa 5,25 € gekostet und 1
 | **Zusammen** | **170.850 €** | **18,16 €** |
 {: .figures}
 
-Einige Kosten werden für jeden Flügel einzeln berechnet, auch hier pro m²:
+Diese werden für jeden Flügel einzeln berechnet, pro m²:
 
 | | Flügel 3 | Flügel 4 | Flügel 5 |
 |---|--:|--:|--:|
@@ -112,9 +94,13 @@ Einige Kosten werden für jeden Flügel einzeln berechnet, auch hier pro m²:
 | **Mit den 18,16 € von oben** | **29,34 €** | **29,61 €** | **29,75 €** |
 {: .figures}
 
-Eine 50 m² große Wohnung in Flügel 4 hat also rund 1.481 € für das Jahr gezahlt. Dazu kommt, was aus dieser Liste auf dich zutrifft:
+Hier zahlt nicht jede Wohnung das Gleiche:
 
-- Grundsteuer: 54.918 € für alle drei Flügel. Jede Wohnung zahlt den Betrag aus ihrem eigenen Steuerbescheid.
-- Rauchwarnmelder (Wartung RWM): 1.293 € für 496 Melder, also 2,61 € für jeden in deiner Wohnung.
-- Klimaanlage: 8.390 € für die Wartung, verteilt auf die 44 Einheiten mit Klimaanlage, also je 190,67 €.
-- Badlüfter (Wartung Lüfter): 953 € für die Reinigung. Das zahlen nur die Wohnungen, in denen gereinigt wurde.
+- Grundsteuer: der Betrag aus deinem eigenen Steuerbescheid. Alle drei Flügel zusammen haben 54.918 € gezahlt.
+- Rauchmelder (Wartung RWM): 2,61 € für jeden in deiner Wohnung.
+- Klimaanlage: 190,67 €, nur für die 44 Einheiten, die eine haben.
+- Badlüfter (Wartung Lüfter): nur für die Wohnungen, in denen sie gereinigt wurden.
+
+</details>
+
+Wohnst du in einem anderen Flügel? [Schick uns deine Zahlen](../readme.md#contribution), dann ergänzen wir sie.

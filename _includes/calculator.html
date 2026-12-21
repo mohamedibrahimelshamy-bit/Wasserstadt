@@ -1,181 +1,188 @@
 {%- comment -%}
-  The bill calculator, on heating-costs/resources/heating-costs.html and its German twin. Words: _data/calculator.yml,
-  prices: tariffs.js, sums: bill.js, page: calculator.js (all in heating-costs/resources). Vue fills in the page;
-  what is typed in stays in the browser.
+  The bill calculator, on heating-costs/resources/heating-costs.html and its German twin: one question at a time, then
+  the answer. Words: _data/calculator.yml, prices: tariffs.js, sums: bill.js, page: calculator.js (all in
+  heating-costs/resources). Vue fills in the page; what is typed in stays in the browser.
 {%- endcomment -%}
 {%- include lang.html -%}
 {%- assign c = site.data.calculator[lang] -%}
 {%- assign dir = '/heating-costs/resources/' | relative_url -%}
-<p>{{ c.intro }}</p>
+<p class="calc-intro">{{ c.intro }}</p>
 <noscript><p>{{ c.noscript }}</p></noscript>
 <div id="app" class="calc" v-cloak>
-  <div class="calc-private">
-    <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
-    <p>{{ c.private }} <button type="button" class="calc-link" v-if="filled" v-on:click="forget">{{ c.delete }}</button></p>
-  </div>
+  <form class="calc-card" v-if="step !== 'result'" v-on:submit.prevent="next" novalidate>
+    <div class="calc-progress">
+      <button type="button" class="calc-back" v-if="place > 0 || editing" v-on:click="back">{% include icon.html name="arrow" weight=2 %}{{ c.back_button }}</button>
+      <span v-text="progress"></span>
+      <i aria-hidden="true"><i v-bind:style="{ width: (place + 1) / steps.length * 100 + '%' }"></i></i>
+    </div>
 
-  <fieldset>
-    <legend>{{ c.flat }}</legend>
-    <div class="calc-pair">
-      <label class="calc-field">
-        <span class="calc-label">{{ c.door }}</span>
-        <input v-model="input.door" type="text" inputmode="decimal" autocomplete="off" placeholder="4.1.2" v-bind:aria-invalid="doorError ? 'true' : null">
-        <small class="calc-error" v-if="doorError">{{ c.door_error }}</small>
-      </label>
-      <label class="calc-field">
-        <span class="calc-label">{{ c.wing }}</span>
-        <select v-model="input.wing" v-on:change="pickWing">
-          <option value="" disabled>{{ c.choose }}</option>
+    <div v-if="step === 'door'" key="door">
+      <h2 id="calc-q" tabindex="-1">{{ c.door }}</h2>
+      <p>{{ c.door_say }}</p>
+      <input class="calc-short" v-model="input.door" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="4.1.2" aria-labelledby="calc-q">
+      <p class="calc-good" v-if="doorWing">{{ c.wing }} <span v-text="doorWing"></span></p>
+      <p class="calc-oops" role="alert" v-if="oops" v-text="oops"></p>
+      <button type="submit" class="btn calc-next" v-text="nextWord"></button>
+      <button type="button" class="btn btn-quiet calc-next" v-if="!wings" v-on:click="wings = true">{{ c.only_wing }}</button>
+      <div v-if="wings" role="group" aria-labelledby="calc-wings">
+        <p class="calc-label" id="calc-wings">{{ c.which_wing }}</p>
+        <div class="calc-wings">
           {%- for n in (1..9) %}
-          <option v-bind:value="{{ n }}">{{ c.wing }} {{ n }}</option>
+          <button type="button" aria-label="{{ c.wing }} {{ n }}" v-bind:aria-pressed="input.wing === {{ n }} ? 'true' : 'false'" v-on:click="pickWing({{ n }})">{{ n }}</button>
           {%- endfor %}
-          <option value="average">{{ c.average }}</option>
-          <option value="worst">{{ c.worst }}</option>
-        </select>
-      </label>
-    </div>
-    <div class="calc-pair">
-      <div class="calc-field">
-        <div class="calc-head"><label class="calc-label" for="calc-area">{{ c.area }}</label>{% include calculator-tip.html id='area' label=c.area %}</div>
-        <span class="calc-input"><input id="calc-area" v-model="input.area" type="text" inputmode="decimal" autocomplete="off"><span class="calc-unit">m²</span></span>
+        </div>
+        <button type="button" class="btn btn-quiet calc-next" v-on:click="pickWing('average')">{{ c.no_wing }}</button>
       </div>
-      <div class="calc-field">
-        <div class="calc-head"><label class="calc-label" for="calc-heating-area">{{ c.heating_area }}</label>{% include calculator-tip.html id='heating_area' label=c.heating_area %}</div>
-        <span class="calc-input"><input id="calc-heating-area" v-model="input.heatingArea" type="text" inputmode="decimal" autocomplete="off" v-bind:placeholder="out.guess.heatingArea ? '≈ ' + Math.round(out.guess.heatingArea) : ''"><span class="calc-unit">m²</span></span>
-        <small>{{ c.can_stay_empty }}</small>
-      </div>
-      <p class="calc-bubble" id="tip-area" v-if="tip === 'area'">{{ c.tips.area }}</p>
-      <p class="calc-bubble is-right" id="tip-heating_area" v-if="tip === 'heating_area'">{{ c.tips.heating_area }}</p>
     </div>
-    <label class="calc-field">
-      <span class="calc-label">{{ c.year }}</span>
-      <select v-model="input.year"><option v-for="y in years" v-bind:value="y" v-text="y"></option></select>
-    </label>
-  </fieldset>
 
-  <fieldset>
-    <legend>{{ c.use }}</legend>
-    <div class="calc-switch">
-      <label><input type="radio" name="mode" value="readings" v-model="input.mode"><span>{{ c.readings }}</span></label>
-      <label><input type="radio" name="mode" value="used" v-model="input.mode"><span>{{ c.used }}</span></label>
+    <div v-if="step === 'area'" key="area">
+      <h2 id="calc-q" tabindex="-1">{{ c.area }}</h2>
+      <p>{{ c.area_say }}</p>
+      {% include calculator-paper.html head="Betriebskosten&shy;abrechnung" rows="m² Wohnfläche|52,50" %}
+      <label class="calc-input"><input v-model="input.area" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-labelledby="calc-q"><span>m²</span></label>
+      <p class="calc-oops" v-if="huge()">{{ c.area_odd }}</p>
+      <p class="calc-oops" role="alert" v-if="oops" v-text="oops"></p>
+      <button type="submit" class="btn calc-next" v-text="nextWord"></button>
     </div>
-    <button type="button" class="calc-ask" aria-controls="tip-readings" v-bind:aria-expanded="tip === 'readings' ? 'true' : 'false'" v-on:click="ask('readings')"><span aria-hidden="true">?</span>{{ c.where_readings }}</button>
-    <div class="calc-bubble calc-guide" id="tip-readings" v-if="tip === 'readings'">
-      <h3>{{ c.guide.check_title }}</h3>
-      <p>{{ c.guide.check }}</p>
-      <dl class="calc-guide-list">
-        {%- for x in c.guide.pages %}
-        <div><dt>{{ x[0] }}</dt><dd>{{ x[1] }}</dd></div>
+
+    <div v-if="step === 'how'" key="how">
+      <h2 id="calc-q" tabindex="-1">{{ c.how }}</h2>
+      <div class="calc-choices">
+        {%- assign hows = 'used,readings,typical' | split: ',' %}
+        {%- for h in hows %}{% assign title = 'how_' | append: h %}{% assign say = title | append: '_say' %}
+        <button type="button" v-bind:aria-pressed="input.mode === '{{ h }}' ? 'true' : 'false'" v-on:click="pickHow('{{ h }}')"><b>{{ c[title] }}</b> <span>{{ c[say] }}</span></button>
         {%- endfor %}
-      </dl>
-      <div class="calc-paper">
-        <p lang="de"><strong>Ihre Ablesewerte</strong> Warmwasserzähler</p>
-        <dl>
-          <div v-if="input.mode === 'readings'"><dt lang="de">Ablesewert alt</dt><dd><span>6,200</span> <b>{{ c.from }}</b></dd></div>
-          <div v-if="input.mode === 'readings'"><dt lang="de">Ablesewert neu</dt><dd><span>8,700</span> <b>{{ c.to }}</b></dd></div>
-          <div v-if="input.mode === 'used'"><dt lang="de">Verbrauch</dt><dd><span>2,500</span> <b>{{ c.used }}</b></dd></div>
-        </dl>
-      </div>
-      <p class="calc-paper-note">{{ c.guide.paper }}</p>
-      <div class="calc-guide-now" v-if="input.mode === 'readings'">
-        <h3>{{ c.guide.now_title }}</h3>
-        <dl class="calc-guide-list">
-          <div><dt>{{ c.from }}</dt><dd>{{ c.guide.now_from }}</dd></div>
-          <div><dt>{{ c.to }}</dt><dd>{{ c.guide.now_to }}</dd></div>
-        </dl>
-        <p>{{ c.guide.now_when }}</p>
       </div>
     </div>
-    <p class="calc-help" v-if="input.mode === 'readings'">{{ c.readings_help }}</p>
+
     {%- assign kinds = 'heat,hot,cold' | split: ',' -%}
     {%- for k in kinds %}
-    {%- if k == 'heat' %}{% assign unit = 'kWh' %}{% else %}{% assign unit = 'm³' %}{% endif %}
-    <div class="calc-meters" role="group" aria-label="{{ c[k] }}" v-if="input.mode === 'readings'">
-      <p class="calc-meters-head"><span class="calc-label">{{ c[k] }}</span> <small>{{ unit }}</small> <output v-text="usedText('{{ k }}')"></output></p>
-      <div class="calc-readings" v-for="(meter, i) in input.meters.{{ k }}" v-bind:key="i">
-        <label><small>{{ c.from }}</small><input v-model="meter.from" type="text" inputmode="decimal" autocomplete="off"></label>
-        <label><small>{{ c.to }}</small><input v-model="meter.to" type="text" inputmode="decimal" autocomplete="off"></label>
-        <button type="button" class="calc-link" v-if="i > 0" v-on:click="removeMeter('{{ k }}', i)">{{ c.remove_meter }}</button>
-      </div>
-      <button type="button" class="calc-link" v-if="input.meters.{{ k }}.length < 2" v-on:click="addMeter('{{ k }}')">{{ c.add_meter }}</button>
-      <small class="calc-error" v-if="out.used.{{ k }}.backwards">{{ c.backwards }}</small>
-      <small class="calc-error" v-if="out.used.{{ k }}.odd">{{ c.odd }}</small>
+    {%- case k %}{% when 'heat' %}{% assign unit = 'kWh' %}{% assign meter = 'Wärmezähler' %}{% assign used = 'Verbrauch|2.120,000' %}{% assign was = 'Ablesewert neu|4.430,000' %}
+    {%- when 'hot' %}{% assign unit = 'm³' %}{% assign meter = 'Warmwasserzähler' %}{% assign used = 'Verbrauch, Raum K|2,500;Verbrauch, Raum D|16,000' %}{% assign was = 'Ablesewert neu|98,700' %}
+    {%- else %}{% assign unit = 'm³' %}{% assign meter = 'Kaltwasserzähler' %}{% assign used = 'Verbrauch, Raum K|11,400;Verbrauch, Raum D|24,800' %}{% assign was = 'Ablesewert neu|214,900' %}{% endcase %}
+    <div v-if="step === '{{ k }}'" key="{{ k }}">
+      <template v-if="input.mode === 'used'">
+        <h2 id="calc-q" tabindex="-1">{{ c.uses[k].used }}</h2>
+        <p>{{ c.uses[k].used_say }}</p>
+        {% include calculator-paper.html head="Ihre Ablesewerte" sub=meter rows=used %}
+        <label class="calc-input"><input v-model="input.used.{{ k }}[0]" v-on:input="typed('{{ k }}')" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-labelledby="calc-q"><span>{{ unit }}</span></label>
+        {%- unless k == 'heat' %}
+        <label><b class="calc-label">{{ c.second }}</b><span class="calc-input"><input v-model="input.used.{{ k }}[1]" v-on:input="typed('{{ k }}')" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off"><span>{{ unit }}</span></span></label>
+        {%- endunless %}
+      </template>
+      <template v-else>
+        <h2 id="calc-q" tabindex="-1">{{ c.uses[k].readings }}</h2>
+        <p>{{ c.readings_say }}</p>
+        {% include calculator-paper.html head="Ihre Ablesewerte" sub=meter rows=was %}
+        <div class="calc-two" v-for="(x, i) in input.meters.{{ k }}" v-bind:key="i">
+          <label><b class="calc-label">{{ c.from }}</b><span class="calc-input"><input v-model="x.from" v-on:input="typed('{{ k }}')" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off"><span>{{ unit }}</span></span><small v-if="i === 0">{{ c.from_say }}</small></label>
+          <label><b class="calc-label">{{ c.to }}</b><span class="calc-input"><input v-model="x.to" v-on:input="typed('{{ k }}')" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off"><span>{{ unit }}</span></span><small v-if="i === 0">{{ c.to_say }}</small></label>
+        </div>
+      </template>
+      <p class="calc-good" v-if="made('{{ k }}')" v-text="made('{{ k }}')"></p>
+      <p class="calc-oops" v-if="out.used.{{ k }}.odd">{{ c.odd }}</p>
+      <p class="calc-oops" role="alert" v-if="oops" v-text="oops"></p>
+      <template v-if="input.mode !== 'used'">
+        {%- unless k == 'heat' %}<p class="calc-both" v-if="input.meters.{{ k }}.length < 2">{{ c.two_meters }}</p>{% endunless %}
+        <button type="button" class="calc-link" v-if="input.meters.{{ k }}.length < 2" v-on:click="addMeter('{{ k }}')">+ {{ c.add_meter }}</button>
+        <button type="button" class="calc-link" v-else v-on:click="removeMeter('{{ k }}')">{{ c.remove_meter }}</button>
+      </template>
+      <button type="submit" class="btn calc-next" v-text="nextWord"></button>
+      <button type="button" class="btn btn-quiet calc-next" v-on:click="unknown">{{ c.dont_know }}</button>
     </div>
-    <label class="calc-field" v-if="input.mode === 'used'">
-      <span class="calc-label">{{ c[k] }}</span>
-      <span class="calc-input"><input v-model="input.used.{{ k }}" type="text" inputmode="decimal" autocomplete="off"><span class="calc-unit">{{ unit }}</span></span>
-      <small class="calc-error" v-if="out.used.{{ k }}.odd">{{ c.odd }}</small>
-    </label>
     {%- endfor %}
-  </fieldset>
 
-  <fieldset v-if="out.hasRunning">
-    <legend>{{ c.costs }}</legend>
-    <div class="calc-pair">
-      <div class="calc-field">
-        <div class="calc-head"><label class="calc-label" for="calc-tax">{{ c.tax }}</label>{% include calculator-tip.html id='tax' label=c.tax %}</div>
-        <span class="calc-input"><input id="calc-tax" v-model="input.tax" type="text" inputmode="decimal" autocomplete="off" v-bind:placeholder="out.guess.tax ? '≈ ' + Math.round(out.guess.tax) : ''"><span class="calc-unit">€</span></span>
-        <small>{{ c.can_stay_empty }}</small>
-      </div>
-      <div class="calc-field">
-        <div class="calc-head"><label class="calc-label" for="calc-alarms">{{ c.alarms }}</label>{% include calculator-tip.html id='alarms' label=c.alarms %}</div>
-        <input id="calc-alarms" v-model="input.alarms" type="text" inputmode="numeric" autocomplete="off">
-      </div>
-      <p class="calc-bubble" id="tip-tax" v-if="tip === 'tax'">{{ c.tips.tax }}</p>
-      <p class="calc-bubble is-right" id="tip-alarms" v-if="tip === 'alarms'">{{ c.tips.alarms }}</p>
-    </div>
-    <label class="calc-check"><input type="checkbox" v-model="input.cooling"><span>{{ c.cooling }}</span></label>
-  </fieldset>
-
-  <fieldset>
-    <legend>{{ c.paid }}</legend>
-    <div class="calc-switch">
-      <label><input type="radio" name="per" value="month" v-model="input.per"><span>{{ c.month }}</span></label>
-      <label><input type="radio" name="per" value="year" v-model="input.per"><span>{{ c.whole_year }}</span></label>
-    </div>
-    <div class="calc-pair">
-      <div class="calc-field" v-if="out.hasRunning" key="running">
-        <div class="calc-head"><label class="calc-label" for="calc-paid-running">{{ c.paid_running }}</label></div>
-        <span class="calc-input"><input id="calc-paid-running" v-model="input.paid.running" type="text" inputmode="decimal" autocomplete="off"><span class="calc-unit">€</span></span>
-        <small>{{ c.paid_running_help }}</small>
-      </div>
-      <div class="calc-field" key="heating">
-        <div class="calc-head"><label class="calc-label" for="calc-paid-heating">{{ c.paid_heating }}</label></div>
-        <span class="calc-input"><input id="calc-paid-heating" v-model="input.paid.heating" type="text" inputmode="decimal" autocomplete="off"><span class="calc-unit">€</span></span>
-        <small>{{ c.paid_heating_help }}</small>
+    <div v-if="step === 'cooling'" key="cooling">
+      <h2 id="calc-q" tabindex="-1">{{ c.cooling }}</h2>
+      <p>{{ c.cooling_say }}</p>
+      <div class="calc-choices is-short">
+        <button type="button" v-on:click="pickCooling(true)"><b>{{ c.say_yes }}</b></button>
+        <button type="button" v-on:click="pickCooling(false)"><b>{{ c.say_no }}</b></button>
       </div>
     </div>
-    <button type="button" class="calc-ask" aria-controls="tip-paid" v-bind:aria-expanded="tip === 'paid' ? 'true' : 'false'" v-on:click="ask('paid')"><span aria-hidden="true">?</span>{{ c.where }}</button>
-    <p class="calc-bubble" id="tip-paid" v-if="tip === 'paid'">{{ c.tips.paid }}</p>
-    <p class="calc-help" v-if="input.wing && !out.hasRunning">{{ c.no_running }} <a href="{{ lp | append: '/' | relative_url }}#contribution">{{ c.no_running_link }}</a>.</p>
-  </fieldset>
 
-  <div class="calc-result" v-bind:class="{ 'is-live': headline }" aria-live="polite">
-    <p v-if="headline"><span v-text="headline.label"></span> <strong v-text="headline.value"></strong></p>
-    <p class="calc-result-more" v-text="subline"></p>
+    <div v-if="step === 'paid'" key="paid">
+      <h2 id="calc-q" tabindex="-1">{{ c.paid }}</h2>
+      <div class="calc-switch">
+        <label><input type="radio" name="per" value="month" v-model="input.per"><span>{{ c.month }}</span></label>
+        <label><input type="radio" name="per" value="year" v-model="input.per"><span>{{ c.whole_year }}</span></label>
+      </div>
+      <template v-if="input.per === 'month'">
+        <p>{{ c.paid_month_say }}</p>
+        {% include calculator-paper.html head="Neue Vorauszahlungen" rows="BK-Vorauszahlung|110,00 €;HK-Vorauszahlung|95,00 €" %}
+      </template>
+      <template v-else>
+        <p>{{ c.paid_year_say }}</p>
+        {% include calculator-paper.html head="Abzüglich Ihrer Vorauszahlung" rows="BK-Vorauszahlung|1.320,00 €;HK-Vorauszahlung|1.140,00 €" %}
+      </template>
+      <div class="calc-two">
+        <label v-if="out.hasRunning" key="running"><b class="calc-label">{{ c.paid_running }}</b><span class="calc-input"><input v-model="input.paid.running" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off"><span>€</span></span></label>
+        <label key="heating"><b class="calc-label">{{ c.paid_heating }}</b><span class="calc-input"><input v-model="input.paid.heating" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off"><span>€</span></span></label>
+      </div>
+      <p class="calc-oops" role="alert" v-if="oops" v-text="oops"></p>
+      <button type="submit" class="btn calc-next" v-text="nextWord"></button>
+      <button type="button" class="btn btn-quiet calc-next" v-on:click="unknown">{{ c.dont_know }}</button>
+    </div>
+  </form>
+
+  <template v-else>
+    <section class="calc-card calc-answer">
+      <h2 tabindex="-1"><span v-text="answer.label"></span> <strong v-text="answer.value"></strong></h2>
+      <p v-text="answer.why"></p>
+      <dl class="calc-bars" v-if="bars.length">
+        <div v-for="bar in bars" v-bind:key="bar.id" v-bind:class="'is-' + bar.id"><dt v-text="bar.name"></dt><dd><i aria-hidden="true"><i v-bind:style="{ width: bar.width }"></i></i> <span v-text="bar.value"></span></dd></div>
+      </dl>
+      <button type="button" class="btn calc-next" v-if="out.balance === null" v-on:click="change('paid')">{{ c.ask_paid }}</button>
+    </section>
+    <div class="calc-hints" v-if="hints.length">
+      <p v-for="hint in hints" v-bind:key="hint" v-text="hint"></p>
+      <p v-if="oldPrices || !out.hasRunning"><a href="{{ lp | append: '/' | relative_url }}#contribution">{{ c.help_link }}</a></p>
+    </div>
+
+    <section class="calc-box">
+      <h3>{{ c.answers }}</h3>
+      <dl class="calc-answers">
+        <div v-for="a in answers" v-bind:key="a.name"><dt v-text="a.name"></dt><dd v-text="a.value"></dd><dd><button type="button" class="calc-link" v-bind:aria-label="'{{ c.change }}: ' + a.name" v-on:click="change(a.step)">{{ c.change }}</button></dd></div>
+        <div class="is-year" v-if="years.length > 1"><dt><label for="calc-year">{{ c.year }}</label></dt><dd><select id="calc-year" v-model="input.year"><option v-for="y in years" v-bind:value="y" v-text="y"></option></select></dd></div>
+      </dl>
+    </section>
+
+    <details class="fold calc-box">
+      <summary>{{ c.more }}</summary>
+      <p>{{ c.more_say }}</p>
+      <label v-if="out.hasRunning"><b class="calc-label">{{ c.tax }}</b><span class="calc-input"><input v-model="input.tax" type="text" inputmode="decimal" autocomplete="off" v-bind:placeholder="out.guess.tax ? '≈ ' + Math.round(out.guess.tax) : ''"><span>€</span></span><small>{{ c.tax_say }}</small></label>
+      <label><b class="calc-label">{{ c.heating_area }}</b><span class="calc-input"><input v-model="input.heatingArea" type="text" inputmode="decimal" autocomplete="off" v-bind:placeholder="out.guess.heatingArea ? '≈ ' + Math.round(out.guess.heatingArea) : ''"><span>m²</span></span><small>{{ c.heating_area_say }}</small></label>
+      <label v-if="out.hasRunning"><b class="calc-label">{{ c.alarms }}</b><span class="calc-input"><input v-model="input.alarms" type="text" inputmode="numeric" autocomplete="off"></span><small>{{ c.alarms_say }}</small></label>
+    </details>
+
+    <details class="fold calc-box calc-lines">
+      <summary>{{ c.lines_title }}</summary>
+      <p>{{ c.lines_help }}</p>
+      {%- assign parts = 'running,heating' | split: ',' -%}
+      {%- for part in parts %}
+      {%- assign title = 'lines_' | append: part %}
+      <div class="table-wrap" v-if="out.{{ part }}.length">
+        <table class="figures">
+          <thead><tr><th scope="col">{{ c[title] }}</th><th scope="col" style="text-align: right">€</th></tr></thead>
+          <tbody>
+            <tr v-for="line in out.{{ part }}" v-bind:key="line.id">
+              <td><span v-text="name(line)"></span> <small v-if="statementName(line)" v-text="statementName(line)"></small> <small v-text="how(line)"></small></td>
+              <td style="text-align: right" v-text="money(line.cost)"></td>
+            </tr>
+            <tr><td><strong>{{ c.sum }}</strong></td><td style="text-align: right"><strong v-text="money(out.sums.{{ part }})"></strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      {%- endfor %}
+      <ul class="calc-notes" v-if="notes.length"><li v-for="note in notes" v-bind:key="note" v-text="note"></li></ul>
+    </details>
+    <button type="button" class="btn btn-quiet calc-next" v-on:click="forget">{{ c.again }}</button>
+  </template>
+
+  <div class="calc-private">
+    <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+    <p>{{ c.private }} <button type="button" class="calc-link" v-if="filled && step !== 'result'" v-on:click="forget">{{ c.delete }}</button></p>
   </div>
-
-  <section class="calc-lines" v-if="out.running.length || out.heating.length">
-    <h2>{{ c.lines_title }}</h2>
-    <p>{{ c.lines_help }}</p>
-    {%- assign parts = 'running,heating' | split: ',' -%}
-    {%- for part in parts %}
-    {%- assign title = 'lines_' | append: part %}
-    <div class="table-wrap" v-if="out.{{ part }}.length">
-      <table class="figures">
-        <thead><tr><th scope="col">{{ c[title] }}</th><th scope="col" style="text-align: right">€</th></tr></thead>
-        <tbody>
-          <tr v-for="line in out.{{ part }}" v-bind:key="line.id">
-            <td><span v-text="name(line)"></span> <small v-if="statementName(line)" v-text="statementName(line)"></small> <small v-text="how(line)"></small></td>
-            <td style="text-align: right" v-text="money(line.cost)"></td>
-          </tr>
-          <tr><td><strong>{{ c.sum }}</strong></td><td style="text-align: right"><strong v-text="money(out.sums.{{ part }})"></strong></td></tr>
-        </tbody>
-      </table>
-    </div>
-    {%- endfor %}
-    <ul class="calc-notes" v-if="notes.length"><li v-for="note in notes" v-bind:key="note" v-text="note"></li></ul>
-  </section>
 </div>
 <script>window.CALC_TEXT = {{ c.js | jsonify }};</script>
 {%- assign v = site.time | date: '%s' %}
