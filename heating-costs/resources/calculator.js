@@ -15,7 +15,7 @@
     meters: { heat: [{ from: '', to: '' }], hot: [{ from: '', to: '' }], cold: [{ from: '', to: '' }] },
     typical: { heat: false, hot: false, cold: false },
     tax: '', alarms: '2', cooling: false,
-    per: 'month', paid: { running: '', heating: '' }
+    per: 'month', paid: { running: '', heating: '' }, sure: false // sure: they looked at an unlikely prepayment and it is right
   });
   function remembered() {
     const start = blank();
@@ -34,7 +34,7 @@
 
   new Vue({
     el: '#app',
-    data: { input: remembered(), step: 'door', editing: false, depth: 0, wings: false, oops: '' },
+    data: { input: remembered(), step: 'door', editing: false, depth: 0, wings: false, oops: '', asking: false },
     computed: {
       out: function () { return bill.work(this.input); },
       years: function () { return bill.years(this.input.wing); },
@@ -46,6 +46,17 @@
       place: function () { return this.steps.indexOf(this.step); },
       progress: function () { return this.fill(TEXT.progress, { n: this.place + 1, all: this.steps.length }); },
       nextWord: function () { return this.editing ? TEXT.done : this.step === 'paid' ? TEXT.finish : TEXT.next; },
+
+      // A whole year typed in as a month, or the other way round: gives 12 times too much or too little. Compared with
+      // what the flat costs that is easy to see, so the page asks before it promises anybody a fortune.
+      doubt: function () {
+        const { paid, total } = this.out, monthly = this.input.per === 'month';
+        if (paid === null || !total || this.input.sure) return null;
+        const other = monthly ? paid / 12 : paid * 12, likely = (x) => x > total / 3 && x < total * 3;
+        if (likely(paid) || !likely(other)) return null;
+        const values = { typed: this.euros(monthly ? paid / 12 : paid), year: this.euros(paid) };
+        return { other: monthly ? 'year' : 'month', title: monthly ? TEXT.doubt_year : TEXT.doubt_month, say: this.fill(monthly ? TEXT.doubt_year_say : TEXT.doubt_month_say, values), yes: monthly ? TEXT.doubt_year_yes : TEXT.doubt_month_yes, no: monthly ? TEXT.doubt_year_no : TEXT.doubt_month_no };
+      },
 
       // The big answer, and the sentence under it
       answer: function () {
@@ -63,6 +74,7 @@
       // What somebody should know about the answer
       hints: function () {
         const o = this.out, guessed = USES.filter((w) => o.used[w].guess), hints = [];
+        if (o.paid !== null && (o.paid > o.total * 3 || o.paid < o.total / 3)) hints.push(TEXT.hint_check);
         if (guessed.length === 3) hints.push(TEXT.hint_typical);
         else if (guessed.length) hints.push(this.fill(TEXT.hint_some, { x: guessed.map((w) => TEXT.uses[w]).join(TEXT.and) }));
         if (this.input.mode === 'readings') hints.push(TEXT.hint_year);
@@ -83,7 +95,7 @@
       answers: function () {
         const i = this.input, o = this.out, unit = { heat: UNITS.kwh, hot: UNITS.m3, cold: UNITS.m3 };
         const wing = i.wing === 'average' ? TEXT.average : `${TEXT.wing} ${i.wing}`;
-        const list = [{ step: 'door', name: TEXT.your_flat, value: this.doorWing ? `${i.door} (${wing})` : wing }, { step: 'area', name: TEXT.size, value: `${show(bill.number(i.area, 'm2') || 0, 0, 2)}\u00a0m²` }];
+        const list = [{ step: 'door', name: TEXT.your_flat, value: this.doorWing ? `${i.door.replace(/^\D+|\D+$/g, '').replace(/\D+/g, '.')} (${wing})` : wing }, { step: 'area', name: TEXT.size, value: `${show(bill.number(i.area, 'm2') || 0, 0, 2)}\u00a0m²` }];
         if (i.mode === 'typical') list.push({ step: 'how', name: TEXT.use, value: TEXT.typical });
         else USES.forEach((w) => list.push({ step: w, name: TEXT.names[w], value: `${show(o.used[w].value || 0, 0, 3)}\u00a0${unit[w]}${o.used[w].guess ? ` (${TEXT.typical})` : ''}` }));
         if (o.hasRunning) list.push({ step: 'cooling', name: TEXT.cooling, value: i.cooling ? TEXT.say_yes : TEXT.say_no });
@@ -101,6 +113,7 @@
           } catch (e) { /* private browsing: works, only forgets */ }
         }
       },
+      'input.paid': { deep: true, handler: function () { this.input.sure = false; } },
       doorWing: function (wing) { if (wing && wing !== this.input.wing) this.input.wing = wing; },
       'input.wing': function () { this.input.year = this.years[0]; }
     },
@@ -109,9 +122,10 @@
       // Somebody who was here before goes on where they left off
       const missing = this.out.missing;
       this.step = !missing.length ? 'result' : missing[0] === 'wing' ? 'door' : missing.length === 3 ? 'how' : missing[0];
+      if (this.step === 'result' && this.doubt) Object.assign(this, { step: 'paid', editing: true, asking: true });
       this.wings = !!this.input.wing && !this.doorWing;
       // The back button of the browser goes back one question
-      history.replaceState({ calc: this.step, editing: false, depth: 0 }, '');
+      history.replaceState({ calc: this.step, editing: this.editing, depth: 0 }, '');
       addEventListener('popstate', (e) => {
         if (!e.state || !e.state.calc) return;
         const step = e.state.calc === 'result' && this.out.missing.length ? 'door' : e.state.calc;
@@ -129,6 +143,7 @@
       // don't, because the keyboard would cover the picture.
       arrive: function () {
         this.oops = '';
+        this.asking = false;
         this.$nextTick(() => {
           const card = this.$el.querySelector('.calc-card'), box = card.getBoundingClientRect();
           if (box.top < 84 || box.bottom > innerHeight) card.scrollIntoView({ block: 'start' });
@@ -148,7 +163,14 @@
       next: function () {
         this.oops = this.problem();
         if (this.oops) this.$nextTick(() => { const field = this.$el.querySelector('.calc-card input[type="text"]'); if (field) field.focus(); });
-        else this.onward();
+        else if (this.step === 'paid' && this.doubt) {
+          this.asking = true;
+          this.$nextTick(() => { this.$refs.doubt.focus({ preventScroll: true }); this.$refs.doubt.parentNode.scrollIntoView({ block: 'center' }); });
+        } else this.onward();
+      },
+      pickPer: function (per) {
+        if (per === this.input.per) this.input.sure = true; else this.input.per = per;
+        this.$nextTick(this.onward);
       },
       // What is still wrong with this answer, if anything
       problem: function () {

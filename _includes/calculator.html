@@ -101,7 +101,16 @@
       </div>
     </div>
 
-    <div v-if="step === 'paid'" key="paid">
+    <div v-if="step === 'paid' && asking && doubt" key="doubt">
+      <h2 id="calc-q" ref="doubt" tabindex="-1" v-text="doubt.title"></h2>
+      <p v-text="doubt.say"></p>
+      <div class="calc-choices">
+        <button type="button" v-on:click="pickPer(doubt.other)"><b v-text="doubt.yes"></b></button>
+        <button type="button" v-on:click="pickPer(input.per)"><b v-text="doubt.no"></b></button>
+      </div>
+      <button type="button" class="calc-link" v-on:click="asking = false">{{ c.doubt_change }}</button>
+    </div>
+    <div v-else-if="step === 'paid'" key="paid">
       <h2 id="calc-q" tabindex="-1">{{ c.paid }}</h2>
       <div class="calc-switch">
         <label><input type="radio" name="per" value="month" v-model="input.per"><span>{{ c.month }}</span></label>

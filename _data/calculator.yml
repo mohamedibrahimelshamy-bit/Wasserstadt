@@ -61,6 +61,7 @@ en:
   paid_running: BK, for operational costs
   paid_heating: HK, for heating and water
   ask_paid: Do I get money back?
+  doubt_change: Change the numbers
   help_link: Help us add the numbers for your wing
   answers: Your answers
   change: Change
@@ -92,6 +93,15 @@ en:
     area_oops: Type the size of your flat first, for example 52.5.
     use_oops: Type the number first, or tap “I don’t know”.
     paid_oops: Type both numbers first, or tap “I don’t know”.
+    doubt_year: Is that for the whole year?
+    doubt_year_say: "You typed {typed}. Every month, that would be {year} a year. That is far too much for your flat."
+    doubt_year_yes: Yes, that was the whole year
+    doubt_year_no: No, I pay that every month
+    doubt_month: Is that for one month?
+    doubt_month_say: "You typed {typed}. For a whole year, that is very little for your flat."
+    doubt_month_yes: Yes, I pay that every month
+    doubt_month_no: No, that was the whole year
+    hint_check: The amount you paid in advance looks unusual. Please check it below.
     backwards: The number from the meter is smaller than the one from the letter. Are they mixed up?
     costs_all: Your flat costs about
     costs_heating: Heating and water cost about
@@ -251,6 +261,7 @@ de:
   paid_running: BK, für Betriebskosten
   paid_heating: HK, für Heizung und Wasser
   ask_paid: Bekomme ich Geld zurück?
+  doubt_change: Zahlen ändern
   help_link: Hilf uns, die Zahlen für deinen Flügel zu ergänzen
   answers: Deine Antworten
   change: Ändern
@@ -282,6 +293,15 @@ de:
     area_oops: Gib zuerst die Größe deiner Wohnung ein, zum Beispiel 52,5.
     use_oops: Gib zuerst die Zahl ein oder tipp auf „Weiß ich nicht“.
     paid_oops: Gib zuerst beide Zahlen ein oder tipp auf „Weiß ich nicht“.
+    doubt_year: Ist das für das ganze Jahr?
+    doubt_year_say: "Du hast {typed} eingegeben. Jeden Monat wären das {year} im Jahr. Das ist viel zu viel für deine Wohnung."
+    doubt_year_yes: Ja, das war das ganze Jahr
+    doubt_year_no: Nein, das zahle ich jeden Monat
+    doubt_month: Ist das für einen Monat?
+    doubt_month_say: "Du hast {typed} eingegeben. Für ein ganzes Jahr ist das sehr wenig für deine Wohnung."
+    doubt_month_yes: Ja, das zahle ich jeden Monat
+    doubt_month_no: Nein, das war das ganze Jahr
+    hint_check: Der Betrag, den du vorausgezahlt hast, sieht ungewöhnlich aus. Schau unten bitte noch mal nach.
     backwards: Die Zahl vom Zähler ist kleiner als die aus dem Brief. Sind sie vertauscht?
     costs_all: Deine Wohnung kostet etwa
     costs_heating: Heizung und Wasser kosten etwa
