@@ -120,6 +120,7 @@ function hint(menu) {
   const link = tip.querySelector('a'), close = tip.querySelector('button');
   for (const name of ['href', 'hreflang', 'lang', 'dir', 'data-hello', 'data-place', 'data-turn']) link.setAttribute(name, a.getAttribute(name));
   link.querySelector('img').src = a.querySelector('img').src;
+  link.querySelector('img').style.cssText = a.querySelector('img').style.cssText;
   link.querySelector('b').textContent = a.textContent.trim();
   close.setAttribute('aria-label', menu.dataset.close);
   close.addEventListener('click', () => { tip.remove(); try { localStorage.setItem('language-hint', code); } catch { /* then it comes back */ } });
