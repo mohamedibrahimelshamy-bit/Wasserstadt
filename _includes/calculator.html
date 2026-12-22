@@ -1,6 +1,6 @@
 {%- comment -%}
-  The bill calculator, on heating-costs/resources/heating-costs.html and its German twin: one question at a time, then
-  the answer. Words: _data/calculator.yml, prices: tariffs.js, sums: bill.js, page: calculator.js (all in
+  The bill calculator, on heating-costs/resources/heating-costs.html and its twins in the other languages: one question at a time, then
+  the answer. Words: _data/calculator/, prices: tariffs.js, sums: bill.js, page: calculator.js (all in
   heating-costs/resources). Vue fills in the page; what is typed in stays in the browser.
 {%- endcomment -%}
 {%- include lang.html -%}
@@ -193,7 +193,7 @@
     <p>{{ c.private }} <button type="button" class="calc-link" v-if="filled && step !== 'result'" v-on:click="forget">{{ c.delete }}</button></p>
   </div>
 </div>
-<script>window.CALC_TEXT = {{ c.js | jsonify }};</script>
+<script>window.CALC_TEXT = {{ c.js | jsonify }}; window.CALC_NUMBERS = {{ here.numbers | jsonify }};{% if lang != 'de' %} window.CALC_STATEMENT = {{ site.data.statement | jsonify }};{% endif %}</script>
 {%- assign v = site.time | date: '%s' %}
 <script src="{{ dir }}vue.min.js"></script>
 <script src="{{ dir }}tariffs.js?v={{ v }}"></script>

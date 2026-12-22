@@ -1,0 +1,154 @@
+# All words of the site around the pages themselves, in German: menu, buttons, home page, 3D map.
+# (The pages are the Markdown files, the bill calculator's words are in _data/calculator/.)
+# Every language has a file like this with the same entries. How to add a language: _src/README.md.
+
+name: Deutsch
+locale: de_DE
+description: Nützliche Infos für alle, die in der Wasserstadt Spindlersfeld in Berlin-Köpenick wohnen.
+skip: Zum Inhalt springen
+home_label: Wasserstadt Spindlersfeld, Startseite
+menu: Menü
+close: Schließen
+sections_label: Bereiche
+nav_foot: Aus der Nachbarschaft, für die Nachbarschaft
+appearance: Darstellung
+system: Automatisch
+light: Hell
+dark: Dunkel
+language: Sprache
+on_this_page: Auf dieser Seite
+footer_history: >-
+  Der Ringbau ist das frühere Hauptgebäude der Wäscherei und Färberei W.&nbsp;Spindler, die hier an der Spree
+  1873 eröffnet wurde. <a href="https://de.wikipedia.org/wiki/W._Spindler">Wer war Wilhelm Spindler?</a>
+footer_contribute: >-
+  Aus der Nachbarschaft, für die Nachbarschaft. Ideen und Korrekturen gern per
+  <a href="mailto:spindlersfeldwasserstadt@gmail.com">E-Mail</a> oder auf
+  <a href="https://github.com/wasserstadtspindlersfeld/home">GitHub</a>.
+# home page
+hello: Hallo, Nachbarschaft!
+hello_lead: Alles rund um unser Haus an einem Ort. Such dir ein Fenster aus.
+hero_alt: Der Ringbau von oben im Herbst, dahinter die Spree
+hero_alt_spring: Der Ringbau von oben im Frühling, die Bäume stehen in Blüte
+hero_alt_summer: Der Ringbau von oben im Sommer, dahinter die Spree
+hero_alt_winter: Der Ringbau von oben, weihnachtlich geschmückt
+santa_again: Den Weihnachtsmann noch einmal fliegen lassen
+news: Neuigkeiten
+news_title: Geld zurück oder nachzahlen?
+news_text: Frag unseren neuen Rechner, mit Preisen von 2025 (Flügel 3 bis 5).
+news_go: Jetzt ausrechnen
+news_close: Hinweis schließen
+street_alt: Leute aus der Nachbarschaft vor dem Haus
+map_title: Lageplan
+map_lead: Das ist unser Haus. Du kannst es drehen und schütteln. Gib eine Türnummer ein, dann dreht es sich zu diesem Flügel.
+map_open: Großen Lageplan öffnen
+globe_alt: Ein kleines Modell des Hauses in einer Schneekugel
+globe_shake: Schneekugel schütteln
+join_title: Sag uns, was fehlt
+join_text: Diese Seite machen Leute, die hier wohnen. Weißt du etwas, das auch andere im Haus wissen sollten? Schreib uns eine E-Mail oder eine Nachricht in der WhatsApp-Gruppe, dann nehmen wir es auf.
+join_mail: E-Mail schreiben
+join_coffee: Mit einem Kaffee danke sagen
+join_phone: Diese Seite aufs Handy legen
+find_door: Tür<br>finden
+wing: Flügel
+floor: Etage
+door: Tür
+show_on_map: Auf dem Lageplan zeigen
+door_help: Türnummern sind aufgebaut als <b>Flügel.Etage.Tür</b>, 1.2.3 ist also Flügel 1, 2. OG, Tür 3.
+# 3D map
+b3d_title: Das Gebäude in 3D
+b3d_lead: Tippe auf einen Flügel oder gib eine Türnummer ein, dann siehst du Flügel und Etage. Den Link kannst du deinem Besuch schicken.
+b3d_canvas: 3D-Modell des Gebäudes mit seinen neun Flügeln. Die Flügel-Buttons unter dem Modell funktionieren genauso wie Tippen auf das Modell.
+b3d_night: Nachtansicht
+b3d_zoom_in: Vergrößern
+b3d_zoom_out: Verkleinern
+b3d_reset: Ganzes Gebäude zeigen
+b3d_hint_touch: Ziehen zum Drehen · mit zwei Fingern zoomen
+b3d_hint_mouse: Ziehen zum Drehen · Strg halten und scrollen zum Zoomen
+b3d_hint_wheel: Zum Zoomen Strg (oder ⌘) gedrückt halten und scrollen
+b3d_floors: Etage
+b3d_pick_floor: Etage wählen
+b3d_loading: Das Gebäude wird geladen …
+b3d_fallback: Dein Browser kann die 3D-Ansicht leider nicht anzeigen. Die Flügel-Buttons funktionieren trotzdem, und den flachen Lageplan findest du weiter unten.
+b3d_empty: Tippe auf einen Flügel im Modell, wähle einen der farbigen Flügel-Buttons oder gib eine Türnummer ein.
+b3d_find: Tür finden
+b3d_show: Zeigen
+b3d_help: Türnummern sind aufgebaut als <b>Flügel.Etage.Tür</b>, 1.2.3 ist also Flügel 1, 2. OG, Tür 3.
+b3d_wings: Flügel
+b3d_legend: Die Flügelfarben passen zu den gedruckten Plänen. Jede ist nach einem Farbstoff benannt, als Gruß an die alte Spindler-Färberei.
+b3d_laundry: Waschräume
+b3d_noscript: Die 3D-Ansicht braucht JavaScript. Den flachen Lageplan findest du weiter unten.
+
+choose_language: Wähle deine Sprache
+translation_note:
+# small words on links and buttons
+call: Anrufen
+email: E-Mail
+calendar: Kalender
+pdf: PDF
+map: Karte
+open: Öffnen
+open_calculator: Zum Rechner
+calculator_title: Rechner für deine Abrechnung
+calculator_kicker: Deine Jahresabrechnung
+# messages when a door number can't be read
+door_empty: Gib eine Türnummer wie 1.2.3 ein oder nur die Nummer eines Flügels.
+door_digits: Türnummern bestehen nur aus Ziffern, zum Beispiel 1.2.3 (Flügel, Etage, Tür).
+door_shape: "Eine Türnummer sieht so aus: 1.2.3, also Flügel, Etage, Tür."
+door_wing: Die Flügel sind von 1 bis 9 nummeriert.
+door_top: Das Modell zeigt die Etagen 0 bis {max}, deshalb wird Etage {floor} als oberste Etage gezeigt.
+# the card on the 3D map
+card_entrance: Hauseingang
+card_for_door: für Tür {doors}
+card_for_doors: für Türen {doors}
+card_door: Tür
+card_pick_floor: Wähle unten eine Etage, dann siehst du, wo sie liegt.
+card_share: Ort teilen
+card_copy: Link kopieren
+card_copied: Link kopiert
+card_clear: Zurücksetzen
+card_colour: Flügelfarbe
+card_laundry: Waschraum
+card_laundry_plate: Waschraum
+card_at: Am Eingang {where}
+card_laundry_at: Waschraum am Eingang {where}
+card_washers: Waschmaschinen
+card_dryers: Trockner
+card_vending: Automaten
+card_none: Keine
+
+# The menu. title: as short as possible (seven of them stand side by side), kicker: the small words above a
+# page's title, blurb: one line for the menu on phones.
+sections:
+  contacts: { title: Kontakte, kicker: Wer zuständig ist, blurb: "Bock Hausservice, Hilpert Hausverwaltung, ROMI" }
+  questions: { title: Fragen, kicker: Gut zu wissen, blurb: "Streichen, Mülltage, Heizung, Sperriges transportieren" }
+  heating: { title: Heizkosten, kicker: Deine Jahresabrechnung, blurb: "So funktioniert die Abrechnung, Zahlen für 2025, Rechner" }
+  map: { title: Lageplan, kicker: Orientierung, blurb: "Jeden Flügel, jede Etage, jeden Eingang und die Waschräume in 3D finden" }
+  nearby: { title: In der Nähe, kicker: Gleich um die Ecke, blurb: "Ärzte, Tierärzte, Drucken, Recycling" }
+  manuals: { title: Anleitungen, kicker: Haushaltsgeräte, blurb: "Waschmaschine, Kühlschrank, Mikrowelle, Gegensprechanlage, Klimaanlage" }
+  smart: { title: Smart Home, kicker: Ideen, blurb: "Kameras und Türsensoren für deine Wohnung" }
+
+# The signs under the windows on the home page. title: a plain name that says what is there (at most about 24 letters),
+# line: one more line where the sign is big enough (at most 34 letters).
+windows:
+  contacts: { title: Kontakte und Reparaturen, line: "Wen du anrufst, wenn etwas klemmt" }
+  garbage: { title: Mülltage, line: "Welche Tonne an welchem Tag" }
+  heating: { title: Heizkosten, line: "Deine Abrechnung, mit Rechner" }
+  questions: { title: Fragen und Antworten, line: "Schlüssel, Heizung, Internet" }
+  map: { title: Lageplan, line: "Türen und Waschräume finden" }
+  nearby: { title: Ärzte und Läden, line: "In der Nähe, auch Tierärzte" }
+  manuals: { title: Anleitungen für Geräte, line: "Waschmaschine, Kühlschrank, Klima" }
+  smart: { title: Ideen fürs Smart Home, line: "Kameras und Türsensoren" }
+
+# The building: floors from the ground up, the dye and the place of wings 1 to 9, other places
+floors: ["Erdgeschoss", "1. Obergeschoss", "2. Obergeschoss", "3. Obergeschoss", "4. Obergeschoss"]
+wings:
+  - { dye: "Safran", where: "Nordwestecke, an der Adolf-Heyden-Straße" }
+  - { dye: "Krapprot", where: "Nordseite, an der Carl-Spindler-Straße" }
+  - { dye: "Orseille-Purpur", where: "Nordseite, Mitte und Osten, an der Carl-Spindler-Straße" }
+  - { dye: "Waidblau", where: "Nordostecke, zur Spree hin" }
+  - { dye: "Waugelb", where: "Im Innenhof, mit der Nordseite verbunden" }
+  - { dye: "Malachitgrün", where: "Ostseite, zur Spree hin" }
+  - { dye: "Katechubraun", where: "Südseite, östliche Hälfte, an der Henriette-Lustig-Straße" }
+  - { dye: "Fuchsin", where: "Südseite, westliche Hälfte, an der Henriette-Lustig-Straße" }
+  - { dye: "Berliner Blau", where: "Südwestecke, an der Adolf-Heyden-Straße" }
+places: { garage: "Tiefgarage", coffee: "Kaffee und Tee", snacks: "Snacks" }

@@ -1,15 +1,17 @@
 {%- include lang.html -%}
 <!doctype html>
-<html lang="{{ lang }}">
+<html lang="{{ lang }}"{% if here.dir %} dir="{{ here.dir }}"{% endif %}>
 <head>
 {% include head.html %}
 </head>
 <body class="layout-{{ page.layout }}">
+{% include voyage.html %}
 <a class="skip-link" href="#main">{{ t.skip }}</a>
 {% include masthead.html %}
 {{ content }}
 <div class="season-ground" aria-hidden="true"></div>
 {% include footer.html %}
 {% include season-defs.html %}
+{% include words.html %}
 </body>
 </html>

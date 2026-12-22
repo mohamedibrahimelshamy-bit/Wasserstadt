@@ -1,6 +1,6 @@
 {%- comment -%} Page title with the section's kicker. Expects `section` and `section_n` from find-section.html. {%- endcomment -%}
 <header class="page-head">
-  {%- if lang == 'de' -%}{%- assign section_kicker = section.de.kicker -%}{%- else -%}{%- assign section_kicker = section.kicker -%}{%- endif -%}
+  {%- assign section_kicker = t.sections[section.key].kicker -%}
   {%- assign kicker = page.kicker | default: section_kicker -%}
   {%- assign icon = page.icon | default: section.icon -%}
   {%- if kicker %}

@@ -3,7 +3,7 @@ layout: default
 ---
 {%- comment -%}
   The home page: the photo of the season, the house front whose windows are the menu (_data/front.yml), the
-  building in a snow globe with the door search, and how to join in (the words are in _data/i18n.yml).
+  building in a snow globe with the door search, and how to join in (the words are in _data/i18n/).
   From readme.md, which introduces the project on GitHub, it takes "Add to Home Screen", and any section
   that is added to the readme later. Its welcome, contents and "Contribution" are told here in other words.
 {%- endcomment -%}
@@ -44,7 +44,7 @@ layout: default
   </aside>
   <section class="home-top" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="tag"><span class="tag-name">Wasserstadt Spindlersfeld</span><span class="tag-district">Berlin-Köpenick</span></p>
+      <p class="tag" lang="de" dir="ltr"><span class="tag-name">Wasserstadt Spindlersfeld</span><span class="tag-district">Berlin-Köpenick</span></p>
       <h1 class="hero-title" id="hero-title"><span class="hero-main" data-text="{{ t.hello }}">{{ t.hello }}</span></h1>
       <p class="hero-lead">{{ t.hello_lead }}</p>
     </div>
@@ -111,13 +111,13 @@ layout: default
 
   {%- comment -%} The house front. Its pictures follow the season and the light (site.css, seasons.css). {%- endcomment %}
   <section class="front" aria-labelledby="front-title">
-    <h2 class="sr-only" id="front-title">{{ t.sections }}</h2>
+    <h2 class="sr-only" id="front-title">{{ t.sections_label }}</h2>
     <div class="front-roof" aria-hidden="true"></div>
     <nav class="front-wall" aria-labelledby="front-title">
       {%- assign pic = '/assets/img/front/' | relative_url %}
       {%- for w in site.data.front %}
-      {%- if lang == 'de' %}{% assign w_title = w.de.title %}{% assign w_line = w.de.line %}{% else %}{% assign w_title = w.title %}{% assign w_line = w.line %}{% endif %}
-      <a class="window" href="{{ lp | append: w.url | relative_url }}" style="--day: url('{{ pic }}{{ w.picture }}-day.webp'); --night: url('{{ pic }}{{ w.picture }}-night.webp'); --winter-day: url('{{ pic }}{{ w.picture }}-winter-day.webp'); --winter-night: url('{{ pic }}{{ w.picture }}-winter-night.webp')"><span class="window-sign"><b>{{ w_title }}</b> <span>{{ w_line }}</span></span></a>
+      {%- assign sign = t.windows[w.picture] %}
+      <a class="window" href="{{ lp | append: w.url | relative_url }}" style="--day: url('{{ pic }}{{ w.picture }}-day.webp'); --night: url('{{ pic }}{{ w.picture }}-night.webp'); --winter-day: url('{{ pic }}{{ w.picture }}-winter-day.webp'); --winter-night: url('{{ pic }}{{ w.picture }}-winter-night.webp')"><span class="window-sign"><b>{{ sign.title }}</b> <span>{{ sign.line }}</span></span></a>
       {%- endfor %}
     </nav>
     <div class="front-street" role="img" aria-label="{{ t.street_alt }}"></div>
@@ -129,7 +129,7 @@ layout: default
       <h2 id="map-title">{{ t.map_title }}</h2>
       <p>{{ t.map_lead }}</p>
     </div>
-    <div class="globe" data-globe="{{ '/assets/js/globe.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-pictures="{{ '/assets/img/globe/' | relative_url }}" data-wing="{{ t.wing }}" data-wings="{{ site.data.building.wings | jsonify | escape }}" data-entrances="{{ site.data.building.entrances | jsonify | escape }}">
+    <div class="globe" data-globe="{{ '/assets/js/globe.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-pictures="{{ '/assets/img/globe/' | relative_url }}" data-wings="{{ site.data.building.wings | jsonify | escape }}" data-entrances="{{ site.data.building.entrances | jsonify | escape }}">
       <div class="globe-view">
         <div class="globe-stand"></div>
         <div class="globe-house" role="img" aria-label="{{ t.globe_alt }}"></div>

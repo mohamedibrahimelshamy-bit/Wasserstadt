@@ -1,62 +1,40 @@
 # The sections shown in the menu, in menu order. (The windows on the home page are in front.yml.)
-# title: menu name, url: page address, icon: name from _includes/icon.html,
-# kicker: small label above the page title, blurb: one line for the menu on phones.
+# key: their names are under "sections" in _data/i18n/, url: page address (the other languages have the
+# same addresses under /de, /tr ...), icon: name from _includes/icon.html,
 # dye: the section's colour, one of the historic dyes the wings are named after
 # (see _data/building.yml); dye_ink: a text colour that stays readable on it.
-# de: the German title, kicker and blurb (the German pages are the same addresses under /de).
-- title: Contacts
+- key: contacts
   url: /contacts/contacts.html
   icon: phone
-  kicker: Who to call
-  blurb: Bock Hausservice, Hilpert Hausverwaltung, ROMI
   dye: "#C8463D"
   dye_ink: "#ffffff"
-  de: { title: Kontakte, kicker: Wer zuständig ist, blurb: "Bock Hausservice, Hilpert Hausverwaltung, ROMI" }
-- title: Questions
+- key: questions
   url: /faq/faq.html
   icon: faq
-  kicker: Good to know
-  blurb: Painting, garbage days, heating, moving big things
   dye: "#E2BE34"
   dye_ink: "#2b2106"
-  de: { title: Fragen, kicker: Gut zu wissen, blurb: "Streichen, Mülltage, Heizung, Sperriges transportieren" }
-- title: Heating costs
+- key: heating
   url: /heating-costs/heating-costs.html
   icon: radiator
-  kicker: Your yearly bill
-  blurb: How your bill works, the figures for 2025, a calculator
   dye: "#E8892B"
   dye_ink: "#2b1606"
-  de: { title: Heizkosten, kicker: Deine Jahresabrechnung, blurb: "So funktioniert die Abrechnung, Zahlen für 2025, Rechner" }
-- title: Map
+- key: map
   url: /maps/maps.html
   icon: map
-  kicker: Finding your way
-  blurb: Find any wing, floor, entrance or laundry room in 3D
   dye: "#4F82C0"
   dye_ink: "#ffffff"
-  de: { title: Lageplan, kicker: Orientierung, blurb: "Jeden Flügel, jede Etage, jeden Eingang und die Waschräume in 3D finden" }
-- title: Nearby
+- key: nearby
   url: /locations/locations.html
   icon: pin
-  kicker: Around the corner
-  blurb: Doctors, vets, printing, recycling
   dye: "#2E9A84"
   dye_ink: "#ffffff"
-  de: { title: In der Nähe, kicker: Gleich um die Ecke, blurb: "Ärzte, Tierärzte, Drucken, Recycling" }
-- title: Manuals
+- key: manuals
   url: /manuals/manuals.html
   icon: book
-  kicker: Appliances
-  blurb: Washing machine, fridge, microwave, video phone, AC
   dye: "#8E4FA0"
   dye_ink: "#ffffff"
-  de: { title: Anleitungen, kicker: Haushaltsgeräte, blurb: "Waschmaschine, Kühlschrank, Mikrowelle, Gegensprechanlage, Klimaanlage" }
-- title: Smart home
+- key: smart
   url: /smart_home/smart_home_ideas.html
   icon: camera
-  kicker: Ideas
-  blurb: Camera and door sensor kits for your apartment
   dye: "#D2378F"
   dye_ink: "#ffffff"
-  de: { title: Smart Home, kicker: Ideen, blurb: "Kameras und Türsensoren für deine Wohnung" }

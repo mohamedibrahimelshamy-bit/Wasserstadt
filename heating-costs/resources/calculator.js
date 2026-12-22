@@ -2,8 +2,8 @@
 // them in this browser (localStorage) for the next visit. Nothing is ever sent anywhere, and the page says so: keep it
 // that way.
 (function () {
-  const TEXT = window.CALC_TEXT, KEY = 'bill-calculator';
-  const locale = document.documentElement.lang === 'de' ? 'de-DE' : 'en-GB';
+  const TEXT = window.CALC_TEXT, STATEMENT = window.CALC_STATEMENT, KEY = 'bill-calculator';
+  const locale = window.CALC_NUMBERS; // how this language writes numbers
   const UNITS = { m2: 'm²', m3: 'm³', kwh: 'kWh', alarms: TEXT.unit_alarms, flats: TEXT.unit_flats };
   const USES = ['heat', 'hot', 'cold'];
   const show = (value, min, max) => value.toLocaleString(locale, { minimumFractionDigits: min, maximumFractionDigits: max });
@@ -95,7 +95,7 @@
       answers: function () {
         const i = this.input, o = this.out, unit = { heat: UNITS.kwh, hot: UNITS.m3, cold: UNITS.m3 };
         const wing = i.wing === 'average' ? TEXT.average : `${TEXT.wing} ${i.wing}`;
-        const list = [{ step: 'door', name: TEXT.your_flat, value: this.doorWing ? `${i.door.replace(/^\D+|\D+$/g, '').replace(/\D+/g, '.')} (${wing})` : wing }, { step: 'area', name: TEXT.size, value: `${show(bill.number(i.area, 'm2') || 0, 0, 2)}\u00a0m²` }];
+        const list = [{ step: 'door', name: TEXT.your_flat, value: this.doorWing ? `${bill.plain(i.door).replace(/^\D+|\D+$/g, '').replace(/\D+/g, '.')} (${wing})` : wing }, { step: 'area', name: TEXT.size, value: `${show(bill.number(i.area, 'm2') || 0, 0, 2)}\u00a0m²` }];
         if (i.mode === 'typical') list.push({ step: 'how', name: TEXT.use, value: TEXT.typical });
         else USES.forEach((w) => list.push({ step: w, name: TEXT.names[w], value: `${show(o.used[w].value || 0, 0, 3)}\u00a0${unit[w]}${o.used[w].guess ? ` (${TEXT.typical})` : ''}` }));
         if (o.hasRunning) list.push({ step: 'cooling', name: TEXT.cooling, value: i.cooling ? TEXT.say_yes : TEXT.say_no });
@@ -214,8 +214,8 @@
         return u.value === null || u.guess ? '' : this.fill(TEXT.made, { x: `${show(u.value, 0, 3)}\u00a0${UNITS[what === 'heat' ? 'kwh' : 'm3']}` });
       },
       huge: function () { return bill.number(this.input.area, 'm2') > 250; },
-      name: function (line) { return TEXT.lines[line.id] + (line.wing && !TEXT.statement ? ` FL ${line.wing}` : ''); },
-      statementName: function (line) { return TEXT.statement ? TEXT.statement[line.id] + (line.wing ? ` FL ${line.wing}` : '') : ''; },
+      name: function (line) { return TEXT.lines[line.id] + (line.wing && !STATEMENT ? ` FL ${line.wing}` : ''); },
+      statementName: function (line) { return STATEMENT ? STATEMENT[line.id] + (line.wing ? ` FL ${line.wing}` : '') : ''; },
       how: function (line) {
         if (line.guess) return TEXT.guess;
         if (line.price) return `${show(line.amount, 0, 3)}\u00a0${UNITS[line.unit]} × ${show(line.price, 3, 3)}\u00a0€`;

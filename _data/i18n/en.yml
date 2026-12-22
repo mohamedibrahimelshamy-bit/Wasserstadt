@@ -1,0 +1,154 @@
+# All words of the site around the pages themselves, in English: menu, buttons, home page, 3D map.
+# (The pages are the Markdown files, the bill calculator's words are in _data/calculator/.)
+# Every language has a file like this with the same entries. How to add a language: _src/README.md.
+
+name: English
+locale: en_GB
+description: Useful information for the residents of Wasserstadt Spindlersfeld in Berlin-Köpenick.
+skip: Skip to content
+home_label: Wasserstadt Spindlersfeld, home page
+menu: Menu
+close: Close
+sections_label: Sections
+nav_foot: Collected by residents, for residents
+appearance: Appearance
+system: System
+light: Light
+dark: Dark
+language: Language
+on_this_page: On this page
+footer_history: >-
+  The Ringbau is the former main building of the W.&nbsp;Spindler laundry and dye works, which opened here
+  on the Spree in 1873. <a href="https://de.wikipedia.org/wiki/W._Spindler">Who was Wilhelm Spindler?</a>
+footer_contribute: >-
+  Collected by residents, for residents. Ideas and fixes are welcome by
+  <a href="mailto:spindlersfeldwasserstadt@gmail.com">email</a> or on
+  <a href="https://github.com/wasserstadtspindlersfeld/home">GitHub</a>.
+# home page
+hello: Hello, neighbours!
+hello_lead: Everything about our building, in one place. Pick a window.
+hero_alt: The Ringbau from above in autumn, with the Spree behind it
+hero_alt_spring: The Ringbau from above in spring, with the trees in blossom
+hero_alt_summer: The Ringbau from above in summer, with the Spree behind it
+hero_alt_winter: The Ringbau from above, dressed up for Christmas
+santa_again: Let Santa fly again
+news: What’s new
+news_title: Money back or more to pay?
+news_text: Ask our new calculator, with 2025 prices for wings 3 to 5.
+news_go: Find out
+news_close: Close this message
+street_alt: Neighbours in front of the house
+map_title: Map of the building
+map_lead: This is our building. You can turn it and shake it. Type a door number, and it turns to that wing.
+map_open: Open the big map
+globe_alt: A small model of the building in a snow globe
+globe_shake: Shake the snow globe
+join_title: Tell us what is missing
+join_text: This page is made by people who live here. Do you know something that others in the building should know? Send an email or a message in the WhatsApp group, and we will add it.
+join_mail: Write an email
+join_coffee: Say thanks with a coffee
+join_phone: Put this page on your phone
+find_door: Find<br>a door
+wing: Wing
+floor: Floor
+door: Door
+show_on_map: Show on the map
+door_help: Door numbers are <b>wing.floor.door</b>, so 1.2.3 is wing 1, 2nd floor, door 3.
+# 3D map
+b3d_title: The building in 3D
+b3d_lead: Tap a wing, or type a door number to see its wing and floor. You can send the link to visitors.
+b3d_canvas: 3D model of the building and its nine wings. The wing buttons below the model do the same as tapping it.
+b3d_night: Night view
+b3d_zoom_in: Zoom in
+b3d_zoom_out: Zoom out
+b3d_reset: Show the whole building
+b3d_hint_touch: Drag to turn · pinch to zoom
+b3d_hint_mouse: Drag to turn · hold Ctrl and scroll to zoom
+b3d_hint_wheel: Hold Ctrl (or ⌘) and scroll to zoom
+b3d_floors: Floor
+b3d_pick_floor: Choose a floor
+b3d_loading: Loading the building…
+b3d_fallback: Your browser can’t show the 3D view. The wing buttons still work, and the flat map is further down this page.
+b3d_empty: Tap a wing on the model, pick one of the coloured wing buttons, or type a door number.
+b3d_find: Find a door
+b3d_show: Show
+b3d_help: "Door numbers are <b>wing.floor.door</b>: 1.2.3 is wing 1, 2nd floor, door 3."
+b3d_wings: Wings
+b3d_legend: Wing colours match the printed maps. Each one is named after a dye, a nod to the old Spindler dye works.
+b3d_laundry: Laundry rooms
+b3d_noscript: The 3D map needs JavaScript. The flat map is further down this page.
+
+choose_language: Choose your language
+translation_note:
+# small words on links and buttons
+call: Call
+email: Email
+calendar: Calendar
+pdf: PDF
+map: Map
+open: Open
+open_calculator: Open the calculator
+calculator_title: Bill calculator
+calculator_kicker: Your yearly bill
+# messages when a door number can't be read
+door_empty: Type a door number like 1.2.3, or just a wing number.
+door_digits: Door numbers only use digits, like 1.2.3 (wing, floor, door).
+door_shape: "Door numbers look like 1.2.3: wing, floor, door."
+door_wing: Wing numbers go from 1 to 9.
+door_top: The model shows floors 0 to {max}, so floor {floor} is drawn as the top floor.
+# the card on the 3D map
+card_entrance: Street entrance
+card_for_door: for door {doors}
+card_for_doors: for doors {doors}
+card_door: door
+card_pick_floor: Pick a floor below the model to see where it is.
+card_share: Share this location
+card_copy: Copy link
+card_copied: Link copied
+card_clear: Clear
+card_colour: Wing colour
+card_laundry: Laundry room
+card_laundry_plate: Laundry
+card_at: At {where}
+card_laundry_at: Laundry room at {where}
+card_washers: Washing machines
+card_dryers: Dryers
+card_vending: Vending machines
+card_none: None
+
+# The menu. title: as short as possible (seven of them stand side by side), kicker: the small words above a
+# page's title, blurb: one line for the menu on phones.
+sections:
+  contacts: { title: Contacts, kicker: Who to call, blurb: "Bock Hausservice, Hilpert Hausverwaltung, ROMI" }
+  questions: { title: Questions, kicker: Good to know, blurb: "Painting, garbage days, heating, moving big things" }
+  heating: { title: Heating costs, kicker: Your yearly bill, blurb: "How your bill works, the figures for 2025, a calculator" }
+  map: { title: Map, kicker: Finding your way, blurb: "Find any wing, floor, entrance or laundry room in 3D" }
+  nearby: { title: Nearby, kicker: Around the corner, blurb: "Doctors, vets, printing, recycling" }
+  manuals: { title: Manuals, kicker: Appliances, blurb: "Washing machine, fridge, microwave, video phone, AC" }
+  smart: { title: Smart home, kicker: Ideas, blurb: "Camera and door sensor kits for your apartment" }
+
+# The signs under the windows on the home page. title: a plain name that says what is there (at most about 24 letters),
+# line: one more line where the sign is big enough (at most 34 letters).
+windows:
+  contacts: { title: Contacts and repairs, line: "Who to call when something breaks" }
+  garbage: { title: Garbage days, line: "Which bin is emptied on which day" }
+  heating: { title: Heating costs, line: "Your yearly bill, with a calculator" }
+  questions: { title: Questions and answers, line: "Keys, heating, internet, painting" }
+  map: { title: Map of the building, line: "Find a door or a laundry room" }
+  nearby: { title: Doctors and shops nearby, line: "Also vets, printing and recycling" }
+  manuals: { title: Appliance manuals, line: "Washing machine, fridge, intercom" }
+  smart: { title: Smart home ideas, line: "Cameras and door sensors" }
+
+# The building: floors from the ground up, the dye and the place of wings 1 to 9, other places
+floors: ["Ground floor", "1st floor", "2nd floor", "3rd floor", "4th floor"]
+wings:
+  - { dye: "Saffron", where: "Northwest corner, along Adolf-Heyden-Straße" }
+  - { dye: "Madder red", where: "North side, along Carl-Spindler-Straße" }
+  - { dye: "Orchil purple", where: "North side, middle and east, along Carl-Spindler-Straße" }
+  - { dye: "Woad blue", where: "Northeast corner, facing the Spree" }
+  - { dye: "Weld yellow", where: "Inside the courtyard, joined to the north side" }
+  - { dye: "Malachite green", where: "East side, facing the Spree" }
+  - { dye: "Cutch brown", where: "South side, east half, along Henriette-Lustig-Straße" }
+  - { dye: "Fuchsine", where: "South side, west half, along Henriette-Lustig-Straße" }
+  - { dye: "Prussian blue", where: "Southwest corner, along Adolf-Heyden-Straße" }
+places: { garage: "garage", coffee: "Coffee and tea", snacks: "Snacks" }

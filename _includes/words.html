@@ -1,0 +1,6 @@
+{%- comment -%} The words the scripts need, in the page's language (_src/site/words.js) {%- endcomment -%}
+<script type="application/json" id="words">{
+{%- assign small = 'call,email,calendar,pdf,map,open,open_calculator,wing,floor,door' | split: ',' -%}
+{%- for k in small %}"{{ k }}":{{ t[k] | jsonify }},{% endfor -%}
+{%- for w in t %}{% if w[0] contains 'door_' or w[0] contains 'card_' %}"{{ w[0] }}":{{ w[1] | jsonify }},{% endif %}{% endfor -%}
+"floors":{{ t.floors | jsonify }},"wings":{{ t.wings | jsonify }},"places":{{ t.places | jsonify }}}</script>

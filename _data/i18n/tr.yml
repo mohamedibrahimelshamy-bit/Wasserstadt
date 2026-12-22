@@ -1,0 +1,149 @@
+# All words of the site around the pages themselves, in Turkish: menu, buttons, home page, 3D map.
+# (The pages are the Markdown files, the bill calculator's words are in _data/calculator/.)
+# Every language has a file like this with the same entries. How to add a language: _src/README.md.
+
+name: "Türkçe"
+locale: "tr_TR"
+description: "Berlin-Köpenick’teki Wasserstadt Spindlersfeld’de oturanlar için işe yarar bilgiler."
+skip: "İçeriğe geç"
+home_label: "Wasserstadt Spindlersfeld, ana sayfa"
+menu: "Menü"
+close: "Kapat"
+sections_label: "Bölümler"
+nav_foot: "Komşulardan komşulara"
+appearance: "Görünüm"
+system: "Otomatik"
+light: "Açık"
+dark: "Koyu"
+language: "Dil"
+on_this_page: "Bu sayfada"
+footer_history: "Ringbau, W.&nbsp;Spindler çamaşırhane ve boyahanesinin eski ana binası. İşletme 1873’te burada, Spree kıyısında açılmış. <a href=\"https://de.wikipedia.org/wiki/W._Spindler\">Wilhelm Spindler kimdi?</a>"
+footer_contribute: "Komşulardan komşulara. Öneriniz ya da düzeltmeniz varsa <a href=\"mailto:spindlersfeldwasserstadt@gmail.com\">e-postayla</a> veya <a href=\"https://github.com/wasserstadtspindlersfeld/home\">GitHub</a> üzerinden bize yazın."
+# home page
+hello: "Merhaba komşular!"
+hello_lead: "Binamızla ilgili her şey bir arada. Bir pencere seçin."
+hero_alt: "Sonbaharda Ringbau’nun yukarıdan görünüşü, arkada Spree Nehri"
+hero_alt_spring: "İlkbaharda Ringbau’nun yukarıdan görünüşü, ağaçlar çiçek açmış"
+hero_alt_summer: "Yazın Ringbau’nun yukarıdan görünüşü, arkada Spree Nehri"
+hero_alt_winter: "Noel için süslenmiş Ringbau’nun yukarıdan görünüşü"
+santa_again: "Noel Baba bir tur daha atsın"
+news: "Yenilikler"
+news_title: "Para iadesi mi, ek ödeme mi?"
+news_text: "Yeni hesaplayıcımıza sorun. 3, 4 ve 5. bloklar için 2025 fiyatlarıyla hesaplıyor."
+news_go: "Hesapla"
+news_close: "Bu mesajı kapat"
+street_alt: "Binanın önünde komşular"
+map_title: "Bina haritası"
+map_lead: "Burası bizim bina. İsterseniz çevirin, isterseniz sallayın. Bir daire numarası yazın, bina o bloğa dönsün."
+map_open: "Büyük haritayı aç"
+globe_alt: "Kar küresinin içinde binanın küçük bir maketi"
+globe_shake: "Kar küresini salla"
+join_title: "Eksik bir şey mi gördünüz?"
+join_text: "Bu sayfayı burada oturan komşular hazırlıyor. Binadakilerin işine yarayacak bir şey biliyorsanız bize e-posta atın ya da WhatsApp grubuna yazın, hemen ekleyelim."
+join_mail: "E-posta yaz"
+join_coffee: "Bir kahve ısmarla"
+join_phone: "Bu sayfayı telefonunuza ekleyin"
+find_door: "Daire<br>bul"
+wing: "Blok"
+floor: "Kat"
+door: "Daire"
+show_on_map: "Haritada göster"
+door_help: "Daire numarası <b>blok.kat.daire</b> sırasıyla yazılır. Örneğin 1.2.3: 1. blok, 2. kat, 3 numaralı daire."
+# 3D map
+b3d_title: "Binamız 3 boyutlu"
+b3d_lead: "Bir bloğa dokunun ya da daire numarası yazın, hangi blokta ve kaçıncı katta olduğunu görün. Bağlantıyı misafirlerinize de gönderebilirsiniz."
+b3d_canvas: "Binanın dokuz bloğuyla 3 boyutlu modeli. Modele dokunmak yerine altındaki blok düğmelerini de kullanabilirsiniz."
+b3d_night: "Gece görünümü"
+b3d_zoom_in: "Yakınlaştır"
+b3d_zoom_out: "Uzaklaştır"
+b3d_reset: "Bütün binayı göster"
+b3d_hint_touch: "Sürükleyince döner · iki parmakla yakınlaşır"
+b3d_hint_mouse: "Sürükleyince döner · Ctrl’ye basıp kaydırınca yakınlaşır"
+b3d_hint_wheel: "Yakınlaştırmak için Ctrl (veya ⌘) tuşunu basılı tutup kaydırın"
+b3d_floors: "Kat"
+b3d_pick_floor: "Kat seçin"
+b3d_loading: "Bina yükleniyor…"
+b3d_fallback: "Tarayıcınız 3 boyutlu haritayı gösteremiyor. Blok düğmeleri yine de çalışıyor, düz harita da sayfanın aşağısında."
+b3d_empty: "Modelde bir bloğa dokunun, renkli blok düğmelerinden birini seçin ya da daire numarası yazın."
+b3d_find: "Daire bul"
+b3d_show: "Göster"
+b3d_help: "Daire numarası <b>blok.kat.daire</b> sırasıyla yazılır. Örneğin 1.2.3: 1. blok, 2. kat, 3 numaralı daire. Zemin katın numarası 0."
+b3d_wings: "Bloklar"
+b3d_legend: "Blokların renkleri basılı haritalardakiyle aynı. Her renk adını bir boyadan alıyor, eski Spindler boyahanesine selam olsun diye."
+b3d_laundry: "Çamaşırhaneler"
+b3d_noscript: "3 boyutlu harita JavaScript olmadan çalışmıyor. Düz harita sayfanın aşağısında."
+
+choose_language: "Dilinizi seçin"
+translation_note: "Bu sayfayı bir bilgisayar programı çevirdi. Kulağınıza tuhaf gelen bir yer olursa <a href=\"mailto:spindlersfeldwasserstadt@gmail.com\">bize yazın</a>, seve seve düzeltelim."
+# small words on links and buttons
+call: "Ara"
+email: "E-posta"
+calendar: "Takvim"
+pdf: "PDF"
+map: "Harita"
+open: "Aç"
+open_calculator: "Hesaplayıcıyı aç"
+calculator_title: "Fatura hesaplayıcı"
+calculator_kicker: "Yıllık faturanız"
+# messages when a door number can't be read
+door_empty: "1.2.3 gibi bir daire numarası ya da sadece blok numarası yazın."
+door_digits: "Daire numarasında sadece rakam olur, 1.2.3 gibi (blok, kat, daire)."
+door_shape: "Daire numarası 1.2.3 gibi olur: blok, kat, daire."
+door_wing: "Bloklar 1’den 9’a kadar."
+door_top: "Modelde en üst kat {max}. kat. O yüzden {floor}. katı da en üstte gösteriyoruz."
+# the card on the 3D map
+card_entrance: "Bina girişi"
+card_for_door: "{doors} numaralı daire için"
+card_for_doors: "{doors} numaralı daireler için"
+card_door: "daire"
+card_pick_floor: "Yerini görmek için modelin altından bir kat seçin."
+card_share: "Bu yeri paylaş"
+card_copy: "Bağlantıyı kopyala"
+card_copied: "Bağlantı kopyalandı"
+card_clear: "Temizle"
+card_colour: "Blok rengi"
+card_laundry: "Çamaşırhane"
+card_laundry_plate: "Çamaşır"
+card_at: "Giriş: {where}"
+card_laundry_at: "Çamaşırhane, giriş: {where}"
+card_washers: "Çamaşır makinesi"
+card_dryers: "Kurutma makinesi"
+card_vending: "Otomat"
+card_none: "Yok"
+
+# The menu. title: as short as possible (seven of them stand side by side), kicker: the small words above a
+# page's title, blurb: one line for the menu on phones.
+sections:
+  contacts: { title: "İletişim", kicker: "Kimi aramalı?", blurb: "Bock Hausservice, Hilpert Hausverwaltung, ROMI" }
+  questions: { title: "Sorular", kicker: "Bilmekte fayda var", blurb: "Boya, çöp günleri, kalorifer, büyük eşya taşıma" }
+  heating: { title: "Isınma", kicker: "Yıllık faturanız", blurb: "Faturada ne yazıyor, 2025 rakamları, hesaplayıcı" }
+  map: { title: "Harita", kicker: "Neresi nerede?", blurb: "Bloklar, katlar, girişler ve çamaşırhaneler, 3 boyutlu" }
+  nearby: { title: "Yakınımızda", kicker: "İki adım ötede", blurb: "Doktorlar, veterinerler, fotokopi, geri dönüşüm" }
+  manuals: { title: "Kılavuzlar", kicker: "Ev aletleri", blurb: "Çamaşır makinesi, buzdolabı, mikrodalga, görüntülü diyafon, klima" }
+  smart: { title: "Akıllı ev", kicker: "Fikirler", blurb: "Daireniz için kamera ve kapı sensörü setleri" }
+
+# The signs under the windows on the home page. title: a plain name that says what is there (at most about 24 letters),
+# line: one more line where the sign is big enough (at most 34 letters).
+windows:
+  contacts: { title: "Arıza ve iletişim", line: "Bir şey bozulunca kimi aramalı?" }
+  garbage: { title: "Çöp günleri", line: "Hangi çöp hangi gün toplanıyor?" }
+  heating: { title: "Isınma giderleri", line: "Yıllık faturanız ve hesaplayıcı" }
+  questions: { title: "Sorular ve cevaplar", line: "Anahtar, kalorifer, internet, boya" }
+  map: { title: "Bina haritası", line: "Daire veya çamaşırhane bulun" }
+  nearby: { title: "Doktorlar ve dükkânlar", line: "Veteriner, fotokopi, geri dönüşüm" }
+  manuals: { title: "Kullanma kılavuzları", line: "Buzdolabı, çamaşır makinesi, klima" }
+  smart: { title: "Akıllı ev fikirleri", line: "Kameralar ve kapı sensörleri" }
+
+# The building: floors from the ground up, the dye and the place of wings 1 to 9, other places
+floors: ["Zemin kat", "1. kat", "2. kat", "3. kat", "4. kat"]
+wings:
+  - { dye: "Safran", where: "Kuzeybatı köşesi, Adolf-Heyden-Straße üzerinde" }
+  - { dye: "Kökboya kırmızısı", where: "Kuzey cephesi, Carl-Spindler-Straße üzerinde" }
+  - { dye: "Liken moru", where: "Kuzey cephesinin ortası ve doğusu, Carl-Spindler-Straße üzerinde" }
+  - { dye: "Çivit otu mavisi", where: "Kuzeydoğu köşesi, Spree Nehri’ne bakıyor" }
+  - { dye: "Muhabbet çiçeği sarısı", where: "Avlunun içinde, kuzey cephesine bitişik" }
+  - { dye: "Malakit yeşili", where: "Doğu cephesi, Spree Nehri’ne bakıyor" }
+  - { dye: "Kateşu kahverengisi", where: "Güney cephesinin doğu yarısı, Henriette-Lustig-Straße üzerinde" }
+  - { dye: "Fuksin", where: "Güney cephesinin batı yarısı, Henriette-Lustig-Straße üzerinde" }
+  - { dye: "Prusya mavisi", where: "Güneybatı köşesi, Adolf-Heyden-Straße üzerinde" }
+places: { garage: "kapalı otopark", coffee: "Kahve ve çay", snacks: "Atıştırmalık" }

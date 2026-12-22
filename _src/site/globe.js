@@ -3,6 +3,7 @@
 // sheets of 3 x 3, once by day and once at night. The snow is drawn here, between the building and the glass.
 // Typing a door number in the door search turns the building until that wing is in front, and names it.
 import { parseDoor } from '../building-3d/door.js';
+import { say } from './words.js';
 
 const FRAMES = 36, SHEET = 9, SIDE = 640;
 const BASE = 0.62; // how far the building was already turned in the first picture (radians)
@@ -14,7 +15,7 @@ const { atan2, cos, sin, hypot, PI, min, max, round, random, sqrt } = Math;
 
 export function startGlobe(globe, input) {
   const view = globe.querySelector('.globe-view'), house = globe.querySelector('.globe-house'), pin = globe.querySelector('.globe-pin'), button = globe.querySelector('.globe-shake');
-  const { pictures, wing: word } = globe.dataset, wings = JSON.parse(globe.dataset.wings), entrances = JSON.parse(globe.dataset.entrances);
+  const { pictures } = globe.dataset, wings = JSON.parse(globe.dataset.wings), entrances = JSON.parse(globe.dataset.entrances);
   const page = document.documentElement, dusk = matchMedia('(prefers-color-scheme: dark)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
   const canvas = () => { const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); return c; };
   const model = canvas(), air = canvas();
@@ -189,7 +190,7 @@ export function startGlobe(globe, input) {
     if (marked) {
       const w = wings.find((o) => o.n === door.wing), has = (o) => (o.doors || []).some((d) => d.wing === door.wing && d.door === door.door);
       const entrance = entrances.find(has) || entrances.find((o) => o.wings.includes(door.wing));
-      pin.textContent = `${word} ${door.wing}${entrance ? ` · ${entrance.label}` : ''}`;
+      pin.textContent = `${say('wing')} ${door.wing}${entrance ? ` · ${entrance.label}` : ''}`;
       pin.style.setProperty('--dye', w.color);
       pin.style.setProperty('--dye-ink', w.ink);
       const towards = (atan2(CENTRE[1] - marked[1], marked[0] - CENTRE[0]) * 180) / PI, want = -90 - towards - (BASE * 180) / PI + (door.wing === 5 ? 40 : 0);

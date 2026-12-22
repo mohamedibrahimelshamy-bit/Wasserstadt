@@ -6,10 +6,15 @@ const bill = {
     return Math.round((value + Number.EPSILON) * 100) / 100;
   },
 
+  // Arabic and Hindi digits, for keyboards that type those
+  plain: function (raw) {
+    return String(raw == null ? '' : raw).replace(/[\u0660-\u0669\u06f0-\u06f9\u0966-\u096f]/g, (c) => c.charCodeAt(0) - (c < '\u06f0' ? 0x660 : c < '\u0966' ? 0x6f0 : 0x966)).replace(/\u066b/g, ',').replace(/\u066c/g, '.');
+  },
+
   // Reads a number the way people copy it from a statement, a contract or a meter, German or English:
   // "2.923,000", "2,923.5", "119,800", "62.5", "1.665,00 €". Returns null when there is no number.
   number: function (raw, unit) {
-    const s = String(raw == null ? '' : raw).replace(/[^0-9.,-]/g, '');
+    const s = bill.plain(raw).replace(/[^0-9.,-]/g, '');
     if (!/[0-9]/.test(s) || /-/.test(s)) return null;
     const last = Math.max(s.lastIndexOf('.'), s.lastIndexOf(','));
     if (last < 0) return Number(s);
@@ -30,8 +35,8 @@ const bill = {
 
   // "4.1.2", "4,1,2", "412" or "wing 4": the wing is the first digit
   wingOfDoor: function (raw) {
-    const s = String(raw || '').trim().toLowerCase().replace(/^(wing|flügel|fluegel|fl\.?|door|tür|tuer)\s*/, '');
-    return /^[1-9]([^0-9a-zäöüß]|[0-9]|$)/.test(s) && !/[a-zäöüß]/.test(s) ? Number(s[0]) : null;
+    const s = bill.plain(raw).trim().toLowerCase().replace(/^(wing|flügel|fluegel|fl\.?|door|tür|tuer)\s*|^[\p{L}\p{M}]+[.:\s]+/u, '');
+    return /^[1-9]([^0-9\p{L}]|[0-9]|$)/u.test(s) && !/\p{L}/u.test(s) ? Number(s[0]) : null;
   },
 
   // The years there are prices for, newest first

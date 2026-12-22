@@ -1,5 +1,5 @@
 #!/bin/bash
-# Renders every picture of the house front and the snow globe into ./out, four at a time (about an hour on four
+# Renders every picture of the house front, the snow globe and the landmarks of the languages into ./out, four at a time (about an hour on four
 # processors), then writes the files the site uses. Run it in an empty folder, with Blender's Python module installed:
 #   python3 -m venv bl && bl/bin/pip install bpy numpy pillow fonttools brotli && PATH=$PWD/bl/bin:$PATH bash <repo>/_src/front/render.sh
 here=$(cd "$(dirname "$0")" && pwd); site=$here/../..
@@ -14,5 +14,7 @@ python -c "from fontTools.ttLib import TTFont; t = TTFont('$site/assets/fonts/d-
     for season in winter summer; do echo "street.py roof $season $light 576 48 1"; done
     for two in broken,bins money,works door,doctor smart,ask; do echo "windows.py $two $light 576 40 1"; echo "windows.py $two $light 576 40 1 plain"; done
   done
+  for language in de en tr uk ar pl ru vi hi es; do echo "landmarks.py $language 520 20 1 0 12"; echo "landmarks.py $language 520 20 1 12 24"; done
 } | xargs -P 4 -I{} sh -c "python $here/{}"
 python "$here/pictures.py" out "$site/assets/img"
+python "$here/landmark_pictures.py" out/landmarks "$site/assets/img/landmarks"
