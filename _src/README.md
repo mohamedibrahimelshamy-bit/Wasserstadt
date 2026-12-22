@@ -15,6 +15,7 @@ npm run build
 - `site/site.js`: the menu button, tables and the "Find a door" box on the home page
 - `site/seasons.js`: what moves in each season (snow, rain and fluff in the air, drops on the photo's glass, light and shade that drift)
 - `site/globe.js`: the snow globe on the home page, that turns and can be shaken; built into `assets/js/globe.js`, which is fetched when somebody comes near it
+- `site/windows.js`: plays the films behind the windows of the house front; `site/film.js` picks the right file and shows films with a see-through background
 - `site/voyage.js`: the change from one language to another (see "The languages")
 - `site/words.js`: hands the words of the page's language to the scripts
 - `site/santa.js`, `santa/`: the Santa who flies out of the Christmas photo, until 1 January 2027 (see below)
@@ -50,11 +51,12 @@ make a landmark for it (below). If its letters are not in our fonts, add one to 
 
 When somebody changes the language, its landmark flies in, turns around once and says hello, while the new page loads
 behind it; the page opens at the same place where they were reading. The landmarks are modelled in
-`front/landmarks.py`: one function per language, 24 pictures of one turn. People who asked their device for less
-motion simply get the other page.
+`front/landmarks.py`: one function per language. One turn is a film of 1.8 seconds with 60 pictures a second, so that
+it runs smoothly; `site/film.js` shows it with a see-through background. People who asked their device for less motion
+simply get the other page.
 
 ```bash
-cd _src/front && python landmarks.py tr 520 20 1 0 24 && python landmark_pictures.py out/landmarks ../../assets/img/landmarks
+cd _src/front && python landmarks.py tr 520 20 1 0 108 && python film_files.py landmarks out/landmarks ../../assets   # needs ffmpeg
 ```
 
 ## The seasons
@@ -92,6 +94,13 @@ as objects did not hold up at the size they appear, so there are none.
 The windows of the house front are the menu of the home page. What is written on the signs, and where each window
 leads, is in `_data/i18n/` and `_data/front.yml`. The front has snow on it in winter, tulips,
 geraniums or pumpkins on the window sills in the other seasons, and lights in the evening in the dark appearance.
+
+Every window is also a short film: the lamp goes on, the dog gives a high five. It plays when somebody scrolls the
+window into view, while the mouse, a finger or the keyboard is on it, and now and then while somebody moves about the page
+(`site/windows.js`). It starts and ends with the still picture. What happens when is in the function `act(t)` of each scene
+in `front/windows.py`, with `t` in seconds from 0 to 4; at 0 and at 4 everything has to be in its first place. To try a
+change quickly, small and rough: `python films.py doctor 288 6 2 10 0 240` renders every tenth picture.
+
 The building in the snow globe has the shape of the 3D map (`building-3d/geometry.js`), seen from 36 sides.
 
 All pictures are modelled and rendered by the scripts in `front/`, with Blender's Python module. They only need
@@ -101,8 +110,10 @@ running again to change a picture (`front/render.sh` says how, and renders all o
 - `front/windows.py`: the eight windows and what goes on behind them
 - `front/street.py`: the street, the roof and the flower boxes, for every season
 - `front/globe.py`: the building from all sides, the glass and the foot of the snow globe
-- `front/landmarks.py`, `front/landmark_pictures.py`: the landmarks of the languages
+- `front/films.py`: the films behind the windows, by day and by night
+- `front/landmarks.py`: the landmarks of the languages
 - `front/pictures.py`: turns the renders into the files in `assets/img/front/` and `assets/img/globe/`
+- `front/film_files.py`: writes the films in `assets/film/` (with ffmpeg) and puts the same room into the still pictures
 
 ## Santa, until 1 January 2027
 

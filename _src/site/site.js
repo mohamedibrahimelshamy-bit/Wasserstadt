@@ -5,6 +5,7 @@ import { startSeasons } from './seasons.js';
 import { startSanta } from './santa.js';
 import { say } from './words.js';
 import { startLanguages, arrive } from './voyage.js';
+import { startWindows } from './windows.js';
 
 document.documentElement.classList.add('js');
 
@@ -309,4 +310,5 @@ if (globe && 'IntersectionObserver' in window) {
 startSeasons();
 startSanta();
 startLanguages();
+startWindows();
 arrive();

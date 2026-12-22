@@ -2,14 +2,10 @@
 import os, sys, math
 import numpy as np
 from PIL import Image, ImageFilter
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from whiter import bright
 OUT, IMG = sys.argv[1], sys.argv[2]
 missing = []
 def newer(src, dst): return not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src)
-def bright(im):  # snow by day: rendered a soft grey, but on a light page it has to be as white as the page
-    a = np.asarray(im.convert('RGBA')).astype(float); c = a[..., :3]/255; top, low = c.max(-1), c.min(-1)
-    step = lambda x, lo, hi: np.clip((x-lo)/(hi-lo), 0, 1)**2*(3-2*np.clip((x-lo)/(hi-lo), 0, 1))
-    w = (step(top, .5, .78)*(1-step((top-low)/np.maximum(top, .01), .07, .2)))[..., None]
-    a[..., :3] = 255*(c*(1-w)+(1-(1-c)**1.75)*w); out = Image.fromarray(a.clip(0, 255).astype('uint8')); return out if im.mode == 'RGBA' else out.convert('RGB')
 def load(name):
     p = f'{OUT}/{name}.png'
     if not os.path.exists(p): missing.append(name); return None, p

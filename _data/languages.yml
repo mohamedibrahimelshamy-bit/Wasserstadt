@@ -3,14 +3,16 @@
 # name: what the language calls itself. numbers: how the calculator writes numbers.
 # dir: rtl for languages written from right to left. fonts: files to load first (assets/fonts/), if not our usual DIN.
 # landmark, place: what is shown for a moment when somebody changes to this language,
-# assets/img/landmarks/<code>.webp and <code>-turn.webp (made by _src/front/landmarks.py).
-- { code: de, name: Deutsch, numbers: de-DE, landmark: Brandenburger Tor, place: Berlin }
-- { code: en, name: English, numbers: en-GB, landmark: Big Ben, place: London }
-- { code: tr, name: Türkçe, numbers: tr-TR, landmark: Galata Kulesi, place: İstanbul, fonts: "barlow-latin-400,barlow-latin-800" }
-- { code: uk, name: Українська, numbers: uk-UA, landmark: Софійський собор, place: Київ, fonts: "sofia-sans-cyrillic-400,sofia-sans-cyrillic-800" }
-- { code: ar, name: العربية, numbers: ar-EG-u-nu-latn, dir: rtl, landmark: أهرامات الجيزة, place: مصر, fonts: "ibm-plex-sans-arabic-arabic-400,ibm-plex-sans-arabic-arabic-700" }
-- { code: pl, name: Polski, numbers: pl-PL, landmark: Kościół Mariacki, place: Kraków, fonts: "barlow-latin-400,barlow-latin-800" }
-- { code: ru, name: Русский, numbers: ru-RU, landmark: Дворцовый мост, place: Санкт-Петербург, fonts: "sofia-sans-cyrillic-400,sofia-sans-cyrillic-800" }
-- { code: vi, name: Tiếng Việt, numbers: vi-VN, landmark: Vịnh Hạ Long, place: Quảng Ninh, fonts: "barlow-latin-400,barlow-latin-800,barlow-vietnamese-400,barlow-vietnamese-800" }
-- { code: hi, name: हिन्दी, numbers: en-IN, landmark: ताज महल, place: आगरा, fonts: "mukta-devanagari-400,mukta-devanagari-700" }
-- { code: es, name: Español, numbers: es-ES, landmark: Sagrada Família, place: Barcelona }
+# assets/img/landmarks/<code>.webp and <code>-large.webp, assets/film/landmarks/<code>.* (made by _src/front/landmarks.py).
+# lift: how far up the small picture moves, in % of its height, to sit in the middle of the round button
+# (film_files.py works it out).
+- { code: de, name: Deutsch, numbers: de-DE, lift: 7, landmark: Brandenburger Tor, place: Berlin }
+- { code: en, name: English, numbers: en-GB, lift: 2, landmark: Big Ben, place: London }
+- { code: tr, name: Türkçe, numbers: tr-TR, lift: 2, landmark: Galata Kulesi, place: İstanbul, fonts: "barlow-latin-400,barlow-latin-800" }
+- { code: uk, name: Українська, numbers: uk-UA, lift: 12, landmark: Софійський собор, place: Київ, fonts: "sofia-sans-cyrillic-400,sofia-sans-cyrillic-800" }
+- { code: ar, name: العربية, numbers: ar-EG-u-nu-latn, dir: rtl, lift: 22, landmark: أهرامات الجيزة, place: مصر, fonts: "ibm-plex-sans-arabic-arabic-400,ibm-plex-sans-arabic-arabic-700" }
+- { code: pl, name: Polski, numbers: pl-PL, lift: 5, landmark: Kościół Mariacki, place: Kraków, fonts: "barlow-latin-400,barlow-latin-800" }
+- { code: ru, name: Русский, numbers: ru-RU, lift: 10, landmark: Дворцовый мост, place: Санкт-Петербург, fonts: "sofia-sans-cyrillic-400,sofia-sans-cyrillic-800" }
+- { code: vi, name: Tiếng Việt, numbers: vi-VN, lift: 13, landmark: Vịnh Hạ Long, place: Quảng Ninh, fonts: "barlow-latin-400,barlow-latin-800,barlow-vietnamese-400,barlow-vietnamese-800" }
+- { code: hi, name: हिन्दी, numbers: en-IN, lift: 15, landmark: ताज महल, place: आगरा, fonts: "mukta-devanagari-400,mukta-devanagari-700" }
+- { code: es, name: Español, numbers: es-ES, lift: 6, landmark: Sagrada Família, place: Barcelona }
