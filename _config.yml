@@ -32,19 +32,26 @@ defaults:
     values: { places: true }
   - scope: { path: "smart_home/smart_home_ideas.md" }
     values: { toc: true }
-  # the German pages: the same pages under de/, with lang: de
-  - scope: { path: "de" }
-    values: { lang: de }
-  - scope: { path: "de/readme.md" }
+  # the other languages: the same pages in a folder each, de/, tr/ ... (_data/languages.yml)
+  - scope: { path: "*/readme.md" }
     values: { layout: home }
-  - scope: { path: "de/maps/maps.md" }
+  - scope: { path: "*/maps/maps.md" }
     values: { layout: map }
-  - scope: { path: "de/faq/faq.md" }
+  - scope: { path: "*/faq/faq.md" }
     values: { accordion: true }
-  - scope: { path: "de/locations/locations.md" }
+  - scope: { path: "*/locations/locations.md" }
     values: { places: true }
-  - scope: { path: "de/smart_home/smart_home_ideas.md" }
+  - scope: { path: "*/smart_home/smart_home_ideas.md" }
     values: { toc: true }
+  - { scope: { path: "de" }, values: { lang: de } }
+  - { scope: { path: "tr" }, values: { lang: tr } }
+  - { scope: { path: "uk" }, values: { lang: uk } }
+  - { scope: { path: "ar" }, values: { lang: ar } }
+  - { scope: { path: "pl" }, values: { lang: pl } }
+  - { scope: { path: "ru" }, values: { lang: ru } }
+  - { scope: { path: "vi" }, values: { lang: vi } }
+  - { scope: { path: "hi" }, values: { lang: hi } }
+  - { scope: { path: "es" }, values: { lang: es } }
 
 exclude:
   - _src

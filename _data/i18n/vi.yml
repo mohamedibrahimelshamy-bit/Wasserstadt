@@ -1,0 +1,150 @@
+# All words of the site around the pages themselves, in Vietnamese: menu, buttons, home page, 3D map.
+# (The pages are the Markdown files, the bill calculator's words are in _data/calculator/.)
+# Every language has a file like this with the same entries. How to add a language: _src/README.md.
+# Floors: "tầng trệt" is floor 0, "lầu 1" the one above it. Never write "tầng 1": in the north of Vietnam that is the ground floor.
+
+name: "Tiếng Việt"
+locale: "vi_VN"
+description: "Những điều cần biết cho bà con sống ở Wasserstadt Spindlersfeld, Berlin-Köpenick."
+skip: "Vào thẳng nội dung"
+home_label: "Wasserstadt Spindlersfeld, trang chủ"
+menu: "Menu"
+close: "Đóng"
+sections_label: "Các mục"
+nav_foot: "Do hàng xóm cùng nhau góp nhặt"
+appearance: "Giao diện"
+system: "Theo máy"
+light: "Sáng"
+dark: "Tối"
+language: "Ngôn ngữ"
+on_this_page: "Trong trang này"
+footer_history: "Ringbau ngày xưa là tòa nhà chính của xưởng giặt nhuộm W.&nbsp;Spindler, mở ở đây, bên sông Spree, từ năm 1873. <a href=\"https://de.wikipedia.org/wiki/W._Spindler\">Wilhelm Spindler là ai?</a>"
+footer_contribute: "Trang này do hàng xóm cùng nhau góp nhặt. Có ý hay hoặc thấy chỗ nào sai thì cứ gửi <a href=\"mailto:spindlersfeldwasserstadt@gmail.com\">email</a> hay báo trên <a href=\"https://github.com/wasserstadtspindlersfeld/home\">GitHub</a> nhé."
+# home page
+hello: "Chào bà con lối xóm!"
+hello_lead: "Cần biết gì về tòa nhà mình, ở đây có cả. Chọn một ô cửa sổ rồi vào xem nhé."
+hero_alt: "Ringbau nhìn từ trên cao vào mùa thu, phía sau là sông Spree"
+hero_alt_spring: "Ringbau nhìn từ trên cao vào mùa xuân, cây cối nở hoa"
+hero_alt_summer: "Ringbau nhìn từ trên cao vào mùa hè, phía sau là sông Spree"
+hero_alt_winter: "Ringbau nhìn từ trên cao, đã trang hoàng đón Giáng sinh"
+santa_again: "Cho ông già Noel bay thêm vòng nữa"
+news: "Có gì mới"
+news_title: "Được hoàn tiền hay phải trả thêm?"
+news_text: "Tính thử là biết, có sẵn giá năm 2025 cho dãy 3 đến dãy 5."
+news_go: "Tính thử"
+news_close: "Đóng tin này"
+street_alt: "Hàng xóm đứng trước nhà"
+map_title: "Sơ đồ tòa nhà"
+map_lead: "Đây là tòa nhà mình. Xoay được, lắc cũng được. Nhập số căn hộ vào là quả cầu tự quay tới dãy đó."
+map_open: "Mở sơ đồ lớn"
+globe_alt: "Mô hình nhỏ của tòa nhà trong quả cầu tuyết"
+globe_shake: "Lắc quả cầu tuyết"
+join_title: "Còn thiếu gì thì nhắn nhé"
+join_text: "Trang này do chính người sống ở đây làm. Biết chuyện gì mà hàng xóm cũng nên biết thì cứ gửi email hoặc nhắn vào nhóm WhatsApp, sẽ có người thêm vào đây."
+join_mail: "Viết email"
+join_coffee: "Mời cà phê thay lời cảm ơn"
+join_phone: "Đưa trang này ra màn hình điện thoại"
+find_door: "Tìm<br>căn hộ"
+wing: "Dãy"
+floor: "Lầu"
+door: "Căn"
+show_on_map: "Xem trên sơ đồ"
+door_help: "Số căn hộ gồm <b>dãy.lầu.căn</b>. Ví dụ 1.2.3 là dãy 1, lầu 2, căn 3. Số 0 là tầng trệt, lầu 1 là tầng ngay phía trên (miền Bắc gọi là tầng 2)."
+# 3D map
+b3d_title: "Xem tòa nhà bằng hình 3D"
+b3d_lead: "Bấm vào một dãy hoặc nhập số căn hộ là thấy ngay ở dãy nào, lầu mấy. Có khách đến chơi thì gửi link cho họ."
+b3d_canvas: "Mô hình 3D của tòa nhà với chín dãy. Các nút chọn dãy bên dưới cũng có tác dụng như bấm vào mô hình."
+b3d_night: "Cảnh ban đêm"
+b3d_zoom_in: "Phóng to"
+b3d_zoom_out: "Thu nhỏ"
+b3d_reset: "Xem cả tòa nhà"
+b3d_hint_touch: "Kéo để xoay · chụm hai ngón để phóng to, thu nhỏ"
+b3d_hint_mouse: "Kéo để xoay · giữ Ctrl và lăn chuột để phóng to, thu nhỏ"
+b3d_hint_wheel: "Giữ Ctrl (hoặc ⌘) và lăn chuột để phóng to, thu nhỏ"
+b3d_floors: "Lầu"
+b3d_pick_floor: "Chọn lầu"
+b3d_loading: "Đang tải sơ đồ…"
+b3d_fallback: "Trình duyệt này không hiện được hình 3D. Các nút chọn dãy vẫn dùng được, còn sơ đồ dạng ảnh thì ở phía dưới trang này."
+b3d_empty: "Bấm vào một dãy trên mô hình, chọn một nút màu hoặc nhập số căn hộ."
+b3d_find: "Tìm căn hộ"
+b3d_show: "Xem"
+b3d_help: "Số căn hộ gồm <b>dãy.lầu.căn</b>. Ví dụ 1.2.3 là dãy 1, lầu 2, căn 3. Số 0 là tầng trệt, lầu 1 là tầng ngay phía trên (miền Bắc gọi là tầng 2)."
+b3d_wings: "Các dãy"
+b3d_legend: "Màu của các dãy giống như trên sơ đồ in. Mỗi màu mang tên một loại thuốc nhuộm, để nhớ về xưởng nhuộm Spindler ngày xưa."
+b3d_laundry: "Phòng giặt"
+b3d_noscript: "Sơ đồ 3D cần bật JavaScript mới xem được. Sơ đồ dạng ảnh ở phía dưới trang này."
+
+choose_language: "Chọn ngôn ngữ"
+translation_note: "Trang này dịch sang tiếng Việt bằng máy, nên chắc có chỗ nghe chưa xuôi tai. Thấy câu nào lạ thì <a href=\"mailto:spindlersfeldwasserstadt@gmail.com\">nhắn một tiếng</a> để sửa lại cho hay nhé, cảm ơn nhiều!"
+# small words on links and buttons
+call: "Gọi"
+email: "Email"
+calendar: "Lịch"
+pdf: "PDF"
+map: "Bản đồ"
+open: "Mở"
+open_calculator: "Vào tính thử"
+calculator_title: "Tính thử tiền sưởi và phụ phí"
+calculator_kicker: "Quyết toán hằng năm"
+# messages when a door number can't be read
+door_empty: "Nhập số căn hộ, ví dụ 1.2.3, hoặc chỉ nhập số của dãy cũng được."
+door_digits: "Số căn hộ chỉ có chữ số thôi, ví dụ 1.2.3 (dãy, lầu, căn)."
+door_shape: "Số căn hộ có dạng 1.2.3, tức là dãy, lầu, căn."
+door_wing: "Tòa nhà chỉ có dãy 1 đến dãy 9 thôi."
+door_top: "Mô hình chỉ vẽ từ 0 (tầng trệt) đến lầu {max}, nên lầu {floor} tạm hiện ở tầng trên cùng."
+# the card on the 3D map
+card_entrance: "Lối vào"
+card_for_door: "dành cho căn {doors}"
+card_for_doors: "dành cho các căn {doors}"
+card_door: "căn"
+card_pick_floor: "Chọn lầu ở bên dưới mô hình là thấy ngay nằm chỗ nào."
+card_share: "Gửi vị trí này"
+card_copy: "Sao chép link"
+card_copied: "Đã sao chép link"
+card_clear: "Bỏ chọn"
+card_colour: "Màu của dãy"
+card_laundry: "Phòng giặt"
+card_laundry_plate: "Phòng giặt"
+card_at: "Ở lối vào {where}"
+card_laundry_at: "Phòng giặt ở lối vào {where}"
+card_washers: "Máy giặt"
+card_dryers: "Máy sấy"
+card_vending: "Máy bán tự động"
+card_none: "Không có"
+
+# The menu. title: as short as possible (seven of them stand side by side), kicker: the small words above a
+# page's title, blurb: one line for the menu on phones.
+sections:
+  contacts: { title: "Liên hệ", kicker: "Cần gì thì gọi ai", blurb: "Bock Hausservice, Hilpert Hausverwaltung, ROMI" }
+  questions: { title: "Hỏi đáp", kicker: "Chuyện thường gặp", blurb: "Sơn tường, lịch đổ rác, sưởi, chở đồ cồng kềnh" }
+  heating: { title: "Tiền sưởi", kicker: "Quyết toán hằng năm", blurb: "Tiền tính ra sao, số liệu năm 2025, trang tính thử" }
+  map: { title: "Sơ đồ", kicker: "Tìm đường trong nhà", blurb: "Tìm dãy, lầu, lối vào hay phòng giặt trên hình 3D" }
+  nearby: { title: "Quanh đây", kicker: "Ngay gần nhà", blurb: "Bác sĩ, thú y, chỗ in tài liệu, chỗ nhận đồ cũ" }
+  manuals: { title: "Hướng dẫn", kicker: "Đồ điện trong nhà", blurb: "Máy giặt, tủ lạnh, lò vi sóng, chuông cửa có hình, điều hòa" }
+  smart: { title: "Nhà thông minh", kicker: "Vài ý tưởng", blurb: "Camera và cảm biến cửa cho căn hộ" }
+
+# The signs under the windows on the home page. title: a plain name that says what is there (at most about 24 letters),
+# line: one more line where the sign is big enough (at most 34 letters).
+windows:
+  contacts: { title: "Liên hệ và sửa chữa", line: "Hỏng hóc thì gọi cho ai" }
+  garbage: { title: "Lịch đổ rác", line: "Thùng nào lấy vào ngày nào" }
+  heating: { title: "Tiền sưởi", line: "Đọc quyết toán và tính thử" }
+  questions: { title: "Hỏi đáp", line: "Chìa khóa, sưởi, mạng, sơn tường" }
+  map: { title: "Sơ đồ tòa nhà", line: "Tìm căn hộ hoặc phòng giặt" }
+  nearby: { title: "Bác sĩ, cửa hàng gần nhà", line: "Có cả thú y, chỗ in, chỗ bỏ đồ cũ" }
+  manuals: { title: "Hướng dẫn dùng đồ điện", line: "Máy giặt, tủ lạnh, chuông cửa" }
+  smart: { title: "Ý tưởng nhà thông minh", line: "Camera và cảm biến cửa" }
+
+# The building: floors from the ground up, the dye and the place of wings 1 to 9, other places
+floors: ["tầng trệt", "lầu 1", "lầu 2", "lầu 3", "lầu 4"]
+wings:
+  - { dye: "Vàng nghệ tây", where: "Góc tây bắc, dọc Adolf-Heyden-Straße" }
+  - { dye: "Đỏ thiên thảo", where: "Phía bắc, dọc Carl-Spindler-Straße" }
+  - { dye: "Tím địa y", where: "Phía bắc, từ giữa sang phía đông, dọc Carl-Spindler-Straße" }
+  - { dye: "Xanh chàm", where: "Góc đông bắc, nhìn ra sông Spree" }
+  - { dye: "Vàng mộc tê", where: "Trong sân, nối với phía bắc" }
+  - { dye: "Xanh malachit", where: "Phía đông, nhìn ra sông Spree" }
+  - { dye: "Nâu catechu", where: "Phía nam, nửa bên đông, dọc Henriette-Lustig-Straße" }
+  - { dye: "Hồng fuchsin", where: "Phía nam, nửa bên tây, dọc Henriette-Lustig-Straße" }
+  - { dye: "Xanh Phổ", where: "Góc tây nam, dọc Adolf-Heyden-Straße" }
+places: { garage: "hầm để xe", coffee: "Cà phê và trà", snacks: "Đồ ăn vặt" }

@@ -4,6 +4,21 @@ d-din-pro-*.woff2 (D-DIN PRO, by Charles Nix for Datto, a revival of DIN 1451, w
 Copyright (c) 2017, Datto Inc. (fonts@datto.com), with Reserved Font Name D-DIN.
 Converted from the original OTF files to WOFF2 for the web; the font data is otherwise unchanged.
 
+Letters our DIN does not have, for the other languages (WOFF2 files from the Fontsource packages 5.3.1):
+
+barlow-*.woff2 (Barlow, for Turkish, Polish and Vietnamese):
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+sofia-sans-cyrillic-*.woff2 (Sofia Sans, for Russian and Ukrainian):
+Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans)
+Changed: the letter shapes used in Russian and Ukrainian are the standard ones instead of the Bulgarian ones.
+
+mukta-devanagari-*.woff2 (Mukta, for Hindi):
+Copyright (c) 2014, Girish Dalvi, Ek Type. All rights reserved.
+
+ibm-plex-sans-arabic-*.woff2 (IBM Plex Sans Arabic, for Arabic):
+Copyright 2019 IBM Corp. All rights reserved.
+
 They are licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 https://openfontlicense.org

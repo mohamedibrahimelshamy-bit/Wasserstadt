@@ -1,4 +1,4 @@
-# Locations
+# Doctors and shops nearby
 
 This page lists some of the important and useful locations around the area. If you have a recommendation, reach out using one of the methods described in the [Contribution](../readme.md#contribution) section.
 
@@ -50,7 +50,7 @@ Dermatologists. Book early, the next free appointment can be weeks away.
 
 ## Vets / animal clinic
 
-### AniCura Berlin-Biesdorf GbmH
+### AniCura Berlin-Biesdorf GmbH {#anicura-berlin-biesdorf-gbmh}
 
 <img loading="lazy" decoding="async" src="./resources/tierkilnik_biesdorf.webp" alt="tierklinik_biesdorf" width="100%"/>
 
@@ -90,7 +90,7 @@ Just a few pages? Many dm drugstores have self-service photo terminals that also
 A place to take the following kind of garbage:
 - Old batteries (rechargable as well)
 - Electrical devices (laptops, mobile phones, fridges)
-- Household items (matresses, furniture)
+- Household items (mattresses, furniture)
 
 For the complete list, check the official documentation in the link.
 

@@ -1,0 +1,16 @@
+# The languages of the site, in the order of the language menu. How to add one: _src/README.md.
+# code: its short name; English pages are at the top of the site, all others in a folder with this name.
+# name: what the language calls itself. numbers: how the calculator writes numbers.
+# dir: rtl for languages written from right to left. fonts: files to load first (assets/fonts/), if not our usual DIN.
+# landmark, place: what is shown for a moment when somebody changes to this language,
+# assets/img/landmarks/<code>.webp and <code>-turn.webp (made by _src/front/landmarks.py).
+- { code: de, name: Deutsch, numbers: de-DE, landmark: Brandenburger Tor, place: Berlin }
+- { code: en, name: English, numbers: en-GB, landmark: Big Ben, place: London }
+- { code: tr, name: Türkçe, numbers: tr-TR, landmark: Galata Kulesi, place: İstanbul, fonts: "barlow-latin-400,barlow-latin-800" }
+- { code: uk, name: Українська, numbers: uk-UA, landmark: Софійський собор, place: Київ, fonts: "sofia-sans-cyrillic-400,sofia-sans-cyrillic-800" }
+- { code: ar, name: العربية, numbers: ar-EG-u-nu-latn, dir: rtl, landmark: أهرامات الجيزة, place: مصر, fonts: "ibm-plex-sans-arabic-arabic-400,ibm-plex-sans-arabic-arabic-700" }
+- { code: pl, name: Polski, numbers: pl-PL, landmark: Kościół Mariacki, place: Kraków, fonts: "barlow-latin-400,barlow-latin-800" }
+- { code: ru, name: Русский, numbers: ru-RU, landmark: Дворцовый мост, place: Санкт-Петербург, fonts: "sofia-sans-cyrillic-400,sofia-sans-cyrillic-800" }
+- { code: vi, name: Tiếng Việt, numbers: vi-VN, landmark: Vịnh Hạ Long, place: Quảng Ninh, fonts: "barlow-latin-400,barlow-latin-800,barlow-vietnamese-400,barlow-vietnamese-800" }
+- { code: hi, name: हिन्दी, numbers: en-IN, landmark: ताज महल, place: आगरा, fonts: "mukta-devanagari-400,mukta-devanagari-700" }
+- { code: es, name: Español, numbers: es-ES, landmark: Sagrada Família, place: Barcelona }

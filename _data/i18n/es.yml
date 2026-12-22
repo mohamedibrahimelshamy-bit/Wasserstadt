@@ -1,0 +1,149 @@
+# All words of the site around the pages themselves, in Spanish: menu, buttons, home page, 3D map.
+# (The pages are the Markdown files, the bill calculator's words are in _data/calculator/.)
+# Every language has a file like this with the same entries. How to add a language: _src/README.md.
+
+name: "Español"
+locale: "es_ES"
+description: "Información útil para quienes vivimos en Wasserstadt Spindlersfeld, en Köpenick, Berlín."
+skip: "Ir al contenido"
+home_label: "Wasserstadt Spindlersfeld, página de inicio"
+menu: "Menú"
+close: "Cerrar"
+sections_label: "Secciones"
+nav_foot: "Hecha por y para quienes vivimos aquí"
+appearance: "Apariencia"
+system: "Automático"
+light: "Claro"
+dark: "Oscuro"
+language: "Idioma"
+on_this_page: "En esta página"
+footer_history: "El Ringbau fue el edificio principal de la lavandería y tintorería W.&nbsp;Spindler, que abrió aquí, a orillas del Spree, en 1873. <a href=\"https://de.wikipedia.org/wiki/W._Spindler\">¿Quién fue Wilhelm Spindler?</a>"
+footer_contribute: "Esta página la hacemos quienes vivimos aquí. Si tienes una idea o ves un error, escríbenos un <a href=\"mailto:spindlersfeldwasserstadt@gmail.com\">correo</a> o pásate por <a href=\"https://github.com/wasserstadtspindlersfeld/home\">GitHub</a>."
+# home page
+hello: "¡Hola, vecindario!"
+hello_lead: "Todo sobre nuestro edificio en un solo lugar. Elige una ventana y asómate."
+hero_alt: "El Ringbau en otoño, visto desde arriba, con el Spree al fondo"
+hero_alt_spring: "El Ringbau en primavera, visto desde arriba, con los árboles en flor"
+hero_alt_summer: "El Ringbau en verano, visto desde arriba, con el Spree al fondo"
+hero_alt_winter: "El Ringbau visto desde arriba, decorado para Navidad"
+santa_again: "Ver volar otra vez a Papá Noel"
+news: "Novedades"
+news_title: "¿Te devuelven dinero o te toca pagar?"
+news_text: "Pregúntale a nuestra nueva calculadora. Ya tiene los precios de 2025 para las alas 3 a 5."
+news_go: "Averígualo"
+news_close: "Cerrar este aviso"
+street_alt: "Gente del vecindario delante del edificio"
+map_title: "Mapa del edificio"
+map_lead: "Este es nuestro edificio. Puedes girarlo y agitarlo. Escribe un número de puerta y el edificio girará hasta esa ala."
+map_open: "Abrir el mapa grande"
+globe_alt: "Una maqueta del edificio dentro de una bola de nieve"
+globe_shake: "Agitar la bola de nieve"
+join_title: "¿Falta algo? Cuéntanos"
+join_text: "Esta página la hacemos quienes vivimos aquí. ¿Sabes algo que le pueda servir a más gente del edificio? Mándanos un correo o un mensaje al grupo de WhatsApp y lo añadimos."
+join_mail: "Escribir un correo"
+join_coffee: "Dar las gracias con un café"
+join_phone: "Pon esta página en tu teléfono"
+find_door: "Buscar<br>una puerta"
+wing: "Ala"
+floor: "Piso"
+door: "Puerta"
+show_on_map: "Ver en el mapa"
+door_help: "Los números van así: <b>ala.piso.puerta</b>. El 1.2.3 es el ala 1, piso 2, puerta 3. La planta baja es el piso 0."
+# 3D map
+b3d_title: "El edificio en 3D"
+b3d_lead: "Toca un ala o escribe un número de puerta y verás dónde está. Si esperas visita, puedes mandarle el enlace."
+b3d_canvas: "Modelo en 3D del edificio con sus nueve alas. Los botones de las alas, debajo del modelo, hacen lo mismo que tocarlo."
+b3d_night: "Ver de noche"
+b3d_zoom_in: "Acercar"
+b3d_zoom_out: "Alejar"
+b3d_reset: "Ver todo el edificio"
+b3d_hint_touch: "Arrastra para girar · pellizca para acercar"
+b3d_hint_mouse: "Arrastra para girar · Ctrl y rueda para acercar"
+b3d_hint_wheel: "Para acercar, mantén presionada la tecla Ctrl (o ⌘) y desplázate"
+b3d_floors: "Piso"
+b3d_pick_floor: "Elige el piso"
+b3d_loading: "Cargando el edificio…"
+b3d_fallback: "Tu navegador no puede mostrar la vista en 3D. Los botones de las alas sí funcionan, y más abajo tienes el mapa normal."
+b3d_empty: "Toca un ala en el modelo, elige uno de los botones de colores o escribe un número de puerta."
+b3d_find: "Buscar una puerta"
+b3d_show: "Ver"
+b3d_help: "Los números van así: <b>ala.piso.puerta</b>. El 1.2.3 es el ala 1, piso 2, puerta 3. La planta baja es el piso 0, y el piso 1 está justo encima."
+b3d_wings: "Alas"
+b3d_legend: "Los colores de las alas son los mismos que en los mapas para imprimir. Cada uno lleva el nombre de un tinte, como guiño a la antigua tintorería de Spindler."
+b3d_laundry: "Lavanderías"
+b3d_noscript: "El mapa en 3D necesita JavaScript. Más abajo tienes el mapa normal."
+
+choose_language: "Elige tu idioma"
+translation_note: "La versión en español la hizo un programa de traducción. Si algo te suena raro, <a href=\"mailto:spindlersfeldwasserstadt@gmail.com\">escríbenos</a> y lo arreglamos. ¡Gracias por ayudar!"
+# small words on links and buttons
+call: "Llamar"
+email: "Correo"
+calendar: "Calendario"
+pdf: "PDF"
+map: "Mapa"
+open: "Abrir"
+open_calculator: "Abrir la calculadora"
+calculator_title: "Calculadora de gastos"
+calculator_kicker: "Tu factura anual"
+# messages when a door number can't be read
+door_empty: "Escribe un número de puerta, como 1.2.3, o solo el número del ala."
+door_digits: "Los números de puerta solo llevan cifras, como 1.2.3 (ala, piso, puerta)."
+door_shape: "Un número de puerta es así: 1.2.3 (ala, piso, puerta)."
+door_wing: "Las alas van de la 1 a la 9."
+door_top: "El modelo solo tiene los pisos del 0 al {max}, así que el piso {floor} aparece como si fuera el último."
+# the card on the 3D map
+card_entrance: "Entrada"
+card_for_door: "para la puerta {doors}"
+card_for_doors: "para las puertas {doors}"
+card_door: "puerta"
+card_pick_floor: "Debajo del modelo puedes elegir el piso y ver dónde está."
+card_share: "Compartir este lugar"
+card_copy: "Copiar enlace"
+card_copied: "Enlace copiado"
+card_clear: "Quitar selección"
+card_colour: "Color del ala"
+card_laundry: "Lavandería"
+card_laundry_plate: "Lavandería"
+card_at: "Entrada por {where}"
+card_laundry_at: "Lavandería, entrada por {where}"
+card_washers: "Lavadoras"
+card_dryers: "Secadoras"
+card_vending: "Máquinas expendedoras"
+card_none: "No hay"
+
+# The menu. title: as short as possible (seven of them stand side by side), kicker: the small words above a
+# page's title, blurb: one line for the menu on phones.
+sections:
+  contacts: { title: "Contactos", kicker: "A quién llamar", blurb: "Bock Hausservice, Hilpert Hausverwaltung, ROMI" }
+  questions: { title: "Preguntas", kicker: "Cosas útiles", blurb: "Pintar, sacar la basura, usar la calefacción, mover muebles" }
+  heating: { title: "Calefacción", kicker: "Tu factura anual", blurb: "Cómo funciona la factura, las cifras de 2025 y una calculadora" }
+  map: { title: "Mapa", kicker: "Para no perderse", blurb: "Encuentra en 3D cualquier ala, piso, entrada o lavandería" }
+  nearby: { title: "Cerca", kicker: "A la vuelta de la esquina", blurb: "Médicos, veterinarios, fotocopias, reciclaje" }
+  manuals: { title: "Manuales", kicker: "Aparatos de la casa", blurb: "Lavadora, nevera, microondas, videoportero, aire acondicionado" }
+  smart: { title: "Casa inteligente", kicker: "Ideas", blurb: "Cámaras y sensores de puerta para tu apartamento" }
+
+# The signs under the windows on the home page. title: a plain name that says what is there (at most about 24 letters),
+# line: one more line where the sign is big enough (at most 34 letters).
+windows:
+  contacts: { title: "Contactos y reparaciones", line: "A quién llamar si algo se rompe" }
+  garbage: { title: "Calendario de la basura", line: "Qué contenedor toca cada día" }
+  heating: { title: "Gastos de calefacción", line: "Tu factura anual, con calculadora" }
+  questions: { title: "Preguntas y respuestas", line: "Llaves, calefacción, internet" }
+  map: { title: "Mapa del edificio", line: "Busca una puerta o la lavandería" }
+  nearby: { title: "Médicos y tiendas cerca", line: "También veterinarios y reciclaje" }
+  manuals: { title: "Manuales de los aparatos", line: "Lavadora, nevera, videoportero" }
+  smart: { title: "Casa inteligente: ideas", line: "Cámaras y sensores de puerta" }
+
+# The building: floors from the ground up, the dye and the place of wings 1 to 9, other places
+floors: ["planta baja (piso 0)", "piso 1", "piso 2", "piso 3", "piso 4"]
+wings:
+  - { dye: "Azafrán", where: "Esquina noroeste, en la Adolf-Heyden-Straße" }
+  - { dye: "Rojo granza", where: "Lado norte, en la Carl-Spindler-Straße" }
+  - { dye: "Púrpura de orchilla", where: "Lado norte, centro y parte este, en la Carl-Spindler-Straße" }
+  - { dye: "Azul de glasto", where: "Esquina noreste, mirando al Spree" }
+  - { dye: "Amarillo gualda", where: "Dentro del patio, unida al lado norte" }
+  - { dye: "Verde malaquita", where: "Lado este, mirando al Spree" }
+  - { dye: "Marrón catecú", where: "Lado sur, mitad este, en la Henriette-Lustig-Straße" }
+  - { dye: "Fucsina", where: "Lado sur, mitad oeste, en la Henriette-Lustig-Straße" }
+  - { dye: "Azul de Prusia", where: "Esquina suroeste, en la Adolf-Heyden-Straße" }
+places: { garage: "garaje", coffee: "Café y té", snacks: "Snacks" }

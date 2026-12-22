@@ -1,0 +1,30 @@
+{%- comment -%}
+  A change of language is a short trip: the new language's landmark flies in, turns around and greets. This part has to
+  run before anything is painted: on the page that is left behind it only stands ready for _src/site/voyage.js; on the
+  page of the new language it shows the same picture again at once, so that the two pages feel like one.
+{%- endcomment -%}
+<script>
+  window.voyage = function (v) {
+    var el = document.createElement('div'), words = v.hello.split(' ').map(function (w) { var s = document.createElement('span'); s.textContent = w; return s; });
+    el.className = 'voyage';
+    el.lang = v.to;
+    el.dir = v.dir;
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<div class="voyage-sky"></div><div class="voyage-in"><div class="voyage-toy"></div><p class="voyage-hello"></p><p class="voyage-place"></p></div>';
+    el.querySelector('.voyage-toy').style.backgroundImage = 'url("{{ '/assets/img/landmarks/' | relative_url }}' + v.to + '-turn.webp")';
+    words.forEach(function (w, i) { w.style.setProperty('--i', i); el.querySelector('.voyage-hello').append(w, ' '); });
+    el.querySelector('.voyage-place').textContent = v.place;
+    document.body.prepend(el);
+    return el;
+  };
+  (function (html) {
+    var v = null;
+    try { v = JSON.parse(sessionStorage.getItem('voyage')); sessionStorage.removeItem('voyage'); } catch (e) {}
+    if (!v || v.to !== html.lang || Date.now() - v.at > 20000) return;
+    html.setAttribute('data-voyage', 'arrive');
+    html.setAttribute('data-same-page', ''); // it was open a moment ago, so nothing comes in anew
+    window.voyage.now = v;
+    window.voyage(v);
+    setTimeout(function () { if (html.dataset.voyage === 'arrive') { html.removeAttribute('data-voyage'); document.querySelector('.voyage').remove(); } }, 6000); // whatever happens, the page comes
+  })(document.documentElement);
+</script>

@@ -1,0 +1,150 @@
+# All words of the site around the pages themselves, in Arabic: menu, buttons, home page, 3D map.
+# (The pages are the Markdown files, the bill calculator's words are in _data/calculator/.)
+# Every language has a file like this with the same entries. How to add a language: _src/README.md.
+# Door numbers run from left to right, Arabic from right to left: that is why the texts say where to start reading.
+
+name: "العربية"
+locale: "ar_AR"
+description: "معلومات مفيدة لسكان Wasserstadt Spindlersfeld في Berlin-Köpenick."
+skip: "إلى المحتوى مباشرة"
+home_label: "Wasserstadt Spindlersfeld، الصفحة الرئيسية"
+menu: "القائمة"
+close: "إغلاق"
+sections_label: "الأقسام"
+nav_foot: "من الجيران إلى الجيران"
+appearance: "المظهر"
+system: "تلقائي"
+light: "فاتح"
+dark: "داكن"
+language: "اللغة"
+on_this_page: "في هذه الصفحة"
+footer_history: "كان Ringbau في الماضي المبنى الرئيسي لمغسلة ومصبغة W.&nbsp;Spindler، التي فتحت أبوابها هنا على ضفة نهر Spree سنة 1873. <a href=\"https://de.wikipedia.org/wiki/W._Spindler\">من كان Wilhelm Spindler؟</a>"
+footer_contribute: "من الجيران إلى الجيران. عندكم فكرة أو تصحيح؟ راسلونا <a href=\"mailto:spindlersfeldwasserstadt@gmail.com\">بالإيميل</a> أو على <a href=\"https://github.com/wasserstadtspindlersfeld/home\">GitHub</a>."
+# home page
+hello: "أهلًا يا جيران!"
+hello_lead: "كل ما يخص المبنى في مكان واحد. اختاروا نافذة وافتحوها."
+hero_alt: "مبنى Ringbau من الأعلى في الخريف، وخلفه نهر Spree"
+hero_alt_spring: "مبنى Ringbau من الأعلى في الربيع، والأشجار مزهرة"
+hero_alt_summer: "مبنى Ringbau من الأعلى في الصيف، وخلفه نهر Spree"
+hero_alt_winter: "مبنى Ringbau من الأعلى بزينة عيد الميلاد"
+santa_again: "دعوا بابا نويل يطير مرة أخرى"
+news: "الجديد"
+news_title: "الفاتورة: لكم أم عليكم؟"
+news_text: "اسألوا حاسبتنا الجديدة، بأسعار 2025 للأجنحة من 3 إلى 5."
+news_go: "احسبوها الآن"
+news_close: "إغلاق هذا الخبر"
+street_alt: "جيران أمام المبنى"
+map_title: "خريطة المبنى"
+map_lead: "هذا هو مبنانا. يمكنكم أن تديروه وتهزّوه. اكتبوا رقم باب، فيدور المبنى ليريكم في أي جناح هو."
+map_open: "فتح الخريطة الكبيرة"
+globe_alt: "مجسّم صغير للمبنى داخل كرة ثلج زجاجية"
+globe_shake: "هزّوا كرة الثلج"
+join_title: "هل ينقص شيء؟ أخبرونا"
+join_text: "هذه الصفحة يصنعها سكان المبنى أنفسهم. هل تعرفون شيئًا يفيد بقية الجيران؟ أرسلوا إلينا إيميلًا أو رسالة في مجموعة WhatsApp وسنضيفه هنا."
+join_mail: "أرسلوا إيميلًا"
+join_coffee: "قولوا شكرًا بفنجان قهوة"
+join_phone: "ضعوا هذه الصفحة على هاتفكم"
+find_door: "ابحثوا<br>عن باب"
+wing: "الجناح"
+floor: "الطابق"
+door: "الباب"
+show_on_map: "عرض على الخريطة"
+door_help: "اقرؤوا رقم الباب من اليسار: <b>الجناح، ثم الطابق، ثم الباب</b>. مثلًا 1.2.3 هو الجناح 1، الطابق الثاني، الباب 3."
+# 3D map
+b3d_title: "مجسّم المبنى"
+b3d_lead: "اضغطوا على جناح، أو اكتبوا رقم باب لتروا في أي جناح وأي طابق هو. ويمكنكم أن ترسلوا الرابط إلى ضيوفكم."
+b3d_canvas: "مجسّم ثلاثي الأبعاد للمبنى بأجنحته التسعة. وبدل الضغط عليه يمكنكم استعمال أزرار الأجنحة تحته."
+b3d_night: "المبنى في الليل"
+b3d_zoom_in: "تكبير"
+b3d_zoom_out: "تصغير"
+b3d_reset: "عرض المبنى كاملًا"
+b3d_hint_touch: "اسحبوا للتدوير · استعملوا إصبعين للتكبير"
+b3d_hint_mouse: "اسحبوا للتدوير · Ctrl مع عجلة الماوس للتكبير"
+b3d_hint_wheel: "للتكبير، اضغطوا على Ctrl (أو ⌘) وحرّكوا عجلة الماوس"
+b3d_floors: "الطابق"
+b3d_pick_floor: "اختاروا طابقًا"
+b3d_loading: "لحظة ويظهر المبنى…"
+b3d_fallback: "للأسف لا يستطيع متصفحكم عرض المجسّم. لكن أزرار الأجنحة تعمل، وتجدون الخريطة العادية في أسفل هذه الصفحة."
+b3d_empty: "اضغطوا على جناح في المجسّم أو على أحد الأزرار الملوّنة، أو اكتبوا رقم باب."
+b3d_find: "ابحثوا عن باب"
+b3d_show: "عرض"
+b3d_help: "اقرؤوا رقم الباب من اليسار: <b>الجناح، ثم الطابق، ثم الباب</b>. مثلًا 1.2.3 هو الجناح 1، الطابق الثاني، الباب 3. والطابق الأرضي رقمه 0."
+b3d_wings: "الأجنحة"
+b3d_legend: "ألوان الأجنحة هي نفسها على الخرائط المطبوعة. وكل لون يحمل اسم صبغة قديمة، تحيةً لمصبغة Spindler التي كانت هنا."
+b3d_laundry: "غرف الغسيل"
+b3d_noscript: "المجسّم يحتاج إلى JavaScript. وتجدون الخريطة العادية في أسفل هذه الصفحة."
+
+choose_language: "اختاروا لغتكم"
+translation_note: "ترجمنا هذه الصفحة إلى العربية بمساعدة برنامج كمبيوتر. إذا بدت لكم جملة غريبة، <a href=\"mailto:spindlersfeldwasserstadt@gmail.com\">فاكتبوا لنا</a>، وسنصلحها بكل سرور."
+# small words on links and buttons
+call: "اتصال"
+email: "إيميل"
+calendar: "التقويم"
+pdf: "PDF"
+map: "الخريطة"
+open: "فتح"
+open_calculator: "فتح الحاسبة"
+calculator_title: "حاسبة الفاتورة"
+calculator_kicker: "فاتورتكم السنوية"
+# messages when a door number can't be read
+door_empty: "اكتبوا رقم باب مثل 1.2.3، أو رقم الجناح وحده."
+door_digits: "رقم الباب أرقام فقط، مثل 1.2.3 (من اليسار: الجناح، الطابق، الباب)."
+door_shape: "رقم الباب يكون هكذا: 1.2.3 (من اليسار: الجناح، الطابق، الباب)."
+door_wing: "أرقام الأجنحة من 1 إلى 9."
+door_top: "في المجسّم الطوابق من 0 إلى {max} فقط، لذلك يظهر الطابق {floor} كأنه الطابق الأخير."
+# the card on the 3D map
+card_entrance: "المدخل من الشارع"
+card_for_door: "للباب {doors}"
+card_for_doors: "للأبواب {doors}"
+card_door: "الباب"
+card_pick_floor: "اختاروا طابقًا تحت المجسّم لتروا مكانه."
+card_share: "مشاركة المكان"
+card_copy: "نسخ الرابط"
+card_copied: "نُسخ الرابط"
+card_clear: "مسح"
+card_colour: "لون الجناح"
+card_laundry: "غرفة الغسيل"
+card_laundry_plate: "الغسيل"
+card_at: "عند المدخل {where}"
+card_laundry_at: "غرفة الغسيل عند المدخل {where}"
+card_washers: "غسالات"
+card_dryers: "مجففات"
+card_vending: "آلات بيع"
+card_none: "لا يوجد"
+
+# The menu. title: as short as possible (seven of them stand side by side), kicker: the small words above a
+# page's title, blurb: one line for the menu on phones.
+sections:
+  contacts: { title: "أرقام مهمة", kicker: "بمن نتصل؟", blurb: "Bock Hausservice, Hilpert Hausverwaltung, ROMI" }
+  questions: { title: "أسئلة", kicker: "معلومات مفيدة", blurb: "الدهان، مواعيد القمامة، التدفئة، نقل الأغراض الكبيرة" }
+  heating: { title: "المصاريف", kicker: "فاتورتكم السنوية", blurb: "كيف تقرؤون الفاتورة، أرقام 2025، حاسبة" }
+  map: { title: "الخريطة", kicker: "كيف نصل؟", blurb: "كل جناح وطابق ومدخل وغرفة غسيل على مجسّم المبنى" }
+  nearby: { title: "بالقرب منا", kicker: "على بعد خطوات", blurb: "أطباء، أطباء بيطريون، طباعة، إعادة تدوير" }
+  manuals: { title: "الأجهزة", kicker: "كيف تعمل؟", blurb: "الغسالة، الثلاجة، الميكروويف، الإنتركم، المكيّف" }
+  smart: { title: "البيت الذكي", kicker: "أفكار", blurb: "كاميرات وحساسات أبواب لشقتكم" }
+
+# The signs under the windows on the home page. title: a plain name that says what is there (at most about 24 letters),
+# line: one more line where the sign is big enough (at most 34 letters).
+windows:
+  contacts: { title: "الأعطال والأرقام المهمة", line: "بمن تتصلون إذا تعطّل شيء" }
+  garbage: { title: "مواعيد القمامة", line: "أي حاوية تُفرَّغ في أي يوم" }
+  heating: { title: "مصاريف التدفئة", line: "فاتورتكم السنوية، ومعها حاسبة" }
+  questions: { title: "أسئلة وأجوبة", line: "المفاتيح، التدفئة، الإنترنت" }
+  map: { title: "خريطة المبنى", line: "أين الباب؟ وأين غرفة الغسيل؟" }
+  nearby: { title: "أطباء ومحلات قريبة", line: "وأيضًا طباعة وإعادة تدوير" }
+  manuals: { title: "دليل استعمال الأجهزة", line: "الغسالة، الثلاجة، الإنتركم" }
+  smart: { title: "أفكار للبيت الذكي", line: "كاميرات وحساسات للأبواب" }
+
+# The building: floors from the ground up, the dye and the place of wings 1 to 9, other places
+floors: ["الطابق الأرضي", "الطابق الأول", "الطابق الثاني", "الطابق الثالث", "الطابق الرابع"]
+wings:
+  - { dye: "زعفراني", where: "في الزاوية الشمالية الغربية، ويطل على Adolf-Heyden-Straße" }
+  - { dye: "أحمر الفوّة", where: "في الجهة الشمالية، ويطل على Carl-Spindler-Straße" }
+  - { dye: "بنفسجي الأرشيل", where: "في وسط الجهة الشمالية وشرقها، ويطل على Carl-Spindler-Straße" }
+  - { dye: "أزرق الوسمة", where: "في الزاوية الشمالية الشرقية، ويطل على نهر Spree" }
+  - { dye: "أصفر البليحاء", where: "داخل الساحة، ومتصل بالجهة الشمالية" }
+  - { dye: "أخضر الملاكيت", where: "في الجهة الشرقية، ويطل على نهر Spree" }
+  - { dye: "بنّي الكاد الهندي", where: "في النصف الشرقي من الجهة الجنوبية، ويطل على Henriette-Lustig-Straße" }
+  - { dye: "وردي الفوكسين", where: "في النصف الغربي من الجهة الجنوبية، ويطل على Henriette-Lustig-Straße" }
+  - { dye: "أزرق برلين", where: "في الزاوية الجنوبية الغربية، ويطل على Adolf-Heyden-Straße" }
+places: { garage: "الكراج", coffee: "قهوة وشاي", snacks: "وجبات خفيفة" }

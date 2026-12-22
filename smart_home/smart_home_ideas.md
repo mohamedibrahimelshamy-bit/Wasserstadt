@@ -1,4 +1,4 @@
-# Smart Home Solutions
+# Smart home ideas
 
 ## Introduction
 

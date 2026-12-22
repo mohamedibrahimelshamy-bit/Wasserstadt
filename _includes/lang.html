@@ -1,16 +1,15 @@
 {%- comment -%}
-  Works out the page's language. Sets `lang` ("en" or "de"), `t` (its words from _data/i18n.yml),
-  `lp` (the address prefix of its pages: "" or "/de"), `path` (the page's address without that prefix)
-  and `other_url` (the same page in the other language). German pages live under de/.
+  Works out the page's language. Sets `lang` ("en", "de", "tr" ...), `t` (its words from _data/i18n/),
+  `lp` (the address prefix of its pages: "" for English, else "/de", "/tr" ...), `path` (the page's address
+  without that prefix) and `here` (the language's entry in _data/languages.yml).
 {%- endcomment -%}
 {%- assign lang = page.lang | default: site.lang -%}
-{%- assign t = site.data.i18n[lang] | default: site.data.i18n.en -%}
-{%- if lang == 'de' -%}
-  {%- assign lp = '/de' -%}
-  {%- assign path = page.url | remove_first: '/de' -%}
-  {%- assign other_url = path -%}
-{%- else -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign here = site.data.languages | where: "code", lang | first -%}
+{%- if lang == site.lang -%}
   {%- assign lp = '' -%}
   {%- assign path = page.url -%}
-  {%- assign other_url = '/de' | append: page.url -%}
+{%- else -%}
+  {%- assign lp = '/' | append: lang -%}
+  {%- assign path = page.url | remove_first: lp -%}
 {%- endif -%}

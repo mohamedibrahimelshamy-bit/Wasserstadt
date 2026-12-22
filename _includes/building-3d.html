@@ -1,4 +1,4 @@
-{%- comment -%} Interactive 3D map. Script: assets/js/building-3d.js (built from _src/building-3d). Text: _data/building.yml {%- endcomment -%}
+{%- comment -%} Interactive 3D map. Script: assets/js/building-3d.js (built from _src/building-3d). Building: _data/building.yml, words: _data/i18n/ {%- endcomment -%}
 <section id="building-3d" class="b3d" data-state="loading" aria-labelledby="b3d-title">
   <div class="b3d-intro">
     <h2 class="b3d-title" id="b3d-title">{{ t.b3d_title }}</h2>
@@ -52,8 +52,7 @@
     <p class="b3d-places-label" id="b3d-laundry-label">{{ t.b3d_laundry }}</p>
     {%- for l in rooms %}
     {%- assign e = site.data.building.entrances | where: "id", l.entrance | first %}
-    {%- if lang == 'de' %}{% assign vending = l.de.vending | join: ", " %}{% else %}{% assign vending = l.vending | join: ", " | downcase %}{% endif %}
-    <button type="button" class="b3d-place" data-laundry="{{ l.entrance }}" aria-pressed="false"><span class="b3d-place-icon">{% include icon.html name="washer" weight=2 %}</span><span class="b3d-place-text"><span class="b3d-place-title">{% if lang == 'de' and e.de.label %}{{ e.de.label }}{% else %}{{ e.label }}{% endif %}</span><span class="b3d-place-sub">{{ l.washers }} {{ t.b3d_washers }} · {{ l.dryers }} {{ t.b3d_dryers }}{% if l.vending.size > 0 %} · {{ vending }}{% endif %}</span></span></button>
+    <button type="button" class="b3d-place" data-laundry="{{ l.entrance }}" aria-pressed="false"><span class="b3d-place-icon">{% include icon.html name="washer" weight=2 %}</span><span class="b3d-place-text"><span class="b3d-place-title">{{ e.label }}</span><span class="b3d-place-sub">{{ t.card_washers }}: {{ l.washers }} · {{ t.card_dryers }}: {{ l.dryers }}{% for v in l.vending %} · {{ t.places[v] }}{% endfor %}</span></span></button>
     {%- endfor %}
   </div>
   {%- endif %}

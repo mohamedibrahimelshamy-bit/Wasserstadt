@@ -1,4 +1,4 @@
-# Maps
+# Map of the building
 
 This page contains different kind of useful maps.
 

@@ -1,0 +1,171 @@
+# The words of the bill calculator (_includes/calculator.html, heating-costs/resources/calculator.js) in German.
+# It should be easy for everybody, children and grandparents too: short sentences, one question at a time.
+# {x}, {n}, {all}, {costs}, {paid}, {year} and {typed} are filled in by the calculator.
+intro: Ein paar einfache Fragen, eine nach der anderen. Am Ende siehst du, ob du Geld zurückbekommst.
+private: "<b>Das bleibt privat.</b> Deine Zahlen bleiben auf diesem Gerät. Niemand sonst sieht sie, auch nicht die Leute hinter dieser Website."
+delete: Meine Zahlen löschen
+noscript: Der Rechner braucht JavaScript.
+back_button: Zurück
+dont_know: Weiß ich nicht
+example: Beispiel
+door: Welche Türnummer hast du?
+door_say: Drei Zahlen, zum Beispiel 4.1.2. Die erste ist dein Flügel.
+only_wing: Ich kenne nur meinen Flügel
+which_wing: Tipp auf deinen Flügel
+wing: Flügel
+no_wing: Den kenne ich auch nicht
+area: Wie groß ist deine Wohnung?
+area_say: Das steht in deiner Betriebskostenabrechnung und im Mietvertrag. Schreib die Zahl aus dem roten Kreis ab.
+area_odd: Das ist sehr groß. Sitzt das Komma an der richtigen Stelle?
+how: Was hast du zur Hand?
+how_used: Meinen Brief von Techem
+how_used_say: Die Jahresabrechnung für Heizung und Wasser
+how_readings: Meine Zähler
+how_readings_say: Um zu sehen, wo du dieses Jahr stehst
+how_typical: Nichts davon
+how_typical_say: Wir nehmen, was eine Wohnung in deiner Größe normalerweise braucht
+uses:
+  heat:
+    used: Wie viel hast du geheizt?
+    used_say: Seite 1 im Brief von Techem, ganz unten. Schreib die Zahl aus dem roten Kreis ab.
+    readings: Dein Heizungszähler
+  hot:
+    used: Wie viel Warmwasser hast du verbraucht?
+    used_say: Seite 1 im Brief von Techem, ganz unten. Schreib die Zahlen aus den roten Kreisen ab.
+    readings: Dein Warmwasserzähler
+  cold:
+    used: Wie viel Kaltwasser hast du verbraucht?
+    used_say: Seite 2 im Brief von Techem, ganz oben. Schreib die Zahlen aus den roten Kreisen ab.
+    readings: Dein Kaltwasserzähler
+readings_say: Du brauchst zwei Zahlen. Die erste steht im letzten Brief von Techem im roten Kreis.
+from: Aus dem Brief
+from_say: Gerade erst eingezogen? Dann steht sie im Übergabeprotokoll.
+to: Vom Zähler, heute
+to_say: Rote Ziffern kommen hinter das Komma.
+add_meter: Ich habe einen zweiten Zähler
+second: Zweite Zahl, falls es eine gibt
+two_meters: Viele Wohnungen haben zwei, in der Küche und im Bad.
+remove_meter: Zweiten Zähler entfernen
+odd: Das ist sehr viel. Sitzt das Komma an der richtigen Stelle?
+cooling: Hat deine Wohnung eine Klimaanlage?
+cooling_say: Das haben nur wenige. Sie kostet extra.
+say_yes: "Ja"
+say_no: "Nein"
+paid: Wie viel zahlst du im Voraus?
+paid_month_say: Du zahlst es jeden Monat mit der Miete. Es steht auf Seite 2 deiner Betriebskostenabrechnung und im Mietvertrag.
+paid_year_say: Es steht auf Seite 2 deiner Betriebskostenabrechnung.
+month: Pro Monat
+whole_year: Ganzes Jahr
+paid_running: BK, für Betriebskosten
+paid_heating: HK, für Heizung und Wasser
+ask_paid: Bekomme ich Geld zurück?
+doubt_change: Zahlen ändern
+help_link: Hilf uns, die Zahlen für deinen Flügel zu ergänzen
+answers: Deine Antworten
+change: Ändern
+year: Preise aus
+again: Von vorn anfangen
+more: Noch genauer rechnen
+more_say: Das kannst du leer lassen. Dann schätzen wir es.
+tax: Grundsteuer im Jahr
+tax_say: "Betriebskostenabrechnung, Seite 1: Zeile Grundsteuer, letzte Spalte"
+heating_area: Heizfläche
+heating_area_say: "Brief von Techem, Seite 1: Zeile „m² beh. NF“, Spalte „Ihre Einheiten“"
+alarms: Rauchmelder
+alarms_say: Zähl die Melder an deinen Decken.
+lines_title: Jede Zeile ansehen
+lines_help: In der Reihenfolge deiner Abrechnung, damit du vergleichen kannst. Ein Cent mehr oder weniger ist nur Rundung.
+lines_running: Betriebskosten
+lines_heating: Heizung und Wasser
+sum: Zusammen
+js:
+  unit_alarms: Melder
+  unit_flats: Einheiten
+  progress: "Frage {n} von {all}"
+  next: Weiter
+  finish: Ergebnis zeigen
+  done: Fertig
+  made: "Das macht {x}."
+  door_empty: Gib zuerst deine Türnummer ein oder tipp auf „Ich kenne nur meinen Flügel“.
+  door_oops: Eine Türnummer sieht so aus, 4.1.2. Schau bitte noch mal nach.
+  area_oops: Gib zuerst die Größe deiner Wohnung ein, zum Beispiel 52,5.
+  use_oops: Gib zuerst die Zahl ein oder tipp auf „Weiß ich nicht“.
+  paid_oops: Gib zuerst beide Zahlen ein oder tipp auf „Weiß ich nicht“.
+  doubt_year: Ist das für das ganze Jahr?
+  doubt_year_say: "Du hast {typed} eingegeben. Jeden Monat wären das {year} im Jahr. Das ist viel zu viel für deine Wohnung."
+  doubt_year_yes: Ja, das war das ganze Jahr
+  doubt_year_no: Nein, das zahle ich jeden Monat
+  doubt_month: Ist das für einen Monat?
+  doubt_month_say: "Du hast {typed} eingegeben. Für ein ganzes Jahr ist das sehr wenig für deine Wohnung."
+  doubt_month_yes: Ja, das zahle ich jeden Monat
+  doubt_month_no: Nein, das war das ganze Jahr
+  hint_check: Der Betrag, den du vorausgezahlt hast, sieht ungewöhnlich aus. Schau unten bitte noch mal nach.
+  backwards: Die Zahl vom Zähler ist kleiner als die aus dem Brief. Sind sie vertauscht?
+  costs_all: Deine Wohnung kostet etwa
+  costs_heating: Heizung und Wasser kosten etwa
+  monthly: "im Jahr. Das sind {x} im Monat."
+  back: Du bekommst zurück, etwa
+  owe: Du musst nachzahlen, etwa
+  even: Es geht genau auf
+  why_back: "Du hast {paid} vorausgezahlt, aber nur {costs} verbraucht."
+  why_owe: "Du hast {paid} vorausgezahlt, aber {costs} verbraucht."
+  why_even: "Du hast {paid} vorausgezahlt und {costs} verbraucht."
+  bar_paid: Vorausgezahlt
+  bar_costs: Verbraucht
+  hint_typical: Das ist geschätzt. Wir haben genommen, was eine Wohnung in deiner Größe normalerweise braucht.
+  hint_some: "Ein Teil ist geschätzt. Für {x} haben wir genommen, was eine Wohnung in deiner Größe normalerweise braucht."
+  hint_year: Hier zählt immer ein ganzes Jahr. Am besten passt es also rund um Neujahr.
+  hint_estimated: Manche Preise für Flügel 5 sind vorerst geschätzt.
+  hint_old: "Das sind die Preise von {year}. Neuere haben wir für deinen Flügel noch nicht."
+  hint_no_running: Das sind nur Heizung und Wasser. Die Betriebskosten fehlen uns noch.
+  uses: { heat: Heizung, hot: Warmwasser, cold: Kaltwasser }
+  names: { heat: Heizung, hot: Warmwasser, cold: Kaltwasser }
+  and: " und "
+  your_flat: Deine Wohnung
+  wing: Flügel
+  average: Durchschnitt aller Flügel
+  size: Größe
+  use: Dein Verbrauch
+  typical: normal für deine Größe
+  cooling: Klimaanlage
+  say_yes: "Ja"
+  say_no: "Nein"
+  unknown: Weiß ich nicht
+  a_year: "{x} im Jahr"
+  delete_sure: Alle Zahlen löschen, die du hier eingegeben hast?
+  guess: Geschätzt nach deiner Wohnfläche
+  own: Aus deiner Abrechnung
+  note_old_water: "Die Wasserkosten für {year} sind wahrscheinlich zu niedrig. In der Abrechnung 2025 werden Kaltwasser und Abwasser auch für das Warmwasser berechnet, in unseren Preisen für {year} fehlt das noch."
+  note_heating_area: Die Heizfläche ist mit 93 % deiner Wohnfläche geschätzt, dem Durchschnitt in den Flügeln 3 und 4.
+  note_tax: Die Grundsteuer ist nach deiner Wohnfläche geschätzt. Dein eigener Betrag kann deutlich abweichen.
+  note_fans: Die Reinigung der Badlüfter (Wartung Lüfter) ist nicht dabei. Die zahlen nur manche Wohnungen.
+  lines:
+    tax: Grundsteuer
+    snow: Eis- und Glättebeseitigung
+    street: Straßenreinigung
+    waste: Müllentsorgung
+    recycling: Recycling
+    lifts: Aufzugskosten
+    garden: Gartenpflege
+    cleaning: Hausreinigung
+    caretaker: Hauswart
+    lights: Hausbeleuchtung
+    yard: Beleuchtung Hof
+    pump: Strom Doppelhebeanlage
+    insurance: Versicherung
+    lifting: Wartung Hebeanlage
+    alarms: Wartung RWM
+    roof: Dachcheck
+    heating_care: Wartung Heizung/TGA
+    smoke_vents: Wartung RWA-Anlage
+    maintenance: Wartung
+    cooling: Kosten Klimaanlage
+    heating_base: Heizkosten, 30 % Grundkosten
+    heating_used: Heizkosten, 70 % Verbrauchskosten
+    heating_facade: Heizkosten, 100 % Heizungskosten
+    hot_base: Warmwasserkosten, 30 % Grundkosten
+    hot_used: Warmwasserkosten, 70 % Verbrauchskosten
+    water: Kaltwasserkosten
+    sewage: Abwasserkosten
+    meter_rent: Gerätemiete Kaltwasser
+    meter_reading: Verbrauchserfassung KW

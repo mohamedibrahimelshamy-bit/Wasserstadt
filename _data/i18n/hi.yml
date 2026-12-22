@@ -1,0 +1,149 @@
+# All words of the site around the pages themselves, in Hindi: menu, buttons, home page, 3D map.
+# (The pages are the Markdown files, the bill calculator's words are in _data/calculator/.)
+# Every language has a file like this with the same entries. How to add a language: _src/README.md.
+
+name: "हिन्दी"
+locale: "hi_IN"
+description: "Berlin-Köpenick की Wasserstadt Spindlersfeld में रहने वालों के लिए काम की जानकारी।"
+skip: "सीधे कॉन्टेंट पर जाएँ"
+home_label: "Wasserstadt Spindlersfeld, होम पेज"
+menu: "मेनू"
+close: "बंद करें"
+sections_label: "सेक्शन"
+nav_foot: "पड़ोसियों की तरफ़ से, पड़ोसियों के लिए"
+appearance: "थीम"
+system: "ऑटो"
+light: "लाइट"
+dark: "डार्क"
+language: "भाषा"
+on_this_page: "इस पेज पर"
+footer_history: "हमारी बिल्डिंग, यानी Ringbau, पहले W.&nbsp;Spindler की लॉन्ड्री और कपड़े रंगने के कारखाने की मेन बिल्डिंग थी। यह कारखाना यहीं Spree नदी के किनारे 1873 में खुला था। <a href=\"https://de.wikipedia.org/wiki/W._Spindler\">Wilhelm Spindler कौन थे?</a>"
+footer_contribute: "यह साइट यहीं रहने वाले लोग मिलकर चलाते हैं। कोई आइडिया है या कहीं कुछ गलत दिखा? हमें <a href=\"mailto:spindlersfeldwasserstadt@gmail.com\">ईमेल</a> कर दें या <a href=\"https://github.com/wasserstadtspindlersfeld/home\">GitHub</a> पर लिख दें।"
+# home page
+hello: "नमस्ते, पड़ोसियो!"
+hello_lead: "हमारी बिल्डिंग के बारे में सब कुछ, एक ही जगह। कोई भी खिड़की चुनें।"
+hero_alt: "पतझड़ में ऊपर से दिखता Ringbau, पीछे Spree नदी"
+hero_alt_spring: "वसंत में ऊपर से दिखता Ringbau, पेड़ों पर फूल खिले हैं"
+hero_alt_summer: "गर्मियों में ऊपर से दिखता Ringbau, पीछे Spree नदी"
+hero_alt_winter: "ऊपर से दिखता Ringbau, क्रिसमस के लिए सजा हुआ"
+santa_again: "सांता को फिर से उड़ाएँ"
+news: "नया क्या है"
+news_title: "पैसे वापस मिलेंगे या और देने होंगे?"
+news_text: "हमारे नए कैलकुलेटर से पूछें। इसमें विंग 3 से 5 के लिए 2025 के रेट हैं।"
+news_go: "पता करें"
+news_close: "यह मैसेज बंद करें"
+street_alt: "बिल्डिंग के सामने खड़े पड़ोसी"
+map_title: "बिल्डिंग का मैप"
+map_lead: "यह रही हमारी बिल्डिंग। इसे घुमाकर देखें, हिलाकर देखें। कोई फ़्लैट नंबर लिखें, तो यह घूमकर वही विंग दिखा देगी।"
+map_open: "बड़ा मैप खोलें"
+globe_alt: "स्नो ग्लोब के अंदर बिल्डिंग का छोटा सा मॉडल"
+globe_shake: "स्नो ग्लोब हिलाएँ"
+join_title: "कुछ छूट गया? हमें बताएँ"
+join_text: "यह साइट यहीं रहने वाले लोग बनाते हैं। आपको कुछ ऐसा पता है जो बिल्डिंग में औरों के भी काम आए? ईमेल कर दें या WhatsApp ग्रुप में लिख दें, हम उसे यहाँ जोड़ देंगे।"
+join_mail: "ईमेल लिखें"
+join_coffee: "कॉफ़ी पिलाकर थैंक यू बोलें"
+join_phone: "इस साइट को फ़ोन की स्क्रीन पर लगाएँ"
+find_door: "फ़्लैट<br>ढूँढें"
+wing: "विंग"
+floor: "फ़्लोर"
+door: "फ़्लैट"
+show_on_map: "मैप पर देखें"
+door_help: "फ़्लैट नंबर का मतलब है <b>विंग.फ़्लोर.फ़्लैट</b>, यानी विंग 1 के दूसरे फ़्लोर पर फ़्लैट 3 का नंबर 1.2.3 होगा।"
+# 3D map
+b3d_title: "हमारी बिल्डिंग 3D में"
+b3d_lead: "किसी विंग पर टैप करें, या फ़्लैट नंबर लिखकर देखें कि वह किस विंग में और किस फ़्लोर पर है। कोई मिलने आ रहा हो, तो उसे इसका लिंक भेज दें।"
+b3d_canvas: "बिल्डिंग और उसकी नौ विंग का 3D मॉडल। मॉडल पर टैप करें या नीचे विंग के बटन दबाएँ, दोनों से एक ही काम होता है।"
+b3d_night: "रात का नज़ारा"
+b3d_zoom_in: "ज़ूम इन करें"
+b3d_zoom_out: "ज़ूम आउट करें"
+b3d_reset: "पूरी बिल्डिंग दिखाएँ"
+b3d_hint_touch: "एक उँगली से घुमाएँ · दो उँगलियों से ज़ूम करें"
+b3d_hint_mouse: "माउस से खींचकर घुमाएँ · ज़ूम के लिए Ctrl दबाकर स्क्रॉल करें"
+b3d_hint_wheel: "ज़ूम के लिए Ctrl (या ⌘) दबाकर स्क्रॉल करें"
+b3d_floors: "फ़्लोर"
+b3d_pick_floor: "फ़्लोर चुनें"
+b3d_loading: "बिल्डिंग लोड हो रही है…"
+b3d_fallback: "आपके ब्राउज़र में 3D मैप नहीं चल रहा। विंग के बटन फिर भी काम करेंगे, और सादा मैप इसी पेज पर नीचे है।"
+b3d_empty: "मॉडल में किसी विंग पर टैप करें, रंगीन बटनों में से कोई विंग चुनें या फ़्लैट नंबर लिखें।"
+b3d_find: "फ़्लैट ढूँढें"
+b3d_show: "दिखाएँ"
+b3d_help: "फ़्लैट नंबर का मतलब है <b>विंग.फ़्लोर.फ़्लैट</b>, यानी विंग 1 के दूसरे फ़्लोर पर फ़्लैट 3 का नंबर 1.2.3 होगा।"
+b3d_wings: "विंग"
+b3d_legend: "विंग के रंग वही हैं जो प्रिंट वाले मैप में हैं। इनके नाम कपड़े रंगने के पुराने रंगों पर रखे गए हैं, Spindler के कारखाने की याद में।"
+b3d_laundry: "लॉन्ड्री रूम"
+b3d_noscript: "3D मैप के लिए JavaScript चाहिए। सादा मैप इसी पेज पर नीचे है।"
+
+choose_language: "अपनी भाषा चुनें"
+translation_note: "इस पेज का अनुवाद एक कंप्यूटर प्रोग्राम ने किया है। कहीं कुछ अजीब लगे, तो <a href=\"mailto:spindlersfeldwasserstadt@gmail.com\">हमें ज़रूर बताएँ</a>, हम ठीक कर देंगे।"
+# small words on links and buttons
+call: "कॉल करें"
+email: "ईमेल"
+calendar: "कैलेंडर"
+pdf: "PDF"
+map: "मैप"
+open: "खोलें"
+open_calculator: "कैलकुलेटर खोलें"
+calculator_title: "बिल कैलकुलेटर"
+calculator_kicker: "आपका सालाना बिल"
+# messages when a door number can't be read
+door_empty: "1.2.3 जैसा फ़्लैट नंबर लिखें, या सिर्फ़ विंग का नंबर।"
+door_digits: "फ़्लैट नंबर में सिर्फ़ अंक होते हैं, जैसे 1.2.3 (विंग, फ़्लोर, फ़्लैट)।"
+door_shape: "फ़्लैट नंबर 1.2.3 जैसा होता है: पहले विंग, फिर फ़्लोर, फिर फ़्लैट।"
+door_wing: "विंग के नंबर 1 से 9 तक हैं।"
+door_top: "मॉडल में फ़्लोर 0 से {max} तक ही हैं, इसलिए फ़्लोर {floor} की जगह सबसे ऊपर वाला फ़्लोर दिख रहा है।"
+# the card on the 3D map
+card_entrance: "एंट्रेंस"
+card_for_door: "फ़्लैट {doors} के लिए"
+card_for_doors: "फ़्लैट {doors} के लिए"
+card_door: "फ़्लैट"
+card_pick_floor: "मॉडल के नीचे फ़्लोर चुनें, तो दिख जाएगा कि वह कहाँ है।"
+card_share: "यह जगह शेयर करें"
+card_copy: "लिंक कॉपी करें"
+card_copied: "लिंक कॉपी हो गया"
+card_clear: "रीसेट करें"
+card_colour: "विंग का रंग"
+card_laundry: "लॉन्ड्री रूम"
+card_laundry_plate: "लॉन्ड्री"
+card_at: "{where} के एंट्रेंस पर"
+card_laundry_at: "{where} के एंट्रेंस पर लॉन्ड्री रूम"
+card_washers: "वॉशिंग मशीन"
+card_dryers: "ड्रायर"
+card_vending: "वेंडिंग मशीन"
+card_none: "नहीं है"
+
+# The menu. title: as short as possible (seven of them stand side by side), kicker: the small words above a
+# page's title, blurb: one line for the menu on phones.
+sections:
+  contacts: { title: "कॉन्टैक्ट", kicker: "किसे कॉल करें", blurb: "Bock Hausservice, Hilpert Hausverwaltung, ROMI" }
+  questions: { title: "सवाल", kicker: "काम की बातें", blurb: "पेंटिंग, कचरे के दिन, हीटिंग, बड़ा सामान ले जाना" }
+  heating: { title: "हीटिंग बिल", kicker: "आपका सालाना बिल", blurb: "बिल कैसे बनता है, 2025 के आँकड़े, कैलकुलेटर" }
+  map: { title: "मैप", kicker: "कहाँ क्या है", blurb: "कोई भी विंग, फ़्लोर, एंट्रेंस या लॉन्ड्री रूम 3D में देखें" }
+  nearby: { title: "आस-पास", kicker: "दो कदम पर", blurb: "डॉक्टर, जानवरों के डॉक्टर, प्रिंटिंग, रीसाइक्लिंग" }
+  manuals: { title: "मैनुअल", kicker: "घर की मशीनें", blurb: "वॉशिंग मशीन, फ़्रिज, माइक्रोवेव, वीडियो इंटरकॉम, AC" }
+  smart: { title: "स्मार्ट होम", kicker: "आइडिया", blurb: "आपके फ़्लैट के लिए कैमरे और डोर सेंसर" }
+
+# The signs under the windows on the home page. title: a plain name that says what is there (at most about 24 letters),
+# line: one more line where the sign is big enough (at most 34 letters).
+windows:
+  contacts: { title: "कॉन्टैक्ट और रिपेयर", line: "कुछ खराब हो तो किसे कॉल करें" }
+  garbage: { title: "कचरा उठने के दिन", line: "किस दिन कौन सा डिब्बा" }
+  heating: { title: "हीटिंग का बिल", line: "आपका सालाना बिल और कैलकुलेटर" }
+  questions: { title: "सवाल-जवाब", line: "चाबी, हीटिंग, इंटरनेट, पेंटिंग" }
+  map: { title: "बिल्डिंग का मैप", line: "फ़्लैट या लॉन्ड्री रूम ढूँढें" }
+  nearby: { title: "पास के डॉक्टर और दुकानें", line: "जानवरों के डॉक्टर, प्रिंटिंग भी" }
+  manuals: { title: "घर की मशीनों के मैनुअल", line: "वॉशिंग मशीन, फ़्रिज, इंटरकॉम" }
+  smart: { title: "स्मार्ट होम के आइडिया", line: "कैमरे और डोर सेंसर" }
+
+# The building: floors from the ground up, the dye and the place of wings 1 to 9, other places
+floors: ["ग्राउंड फ़्लोर", "पहला फ़्लोर", "दूसरा फ़्लोर", "तीसरा फ़्लोर", "चौथा फ़्लोर"]
+wings:
+  - { dye: "केसरिया", where: "उत्तर-पश्चिम का कोना, Adolf-Heyden-Straße पर" }
+  - { dye: "मजीठ लाल", where: "उत्तर की तरफ़, Carl-Spindler-Straße पर" }
+  - { dye: "ऑर्किल बैंगनी", where: "उत्तर की तरफ़, बीच से पूर्व तक, Carl-Spindler-Straße पर" }
+  - { dye: "वोड नीला", where: "उत्तर-पूर्व का कोना, Spree के सामने" }
+  - { dye: "वेल्ड पीला", where: "अंदर आँगन में, उत्तर वाले हिस्से से जुड़ी हुई" }
+  - { dye: "मैलाकाइट हरा", where: "पूर्व की तरफ़, Spree के सामने" }
+  - { dye: "कत्थई", where: "दक्षिण की तरफ़, पूर्व वाला आधा हिस्सा, Henriette-Lustig-Straße पर" }
+  - { dye: "मजेंटा", where: "दक्षिण की तरफ़, पश्चिम वाला आधा हिस्सा, Henriette-Lustig-Straße पर" }
+  - { dye: "प्रशियन नीला", where: "दक्षिण-पश्चिम का कोना, Adolf-Heyden-Straße पर" }
+places: { garage: "गैराज", coffee: "चाय और कॉफ़ी", snacks: "स्नैक्स" }

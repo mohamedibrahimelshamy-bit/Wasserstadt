@@ -1,0 +1,20 @@
+#!/bin/bash
+# Renders every picture of the house front, the snow globe and the landmarks of the languages into ./out, four at a time (about an hour on four
+# processors), then writes the files the site uses. Run it in an empty folder, with Blender's Python module installed:
+#   python3 -m venv bl && bl/bin/pip install bpy numpy pillow fonttools brotli && PATH=$PWD/bl/bin:$PATH bash <repo>/_src/front/render.sh
+here=$(cd "$(dirname "$0")" && pwd); site=$here/../..
+mkdir -p out/turn
+python -c "from fontTools.ttLib import TTFont; t = TTFont('$site/assets/fonts/d-din-pro-700.woff2'); t.flavor = None; t.save('sign.otf')"
+{
+  for light in day night; do
+    echo "globe.py stand $light 900 40 1 sign.otf"; echo "globe.py glass $light 900 56 1"
+    for part in "0 12" "12 24" "24 36"; do echo "globe.py turn $light 640 14 1 36 $part"; done
+    for season in winter spring summer autumn; do echo "street.py ground $season $light 4800 20 1"; done
+    for season in spring summer autumn; do echo "street.py sill $season $light 576 64 1"; done
+    for season in winter summer; do echo "street.py roof $season $light 576 48 1"; done
+    for two in broken,bins money,works door,doctor smart,ask; do echo "windows.py $two $light 576 40 1"; echo "windows.py $two $light 576 40 1 plain"; done
+  done
+  for language in de en tr uk ar pl ru vi hi es; do echo "landmarks.py $language 520 20 1 0 12"; echo "landmarks.py $language 520 20 1 12 24"; done
+} | xargs -P 4 -I{} sh -c "python $here/{}"
+python "$here/pictures.py" out "$site/assets/img"
+python "$here/landmark_pictures.py" out/landmarks "$site/assets/img/landmarks"

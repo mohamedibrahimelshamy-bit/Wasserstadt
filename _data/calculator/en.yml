@@ -1,0 +1,171 @@
+# The words of the bill calculator (_includes/calculator.html, heating-costs/resources/calculator.js) in English.
+# It should be easy for everybody, children and grandparents too: short sentences, one question at a time.
+# {x}, {n}, {all}, {costs}, {paid}, {year} and {typed} are filled in by the calculator.
+intro: A few easy questions, one at a time. At the end you see if you get money back.
+private: "<b>This is private.</b> Your numbers stay on this device. Nobody else can see them, not even the people who run this website."
+delete: Delete my numbers
+noscript: The calculator needs JavaScript.
+back_button: Back
+dont_know: I don’t know
+example: Example
+door: What is your door number?
+door_say: Three numbers, like 4.1.2. The first one is your wing.
+only_wing: I only know my wing
+which_wing: Tap your wing
+wing: Wing
+no_wing: I don’t know my wing either
+area: How big is your flat?
+area_say: It is on your Betriebskostenabrechnung and in your rental contract. Copy the number in the red circle.
+area_odd: That is very big. Is the comma in the right place?
+how: What do you have at hand?
+how_used: My letter from Techem
+how_used_say: The yearly bill for heating and water
+how_readings: My meters
+how_readings_say: To see where you stand this year
+how_typical: Neither
+how_typical_say: We use what a flat of your size normally needs
+uses:
+  heat:
+    used: How much heating did you use?
+    used_say: Page 1 of the letter from Techem, at the bottom. Copy the number in the red circle.
+    readings: Your heating meter
+  hot:
+    used: How much hot water did you use?
+    used_say: Page 1 of the letter from Techem, at the bottom. Copy the numbers in the red circles.
+    readings: Your hot water meter
+  cold:
+    used: How much cold water did you use?
+    used_say: Page 2 of the letter from Techem, at the top. Copy the numbers in the red circles.
+    readings: Your cold water meter
+readings_say: You need two numbers. The first one is in the red circle on your last letter from Techem.
+from: From the letter
+from_say: Just moved in? Then it is in your handover protocol.
+to: From the meter, today
+to_say: Red digits come after the comma.
+add_meter: I have a second meter
+second: Second number, if you have one
+two_meters: Many flats have two, in the kitchen and in the bathroom.
+remove_meter: Remove the second meter
+odd: That is a lot. Is the comma in the right place?
+cooling: Does your flat have air conditioning?
+cooling_say: Only a few flats do. It costs them extra.
+say_yes: "Yes"
+say_no: "No"
+paid: How much do you pay in advance?
+paid_month_say: You pay it every month with your rent. It is on page 2 of your Betriebskostenabrechnung, and in your contract.
+paid_year_say: It is on page 2 of your Betriebskostenabrechnung.
+month: Per month
+whole_year: Whole year
+paid_running: BK, for operational costs
+paid_heating: HK, for heating and water
+ask_paid: Do I get money back?
+doubt_change: Change the numbers
+help_link: Help us add the numbers for your wing
+answers: Your answers
+change: Change
+year: Prices from
+again: Start again
+more: Make it more exact
+more_say: You can leave these empty. Then we estimate them.
+tax: Property tax for the year
+tax_say: "Betriebskostenabrechnung, page 1: the line Grundsteuer, last column"
+heating_area: Heating area
+heating_area_say: "Letter from Techem, page 1: the line “m² beh. NF”, column “Ihre Einheiten”"
+alarms: Smoke alarms
+alarms_say: Count the ones on your ceilings.
+lines_title: See every line
+lines_help: In the same order as your statement, so you can compare. A cent more or less is just rounding.
+lines_running: Operational costs
+lines_heating: Heating and water
+sum: Together
+js:
+  unit_alarms: alarms
+  unit_flats: units
+  progress: "Question {n} of {all}"
+  next: Next
+  finish: Show me the answer
+  done: Done
+  made: "That makes {x}."
+  door_empty: Type your door number first, or tap “I only know my wing”.
+  door_oops: Door numbers look like 4.1.2. Please check yours.
+  area_oops: Type the size of your flat first, for example 52.5.
+  use_oops: Type the number first, or tap “I don’t know”.
+  paid_oops: Type both numbers first, or tap “I don’t know”.
+  doubt_year: Is that for the whole year?
+  doubt_year_say: "You typed {typed}. Every month, that would be {year} a year. That is far too much for your flat."
+  doubt_year_yes: Yes, that was the whole year
+  doubt_year_no: No, I pay that every month
+  doubt_month: Is that for one month?
+  doubt_month_say: "You typed {typed}. For a whole year, that is very little for your flat."
+  doubt_month_yes: Yes, I pay that every month
+  doubt_month_no: No, that was the whole year
+  hint_check: The amount you paid in advance looks unusual. Please check it below.
+  backwards: The number from the meter is smaller than the one from the letter. Are they mixed up?
+  costs_all: Your flat costs about
+  costs_heating: Heating and water cost about
+  monthly: "a year. That is {x} a month."
+  back: You get back about
+  owe: You still have to pay about
+  even: You are even
+  why_back: "You paid {paid} in advance, but only used {costs}."
+  why_owe: "You paid {paid} in advance, but used {costs}."
+  why_even: "You paid {paid} in advance and used {costs}."
+  bar_paid: Paid in advance
+  bar_costs: Used
+  hint_typical: This is a guess. We used what a flat of your size normally needs.
+  hint_some: "Part of this is a guess. For {x} we used what a flat of your size normally needs."
+  hint_year: This always counts a whole year, so it fits best around New Year.
+  hint_estimated: Some prices for wing 5 are estimates for now.
+  hint_old: "These are the prices from {year}. We don’t have newer ones for your wing yet."
+  hint_no_running: This is only heating and water. We don’t have the operational costs yet.
+  uses: { heat: heating, hot: hot water, cold: cold water }
+  names: { heat: Heating, hot: Hot water, cold: Cold water }
+  and: " and "
+  your_flat: Your flat
+  wing: Wing
+  average: average of all wings
+  size: Size
+  use: What you used
+  typical: normal for your size
+  cooling: Air conditioning
+  say_yes: "Yes"
+  say_no: "No"
+  unknown: I don’t know
+  a_year: "{x} a year"
+  delete_sure: Delete all the numbers you typed in here?
+  guess: Estimated from your living area
+  own: From your statement
+  note_old_water: "The water costs for {year} are probably too low. The 2025 statement charges fresh water and sewage for hot water too, and our prices for {year} don’t include that yet."
+  note_heating_area: The heating area is estimated as 93% of your living area, the average in wings 3 and 4.
+  note_tax: The property tax is estimated from your living area. Your own amount can be quite different.
+  note_fans: Cleaning the bathroom fans (Wartung Lüfter) is not included. Only some flats pay for it.
+  lines:
+    tax: Property tax
+    snow: Snow and ice
+    street: Street cleaning
+    waste: Waste disposal
+    recycling: Recycling
+    lifts: Lifts
+    garden: Garden
+    cleaning: Cleaning
+    caretaker: Caretaker
+    lights: Lights
+    yard: Courtyard lights
+    pump: Pump electricity
+    insurance: Insurance
+    lifting: Lifting pumps
+    alarms: Smoke alarms
+    roof: Roof and gutters
+    heating_care: Heating maintenance
+    smoke_vents: Smoke vents and fire doors
+    maintenance: Other maintenance
+    cooling: Air conditioning
+    heating_base: Heating, basic costs
+    heating_used: Heating, consumption
+    heating_facade: Facade heating
+    hot_base: Hot water, basic costs
+    hot_used: Hot water, consumption
+    water: Fresh water
+    sewage: Sewage
+    meter_rent: Renting the meters
+    meter_reading: Reading the meters

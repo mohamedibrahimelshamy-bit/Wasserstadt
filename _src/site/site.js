@@ -3,6 +3,8 @@
 import { parseDoor, doorHash } from '../building-3d/door.js';
 import { startSeasons } from './seasons.js';
 import { startSanta } from './santa.js';
+import { say } from './words.js';
+import { startLanguages, arrive } from './voyage.js';
 
 document.documentElement.classList.add('js');
 
@@ -22,12 +24,6 @@ const EASE = 'cubic-bezier(0.2, 0.75, 0.25, 1)';
 
 const icon = (name) => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
-
-// The few words this script adds to a page, in the page's language
-const WORDS = {
-  en: { call: 'Call', email: 'Email', calendar: 'Calendar', pdf: 'PDF', map: 'Map', open: 'Open', calculator: 'Open the calculator' },
-  de: { call: 'Anrufen', email: 'E-Mail', calendar: 'Kalender', pdf: 'PDF', map: 'Karte', open: 'Öffnen', calculator: 'Zum Rechner' },
-}[document.documentElement.lang === 'de' ? 'de' : 'en'];
 
 // Menu button (phones): a full-screen sheet; the page behind it doesn't scroll
 const toggle = document.querySelector('.menu-toggle');
@@ -75,35 +71,29 @@ window.addEventListener('storage', (e) => { if (e.key === 'theme') setTheme(THEM
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paintBar);
 window.addEventListener('pageshow', (e) => { if (e.persisted) setTheme(THEMES.includes(savedTheme()) ? savedTheme() : 'system'); });
 
-// Switching language keeps your place: an open question or a door number on the map has the
-// same #address in both languages
-document.querySelectorAll('[data-lang-switch]').forEach((a) => a.addEventListener('click', () => {
-  if (location.hash) a.href = a.href.split('#')[0] + location.hash;
-}));
-
-// The appearance pop-up in the header closes after a tap on a choice, a tap outside, or Escape
-const themeMenu = document.querySelector('.theme-menu');
-if (themeMenu) {
+// The pop-ups in the header (language, light or dark) close after a tap outside or Escape, and the appearance
+// one after a tap on a choice
+document.querySelectorAll('.theme-menu, .lang-menu').forEach((menu) => {
   let byPointer = false;
-  themeMenu.addEventListener('pointerdown', () => { byPointer = true; });
-  themeMenu.addEventListener('keydown', (e) => {
+  menu.addEventListener('pointerdown', () => { byPointer = true; });
+  menu.addEventListener('keydown', (e) => {
     byPointer = false;
-    if (e.key === 'Escape' && themeMenu.open) { themeMenu.open = false; themeMenu.querySelector('summary').focus(); }
+    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
   });
-  themeMenu.addEventListener('change', () => { if (byPointer) themeMenu.open = false; }); // arrow keys keep it open
-  document.addEventListener('click', (e) => { if (themeMenu.open && !themeMenu.contains(e.target)) themeMenu.open = false; });
-  window.addEventListener('pagehide', () => { themeMenu.open = false; });
-}
+  menu.addEventListener('change', () => { if (byPointer) menu.open = false; }); // arrow keys keep it open
+  document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  window.addEventListener('pagehide', () => { menu.open = false; });
+});
 
 // What a link in a fact row does, and how its value reads best
 function actionFor(a) {
   const href = a.getAttribute('href') || '';
-  if (href.startsWith('tel:')) return { label: WORDS.call, icon: 'phone' };
-  if (href.startsWith('mailto:')) return { label: WORDS.email, icon: 'mail' };
-  if (/\.ics($|\?)/i.test(href)) return { label: WORDS.calendar, icon: 'calendar' };
-  if (/\.pdf($|\?)/i.test(href)) return { label: WORDS.pdf, icon: 'doc' };
-  if (/maps\.app\.goo\.gl|google\.[a-z.]+\/maps|maps\.apple/.test(href)) return { label: WORDS.map, icon: 'pin' };
-  return { label: WORDS.open, icon: 'external' };
+  if (href.startsWith('tel:')) return { label: say('call'), icon: 'phone' };
+  if (href.startsWith('mailto:')) return { label: say('email'), icon: 'mail' };
+  if (/\.ics($|\?)/i.test(href)) return { label: say('calendar'), icon: 'calendar' };
+  if (/\.pdf($|\?)/i.test(href)) return { label: say('pdf'), icon: 'doc' };
+  if (/maps\.app\.goo\.gl|google\.[a-z.]+\/maps|maps\.apple/.test(href)) return { label: say('map'), icon: 'pin' };
+  return { label: say('open'), icon: 'external' };
 }
 function tidyValue(a) {
   const text = a.textContent.trim();
@@ -133,9 +123,9 @@ document.querySelectorAll('.prose table').forEach((table) => {
         a.href = link.href;
         if (/^https?:/.test(link.getAttribute('href'))) { a.target = '_blank'; a.rel = 'noopener'; }
         a.innerHTML = `<span class="fact-k"></span><span class="fact-v"></span><span class="fact-act">${icon(act.icon)}${act.label}</span>`;
-        // a link that only says "Download" or shows a file name reads better as its label
+        // a link to a file only says "Download" or its file name: its label reads better
         const text = link.textContent.trim();
-        const fileLike = /\.(pdf|ics|mp4|zip)$/i.test(text) || /^(download|link|open|here|herunterladen|öffnen|hier)$/i.test(text);
+        const fileLike = /\.(pdf|ics|mp4|zip)$/i.test(link.getAttribute('href'));
         a.querySelector('.fact-k').textContent = fileLike ? '' : label;
         a.querySelector('.fact-v').textContent = fileLike ? label : tidyValue(link);
         li.appendChild(a);
@@ -186,11 +176,11 @@ document.querySelectorAll('.prose ul').forEach((ul) => {
 
 // The calculator link becomes a button
 document.querySelectorAll('.prose a[href$="heating-costs.html"]').forEach((a) => {
-  if (!/calculator|rechner/i.test(a.textContent)) return;
-  a.classList.add('cta');
   const li = a.closest('li');
-  if (li) li.classList.add('cta-item');
-  a.textContent = WORDS.calculator;
+  if (!li || li.textContent.trim() !== a.textContent.trim()) return; // only the one that stands on its own
+  a.classList.add('cta');
+  li.classList.add('cta-item');
+  a.textContent = say('open_calculator');
   a.insertAdjacentHTML('afterbegin', icon('calculator'));
 });
 
@@ -305,6 +295,18 @@ if (finder) {
   });
 }
 
+// The building in the snow globe is only fetched when somebody comes near it (globe.js)
+const globe = document.querySelector('.globe');
+if (globe && 'IntersectionObserver' in window) {
+  new IntersectionObserver((entries, watch) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    watch.disconnect();
+    import(globe.dataset.globe).then(({ startGlobe }) => startGlobe(globe, finder?.querySelector('input'))).catch(() => {}); // the still picture stays
+  }, { rootMargin: '500px' }).observe(globe);
+}
+
 // Snow, rain, light and shade, depending on the season
 startSeasons();
 startSanta();
+startLanguages();
+arrive();

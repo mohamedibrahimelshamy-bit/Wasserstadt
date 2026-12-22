@@ -2,28 +2,27 @@
 layout: default
 ---
 {%- comment -%}
-  The home page content is readme.md. Two invisible markers in it tell this layout what to replace:
-  <!-- site:hide --> … <!-- /site:hide -->          the title and photo (drawn below as the hero)
-  <!-- site:sections --> … <!-- /site:sections -->  the table of contents (drawn below as tiles)
-  GitHub ignores the markers, so the README still reads normally there.
+  The home page: the photo of the season, the house front whose windows are the menu (_data/front.yml), the
+  building in a snow globe with the door search, and how to join in (the words are in _data/i18n/).
+  From readme.md, which introduces the project on GitHub, it takes "Add to Home Screen", and any section
+  that is added to the readme later. Its welcome, contents and "Contribution" are told here in other words.
 {%- endcomment -%}
-{%- assign body = content -%}
-{%- if body contains '<!-- site:hide -->' -%}
-  {%- assign a = body | split: '<!-- site:hide -->' -%}
-  {%- assign b = a[1] | split: '<!-- /site:hide -->' -%}
-  {%- assign body = a[0] | append: b[1] -%}
-{%- endif -%}
-{%- assign intro = body -%}
-{%- assign rest = '' -%}
-{%- if body contains '<!-- site:sections -->' -%}
-  {%- assign a = body | split: '<!-- site:sections -->' -%}
-  {%- assign b = a[1] | split: '<!-- /site:sections -->' -%}
-  {%- assign intro = a[0] -%}
-  {%- assign rest = b[1] -%}
-{%- endif -%}
 {%- include lang.html -%}
+{%- assign add_to_home = '' -%}
+{%- assign rest = '' -%}
+{%- assign parts = content | split: '<h2' -%}
+{%- for part in parts offset: 1 -%}
+  {%- if part contains 'id="add-to-home-screen"' -%}
+    {%- assign cut = part | split: '</h2>' -%}
+    {%- assign add_to_home = cut[1] -%}
+  {%- elsif part contains 'id="welcome"' or part contains 'id="contribution"' -%}
+  {%- else -%}
+    {%- assign rest = rest | append: '<h2' | append: part -%}
+  {%- endif -%}
+{%- endfor -%}
 {%- assign img = '/assets/img/' | relative_url -%}
 <main id="main" class="home">
+  <div class="home-in">
   {%- comment -%} What is new. Once closed it stays closed on that device; a new name in data-news shows the next one to everybody. {%- endcomment %}
   <aside class="news" data-news="calculator-2025" aria-label="{{ t.news }}">
     <a href="{{ lp | append: '/heating-costs/resources/heating-costs.html' | relative_url }}">
@@ -45,16 +44,16 @@ layout: default
   </aside>
   <section class="home-top" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="tag"><span class="tag-name">Berlin-Köpenick</span><span class="tag-district">{{ t.district }}</span></p>
-      <h1 class="hero-title" id="hero-title"><span class="hero-pre" data-text="Wasserstadt">Wasserstadt</span> <span class="hero-main" data-text="Spindlersfeld">Spindlersfeld</span></h1>
+      <p class="tag" lang="de" dir="ltr"><span class="tag-name">Wasserstadt Spindlersfeld</span><span class="tag-district">Berlin-Köpenick</span></p>
+      <h1 class="hero-title" id="hero-title"><span class="hero-main" data-text="{{ t.hello }}">{{ t.hello }}</span></h1>
+      <p class="hero-lead">{{ t.hello_lead }}</p>
     </div>
 
     {%- comment -%} Until 1 January 2027 the Santa in the Christmas photo comes to life (_src/site/santa.js) {%- endcomment %}
     <figure class="hero-photo" data-santa="{{ '/assets/js/santa.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-santa-model="{{ '/assets/js/santa.bin' | relative_url }}?v={{ site.time | date: '%s' }}" data-santa-gone="{{ img }}seasons/winter/santa-gone.webp" data-santa-again="{{ t.santa_again }}" data-santa-until="2027-01-01T23:00:00Z">
-      {%- assign hero_sizes = "(min-width: 1280px) 900px, (min-width: 1024px) calc((100vw - 64px) * 0.74), (min-width: 720px) calc((100vw - 64px) * 1.12), calc((100vw - 32px) * 1.43)" %}
+      {%- assign hero_sizes = "(min-width: 1280px) 800px, (min-width: 1024px) calc((100vw - 64px) * 0.65), (min-width: 720px) calc((100vw - 64px) * 1.12), calc((100vw - 32px) * 1.43)" %}
       <img id="hero-img" sizes="{{ hero_sizes }}" width="1792" height="1008" fetchpriority="high" alt="">
       <noscript><img src="{{ img }}hero-autumn-1200.webp" srcset="{{ img }}hero-autumn-800.webp 800w, {{ img }}hero-autumn-1200.webp 1200w, {{ img }}hero-autumn-1792.webp 1792w" sizes="{{ hero_sizes }}" width="1792" height="1008" alt="{{ t.hero_alt }}"></noscript>
-      <figcaption class="hero-chip"><b>1873</b>{{ t.hero_chip }}</figcaption>
       <script>
         // The photo follows the season, which the head of the page has already picked. The Christmas
         // photo shows only while the site wears its Christmas dress (1 December to 6 January); for the
@@ -107,55 +106,70 @@ layout: default
         })();
       </script>
     </figure>
-
-    <div class="prose hero-intro">
-{{ intro }}
-    </div>
-
-    <form class="door-finder" action="{{ lp | append: '/maps/maps.html' | relative_url }}" autocomplete="off">
-      <div class="finder-head">
-        <label class="finder-label" for="home-door">{{ t.find_door }}</label>
-        <span class="arches" aria-hidden="true"><span class="arch"><b>1</b><em>{{ t.wing }}</em></span><span class="arch"><b>2</b><em>{{ t.floor }}</em></span><span class="arch"><b>3</b><em>{{ t.door }}</em></span></span>
-      </div>
-      <div class="finder-row">
-        <input id="home-door" name="door" inputmode="decimal" enterkeyhint="go" placeholder="1.2.3" aria-describedby="home-door-help">
-        <button type="submit" class="btn btn-round" aria-label="{{ t.show_on_map }}">{% include icon.html name="arrow" weight=2 %}</button>
-      </div>
-      <p class="finder-help" id="home-door-help">{{ t.door_help }}</p>
-    </form>
   </section>
+  </div>
 
-  <section class="guide" aria-labelledby="guide-title">
-    <div class="guide-head">
-      <h2 class="guide-title" id="guide-title">{{ t.guide }}</h2>
-      <p class="label">{{ site.data.sections | size }} {{ t.n_sections }}</p>
-    </div>
-    <nav class="bento" aria-labelledby="guide-title">
-      {%- for s in site.data.sections %}{% if s.featured %}
-      {%- if lang == 'de' %}{% assign s_title = s.de.title %}{% assign s_blurb = s.de.blurb %}{% else %}{% assign s_title = s.title %}{% assign s_blurb = s.blurb %}{% endif %}
-      <a class="tile tile-map" href="{{ lp | append: s.url | relative_url }}" style="--dye: {{ s.dye }}; --dye-ink: {{ s.dye_ink }}">
-        <img class="tile-img" src="{{ img }}map-preview.webp" width="1200" height="760" alt="{{ t.map_alt }}" loading="lazy">
-        <span class="tile-badge">{{ t.map_badge }}</span>
-        <span class="tile-body">
-          <span class="tile-title">{{ s_title }}</span>
-          <span class="tile-blurb">{{ s_blurb }}</span>
-        </span>
-        <span class="tile-go">{% include icon.html name="arrow" weight=2 %}</span>
-      </a>
-      {%- endif %}{% endfor %}
-      {%- for s in site.data.sections %}{% unless s.featured %}
-      {%- if lang == 'de' %}{% assign s_title = s.de.title %}{% assign s_blurb = s.de.blurb %}{% else %}{% assign s_title = s.title %}{% assign s_blurb = s.blurb %}{% endif %}
-      <a class="tile" href="{{ lp | append: s.url | relative_url }}" style="--dye: {{ s.dye }}; --dye-ink: {{ s.dye_ink }}">
-        <span class="tile-arch" style="view-transition-name: arch-{{ forloop.index }}">{% include icon.html name=s.icon weight=2 %}</span>
-        <span class="tile-title">{{ s_title }}</span>
-        <span class="tile-blurb">{{ s_blurb }}</span>
-        <span class="tile-go">{% include icon.html name="arrow" weight=2 %}</span>
-      </a>
-      {%- endunless %}{% endfor %}
+  {%- comment -%} The house front. Its pictures follow the season and the light (site.css, seasons.css). {%- endcomment %}
+  <section class="front" aria-labelledby="front-title">
+    <h2 class="sr-only" id="front-title">{{ t.sections_label }}</h2>
+    <div class="front-roof" aria-hidden="true"></div>
+    <nav class="front-wall" aria-labelledby="front-title">
+      {%- assign pic = '/assets/img/front/' | relative_url %}
+      {%- for w in site.data.front %}
+      {%- assign sign = t.windows[w.picture] %}
+      <a class="window" href="{{ lp | append: w.url | relative_url }}" style="--day: url('{{ pic }}{{ w.picture }}-day.webp'); --night: url('{{ pic }}{{ w.picture }}-night.webp'); --winter-day: url('{{ pic }}{{ w.picture }}-winter-day.webp'); --winter-night: url('{{ pic }}{{ w.picture }}-winter-night.webp')"><span class="window-sign"><b>{{ sign.title }}</b> <span>{{ sign.line }}</span></span></a>
+      {%- endfor %}
     </nav>
+    <div class="front-street" role="img" aria-label="{{ t.street_alt }}"></div>
   </section>
 
+  {%- comment -%} The building in a snow globe (_src/site/globe.js, fetched when it comes near). Typing a door number turns it to that wing. {%- endcomment %}
+  <section class="home-map" id="map" aria-labelledby="map-title">
+    <div class="home-map-copy">
+      <h2 id="map-title">{{ t.map_title }}</h2>
+      <p>{{ t.map_lead }}</p>
+    </div>
+    <div class="globe" data-globe="{{ '/assets/js/globe.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-pictures="{{ '/assets/img/globe/' | relative_url }}" data-wings="{{ site.data.building.wings | jsonify | escape }}" data-entrances="{{ site.data.building.entrances | jsonify | escape }}">
+      <div class="globe-view">
+        <div class="globe-stand"></div>
+        <div class="globe-house" role="img" aria-label="{{ t.globe_alt }}"></div>
+        <div class="globe-glass"></div>
+        <p class="globe-pin" hidden></p>
+      </div>
+      <button type="button" class="globe-shake" hidden>{{ t.globe_shake }}</button>
+    </div>
+    <div class="home-map-find">
+      <form class="door-finder" action="{{ lp | append: '/maps/maps.html' | relative_url }}" autocomplete="off">
+        <div class="finder-head">
+          <label class="finder-label" for="home-door">{{ t.find_door }}</label>
+          <span class="arches" aria-hidden="true"><span class="arch"><b>1</b><em>{{ t.wing }}</em></span><span class="arch"><b>2</b><em>{{ t.floor }}</em></span><span class="arch"><b>3</b><em>{{ t.door }}</em></span></span>
+        </div>
+        <div class="finder-row">
+          <input id="home-door" name="door" inputmode="decimal" enterkeyhint="go" placeholder="1.2.3" aria-describedby="home-door-help">
+          <button type="submit" class="btn btn-round" aria-label="{{ t.show_on_map }}">{% include icon.html name="arrow" weight=2 %}</button>
+        </div>
+        <p class="finder-help" id="home-door-help">{{ t.door_help }}</p>
+      </form>
+      <a class="text-link" href="{{ lp | append: '/maps/maps.html' | relative_url }}">{{ t.map_open }}{% include icon.html name="arrow" weight=2 %}</a>
+    </div>
+  </section>
+
+  <section class="join" id="contribution" aria-labelledby="join-title">
+    <h2 id="join-title">{{ t.join_title }}</h2>
+    <p>{{ t.join_text }}</p>
+    <p class="join-do"><a class="btn" href="mailto:spindlersfeldwasserstadt@gmail.com">{{ t.join_mail }}</a> <a class="text-link" href="https://buymeacoffee.com/tamasfulop">{{ t.join_coffee }}{% include icon.html name="arrow" weight=2 %}</a></p>
+    {%- if add_to_home != '' %}
+    <details class="join-more">
+      <summary>{{ t.join_phone }}</summary>
+      <div class="prose" id="add-to-home-screen">
+{{ add_to_home }}
+      </div>
+    </details>
+    {%- endif %}
+  </section>
+  {%- if rest != '' %}
   <div class="prose home-rest">
 {{ rest }}
   </div>
+  {%- endif %}
 </main>

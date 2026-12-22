@@ -1,0 +1,149 @@
+# All words of the site around the pages themselves, in Polish: menu, buttons, home page, 3D map.
+# (The pages are the Markdown files, the bill calculator's words are in _data/calculator/.)
+# Every language has a file like this with the same entries. How to add a language: _src/README.md.
+
+name: "Polski"
+locale: "pl_PL"
+description: "Przydatne informacje dla mieszkańców Wasserstadt Spindlersfeld w berlińskim Köpenick."
+skip: "Przejdź do treści"
+home_label: "Wasserstadt Spindlersfeld, strona główna"
+menu: "Menu"
+close: "Zamknij"
+sections_label: "Działy"
+nav_foot: "Od sąsiadów dla sąsiadów"
+appearance: "Wygląd"
+system: "Automatyczny"
+light: "Jasny"
+dark: "Ciemny"
+language: "Język"
+on_this_page: "Na tej stronie"
+footer_history: "Ringbau to dawny główny budynek pralni i farbiarni W.&nbsp;Spindler, którą otwarto tu, nad Sprewą, w 1873 roku. <a href=\"https://de.wikipedia.org/wiki/W._Spindler\">Kim był Wilhelm Spindler?</a>"
+footer_contribute: "Od sąsiadów dla sąsiadów. Masz pomysł albo poprawkę? Napisz <a href=\"mailto:spindlersfeldwasserstadt@gmail.com\">maila</a> albo zajrzyj na <a href=\"https://github.com/wasserstadtspindlersfeld/home\">GitHuba</a>."
+# home page
+hello: "Cześć, sąsiedzi!"
+hello_lead: "Wszystko o naszym budynku w jednym miejscu. Wybierz okno i zajrzyj."
+hero_alt: "Ringbau z lotu ptaka jesienią, za nim Sprewa"
+hero_alt_spring: "Ringbau z lotu ptaka wiosną, wśród kwitnących drzew"
+hero_alt_summer: "Ringbau z lotu ptaka latem, za nim Sprewa"
+hero_alt_winter: "Ringbau z lotu ptaka w świątecznych dekoracjach"
+santa_again: "Niech Mikołaj poleci jeszcze raz"
+news: "Co nowego"
+news_title: "Zwrot czy dopłata?"
+news_text: "Policzy to nasz nowy kalkulator. Są w nim ceny z 2025 roku dla skrzydeł od 3 do 5."
+news_go: "Sprawdź"
+news_close: "Zamknij wiadomość"
+street_alt: "Sąsiedzi przed domem"
+map_title: "Plan budynku"
+map_lead: "To nasz budynek. Możesz go obracać i nim potrząsać. Wpisz numer mieszkania, a obróci się do ciebie właściwym skrzydłem."
+map_open: "Otwórz duży plan"
+globe_alt: "Mały model budynku w szklanej kuli ze śniegiem"
+globe_shake: "Potrząśnij kulą"
+join_title: "Czegoś tu brakuje? Daj znać!"
+join_text: "Tę stronę robią ludzie, którzy tu mieszkają. Wiesz coś, co przyda się innym w budynku? Napisz maila albo wiadomość w grupie na WhatsAppie, a my to dodamy."
+join_mail: "Napisz maila"
+join_coffee: "Podziękuj kawą"
+join_phone: "Dodaj tę stronę do ekranu telefonu"
+find_door: "Znajdź<br>drzwi"
+wing: "Skrzydło"
+floor: "Piętro"
+door: "Drzwi"
+show_on_map: "Pokaż na planie"
+door_help: "Numer mieszkania czytaj tak: <b>skrzydło.piętro.drzwi</b>. 1.2.3 to skrzydło 1, piętro 2, drzwi 3."
+# 3D map
+b3d_title: "Budynek w 3D"
+b3d_lead: "Wybierz skrzydło albo wpisz numer mieszkania, a zobaczysz, gdzie to jest. Link możesz wysłać gościom."
+b3d_canvas: "Model 3D budynku z dziewięcioma skrzydłami. Przyciski skrzydeł pod modelem działają tak samo jak dotknięcie modelu."
+b3d_night: "Widok nocą"
+b3d_zoom_in: "Powiększ"
+b3d_zoom_out: "Pomniejsz"
+b3d_reset: "Pokaż cały budynek"
+b3d_hint_touch: "Obrót: przeciągnij · Zoom: dwa palce"
+b3d_hint_mouse: "Obrót: przeciągnij · Zoom: Ctrl i kółko myszy"
+b3d_hint_wheel: "Żeby powiększyć, przytrzymaj Ctrl (lub ⌘) i przewiń"
+b3d_floors: "Piętro"
+b3d_pick_floor: "Wybierz piętro"
+b3d_loading: "Budynek się wczytuje…"
+b3d_fallback: "Twoja przeglądarka nie potrafi pokazać budynku w 3D. Przyciski skrzydeł i tak działają, a zwykły plan znajdziesz niżej na tej stronie."
+b3d_empty: "Dotknij skrzydła na modelu, wybierz jeden z kolorowych przycisków albo wpisz numer mieszkania."
+b3d_find: "Znajdź drzwi"
+b3d_show: "Pokaż"
+b3d_help: "Numer mieszkania czytaj tak: <b>skrzydło.piętro.drzwi</b>. 1.2.3 to skrzydło 1, piętro 2, drzwi 3."
+b3d_wings: "Skrzydła"
+b3d_legend: "Kolory skrzydeł są takie same jak na planach do wydrukowania. Każdy nosi nazwę barwnika, na pamiątkę dawnej farbiarni Spindlera."
+b3d_laundry: "Pralnie"
+b3d_noscript: "Plan 3D potrzebuje JavaScriptu. Zwykły plan znajdziesz niżej na tej stronie."
+
+choose_language: "Wybierz język"
+translation_note: "Tę stronę przetłumaczył program komputerowy. Jeśli coś brzmi dziwnie, <a href=\"mailto:spindlersfeldwasserstadt@gmail.com\">napisz do nas</a>, chętnie to poprawimy."
+# small words on links and buttons
+call: "Zadzwoń"
+email: "E-mail"
+calendar: "Kalendarz"
+pdf: "PDF"
+map: "Mapa"
+open: "Otwórz"
+open_calculator: "Otwórz kalkulator"
+calculator_title: "Kalkulator kosztów"
+calculator_kicker: "Twoje roczne rozliczenie"
+# messages when a door number can't be read
+door_empty: "Wpisz numer mieszkania, na przykład 1.2.3, albo sam numer skrzydła."
+door_digits: "W numerze mieszkania są tylko cyfry, na przykład 1.2.3 (skrzydło, piętro, drzwi)."
+door_shape: "Numer mieszkania wygląda tak: 1.2.3, czyli skrzydło, piętro, drzwi."
+door_wing: "Skrzydła mają numery od 1 do 9."
+door_top: "Model pokazuje piętra od 0 do {max}, dlatego piętro {floor} widać tu jako najwyższe."
+# the card on the 3D map
+card_entrance: "Wejście od ulicy"
+card_for_door: "do drzwi {doors}"
+card_for_doors: "do drzwi {doors}"
+card_door: "drzwi"
+card_pick_floor: "Wybierz piętro pod modelem, a zobaczysz, gdzie ono jest."
+card_share: "Udostępnij to miejsce"
+card_copy: "Kopiuj link"
+card_copied: "Link skopiowany"
+card_clear: "Wyczyść"
+card_colour: "Kolor skrzydła"
+card_laundry: "Pralnia"
+card_laundry_plate: "Pralnia"
+card_at: "Przy wejściu {where}"
+card_laundry_at: "Pralnia przy wejściu {where}"
+card_washers: "Pralki"
+card_dryers: "Suszarki"
+card_vending: "Automaty"
+card_none: "Brak"
+
+# The menu. title: as short as possible (seven of them stand side by side), kicker: the small words above a
+# page's title, blurb: one line for the menu on phones.
+sections:
+  contacts: { title: "Kontakty", kicker: "Do kogo dzwonić", blurb: "Bock Hausservice, Hilpert Hausverwaltung, ROMI" }
+  questions: { title: "Pytania", kicker: "Warto wiedzieć", blurb: "Malowanie, wywóz śmieci, ogrzewanie, przewóz dużych rzeczy" }
+  heating: { title: "Ogrzewanie", kicker: "Twoje roczne rozliczenie", blurb: "Jak czytać rozliczenie, liczby za 2025 rok, kalkulator" }
+  map: { title: "Plan budynku", kicker: "Gdzie co jest", blurb: "Każde skrzydło, piętro, wejście i pralnia w 3D" }
+  nearby: { title: "W okolicy", kicker: "Tuż za rogiem", blurb: "Lekarze, weterynarz, ksero, recykling" }
+  manuals: { title: "Instrukcje", kicker: "Sprzęt w mieszkaniu", blurb: "Pralka, lodówka, mikrofalówka, wideodomofon, klimatyzacja" }
+  smart: { title: "Smart home", kicker: "Pomysły", blurb: "Kamery i czujniki, które pilnują mieszkania" }
+
+# The signs under the windows on the home page. title: a plain name that says what is there (at most about 24 letters),
+# line: one more line where the sign is big enough (at most 34 letters).
+windows:
+  contacts: { title: "Kontakty i naprawy", line: "Gdzie dzwonić, gdy coś nie działa" }
+  garbage: { title: "Wywóz śmieci", line: "Co i kiedy zabiera śmieciarka" }
+  heating: { title: "Koszty ogrzewania", line: "Roczne rozliczenie i kalkulator" }
+  questions: { title: "Pytania i odpowiedzi", line: "Klucze, ogrzewanie, internet" }
+  map: { title: "Plan budynku", line: "Znajdź drzwi albo pralnię" }
+  nearby: { title: "Lekarze i sklepy w okolicy", line: "Weterynarz, ksero i recykling" }
+  manuals: { title: "Instrukcje obsługi", line: "Pralka, lodówka, wideodomofon" }
+  smart: { title: "Pomysły na smart home", line: "Kamery i czujniki na drzwi" }
+
+# The building: floors from the ground up, the dye and the place of wings 1 to 9, other places
+floors: ["Parter", "1. piętro", "2. piętro", "3. piętro", "4. piętro"]
+wings:
+  - { dye: "Szafran", where: "Północno-zachodni róg, przy Adolf-Heyden-Straße" }
+  - { dye: "Czerwień z marzany", where: "Od północy, przy Carl-Spindler-Straße" }
+  - { dye: "Purpura z orselii", where: "Od północy, środek i część wschodnia, przy Carl-Spindler-Straße" }
+  - { dye: "Błękit z urzetu", where: "Północno-wschodni róg, nad Sprewą" }
+  - { dye: "Żółcień z rezedy", where: "Na dziedzińcu, połączone z północną częścią budynku" }
+  - { dye: "Zieleń malachitowa", where: "Od wschodu, nad Sprewą" }
+  - { dye: "Brąz z katechu", where: "Od południa, wschodnia połowa, przy Henriette-Lustig-Straße" }
+  - { dye: "Fuksyna", where: "Od południa, zachodnia połowa, przy Henriette-Lustig-Straße" }
+  - { dye: "Błękit pruski", where: "Południowo-zachodni róg, przy Adolf-Heyden-Straße" }
+places: { garage: "garaż", coffee: "Kawa i herbata", snacks: "Przekąski" }

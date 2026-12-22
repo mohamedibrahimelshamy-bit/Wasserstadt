@@ -1,4 +1,4 @@
-# Contacts
+# Contacts and repairs
 
 ## Bock Hausservice
 
@@ -37,7 +37,7 @@ Typical topics:
 
 ## Hilpert Hausverwaltung
 
-Regarding Hausverwaltung topics, you can try to contact them first - but it's worth to check their website and see which company is assigned to which address. Most of the addresses are assigned to Bock Hausverwaltung - in that case, it is better to contact them directly.
+Regarding Hausverwaltung topics, you can try to contact them first - but it's worth to check their website and see which company is assigned to which address. Most of the addresses are assigned to Bock Hausservice - in that case, it is better to contact them directly.
 
 Topics:
 - Underground garage

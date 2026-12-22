@@ -1,0 +1,149 @@
+# All words of the site around the pages themselves, in Russian: menu, buttons, home page, 3D map.
+# (The pages are the Markdown files, the bill calculator's words are in _data/calculator/.)
+# Every language has a file like this with the same entries. How to add a language: _src/README.md.
+
+name: "Русский"
+locale: "ru_RU"
+description: "Всё полезное для тех, кто живёт в доме Wasserstadt Spindlersfeld в Берлине, в районе Köpenick."
+skip: "Перейти к содержанию"
+home_label: "Wasserstadt Spindlersfeld, главная страница"
+menu: "Меню"
+close: "Закрыть"
+sections_label: "Разделы"
+nav_foot: "Сделано соседями для соседей"
+appearance: "Тема"
+system: "Авто"
+light: "Светлая"
+dark: "Тёмная"
+language: "Язык"
+on_this_page: "На этой странице"
+footer_history: "Наш Ringbau когда-то был главным зданием прачечной и красильни W.&nbsp;Spindler, которая открылась здесь, на берегу Шпрее, в 1873 году. <a href=\"https://de.wikipedia.org/wiki/W._Spindler\">Кто такой Wilhelm Spindler?</a>"
+footer_contribute: "Этот сайт соседи делают для соседей. Идеи и поправки присылайте на <a href=\"mailto:spindlersfeldwasserstadt@gmail.com\">почту</a> или на <a href=\"https://github.com/wasserstadtspindlersfeld/home\">GitHub</a>."
+# home page
+hello: "Здравствуйте, соседи!"
+hello_lead: "Всё о нашем доме в одном месте. Загляните в любое окошко."
+hero_alt: "Наш дом осенью, вид сверху, за домом река Шпрее"
+hero_alt_spring: "Наш дом весной, вид сверху, вокруг цветут деревья"
+hero_alt_summer: "Наш дом летом, вид сверху, за домом река Шпрее"
+hero_alt_winter: "Наш дом, вид сверху, всё украшено к Рождеству"
+santa_again: "Пусть Санта полетает ещё раз"
+news: "Что нового"
+news_title: "Вернут деньги или надо доплатить?"
+news_text: "Спросите наш новый калькулятор! В нём цены 2025 года для крыльев 3, 4 и 5."
+news_go: "Посчитать"
+news_close: "Закрыть сообщение"
+street_alt: "Соседи перед домом"
+map_title: "План дома"
+map_lead: "Это наш дом. Его можно крутить и трясти. Введите номер квартиры, и он повернётся к вам нужным крылом."
+map_open: "Открыть большой план"
+globe_alt: "Маленькая модель дома в снежном шаре"
+globe_shake: "Потрясти снежный шар"
+join_title: "Подскажите, чего не хватает"
+join_text: "Эту страницу делают те, кто здесь живёт. Знаете что-то, что пригодится и другим в доме? Напишите нам на почту или в группу в WhatsApp, и мы добавим."
+join_mail: "Написать на почту"
+join_coffee: "Сказать спасибо чашкой кофе"
+join_phone: "Как добавить эту страницу на экран телефона"
+find_door: "Найти<br>квартиру"
+wing: "Крыло"
+floor: "Этаж"
+door: "Дверь"
+show_on_map: "Показать на плане"
+door_help: "Номер квартиры читается так: <b>крыло.этаж.дверь</b>. Например, 1.2.3 значит «крыло 1, этаж 2, дверь 3». Этажи здесь считают с нуля, так что этаж 2 по-нашему третий."
+# 3D map
+b3d_title: "Наш дом в 3D"
+b3d_lead: "Нажмите на крыло или введите номер квартиры, и вы сразу увидите нужное крыло и этаж. Ссылку можно отправить гостям."
+b3d_canvas: "3D-модель дома с девятью крыльями. Кнопки под моделью работают так же, как нажатие на само крыло."
+b3d_night: "Ночной вид"
+b3d_zoom_in: "Приблизить"
+b3d_zoom_out: "Отдалить"
+b3d_reset: "Показать весь дом"
+b3d_hint_touch: "Крутите одним пальцем · приближайте двумя"
+b3d_hint_mouse: "Крутите мышкой · приближайте колёсиком с Ctrl"
+b3d_hint_wheel: "Чтобы приблизить, держите Ctrl (или ⌘) и крутите колёсико"
+b3d_floors: "Этаж"
+b3d_pick_floor: "Выберите этаж"
+b3d_loading: "Дом загружается…"
+b3d_fallback: "Ваш браузер не может показать дом в 3D. Но кнопки с крыльями всё равно работают, а обычный план есть ниже на этой странице."
+b3d_empty: "Нажмите на любое крыло дома или на цветную кнопку с его номером. А можно просто ввести номер квартиры."
+b3d_find: "Найти квартиру"
+b3d_show: "Показать"
+b3d_help: "Номер квартиры читается так: <b>крыло.этаж.дверь</b>. Например, 1.2.3 значит «крыло 1, этаж 2, дверь 3». Этажи здесь считают с нуля, так что этаж 2 по-нашему третий."
+b3d_wings: "Крылья"
+b3d_legend: "Цвета крыльев те же, что на планах для печати. Каждый назван в честь старинной краски, ведь когда-то здесь была красильня Spindler."
+b3d_laundry: "Прачечные"
+b3d_noscript: "Для 3D нужен JavaScript. Обычный план есть ниже на этой странице."
+
+choose_language: "Выберите язык"
+translation_note: "Эту страницу перевела компьютерная программа. Если что-то звучит странно, <a href=\"mailto:spindlersfeldwasserstadt@gmail.com\">напишите нам</a>, мы с радостью поправим."
+# small words on links and buttons
+call: "Позвонить"
+email: "Написать"
+calendar: "В календарь"
+pdf: "PDF"
+map: "На карте"
+open: "Открыть"
+open_calculator: "Открыть калькулятор"
+calculator_title: "Калькулятор коммуналки"
+calculator_kicker: "Ваш годовой расчёт"
+# messages when a door number can't be read
+door_empty: "Введите номер квартиры, например 1.2.3, или только номер крыла."
+door_digits: "В номере квартиры бывают только цифры, например 1.2.3 (крыло, этаж, дверь)."
+door_shape: "Номер квартиры выглядит так: 1.2.3. Это крыло, этаж и дверь."
+door_wing: "У крыльев номера от 1 до 9."
+door_top: "На модели есть этажи от 0 до {max}, поэтому этаж {floor} показан как самый верхний."
+# the card on the 3D map
+card_entrance: "Вход с улицы"
+card_for_door: "к двери {doors}"
+card_for_doors: "к дверям {doors}"
+card_door: "дверь"
+card_pick_floor: "Выберите этаж под моделью, и вы увидите, где он."
+card_share: "Поделиться"
+card_copy: "Скопировать ссылку"
+card_copied: "Ссылка скопирована"
+card_clear: "Сбросить"
+card_colour: "Цвет крыла"
+card_laundry: "Прачечная"
+card_laundry_plate: "Прачечная"
+card_at: "Вход: {where}"
+card_laundry_at: "Прачечная, вход: {where}"
+card_washers: "Стиральные машины"
+card_dryers: "Сушильные машины"
+card_vending: "Автоматы"
+card_none: "Нет"
+
+# The menu. title: as short as possible (seven of them stand side by side), kicker: the small words above a
+# page's title, blurb: one line for the menu on phones.
+sections:
+  contacts: { title: "Контакты", kicker: "Кому звонить", blurb: "Bock Hausservice, Hilpert Hausverwaltung, ROMI" }
+  questions: { title: "Вопросы", kicker: "Полезно знать", blurb: "Покраска стен, вывоз мусора, отопление, перевозка мебели" }
+  heating: { title: "Коммуналка", kicker: "Ваш годовой расчёт", blurb: "Как всё считают, цифры за 2025 год, калькулятор" }
+  map: { title: "План дома", kicker: "Как не заблудиться", blurb: "Все крылья, этажи, входы и прачечные в 3D" }
+  nearby: { title: "Рядом", kicker: "В двух шагах", blurb: "Врачи, ветеринары, где распечатать, куда сдать старые вещи" }
+  manuals: { title: "Инструкции", kicker: "Техника в квартире", blurb: "Стиральная машина, холодильник, микроволновка, домофон, кондиционер" }
+  smart: { title: "Умный дом", kicker: "Идеи", blurb: "Камеры и датчики на дверь для вашей квартиры" }
+
+# The signs under the windows on the home page. title: a plain name that says what is there (at most about 24 letters),
+# line: one more line where the sign is big enough (at most 34 letters).
+windows:
+  contacts: { title: "Контакты и ремонт", line: "Кому звонить, если что сломалось" }
+  garbage: { title: "Вывоз мусора", line: "Какой бак в какой день забирают" }
+  heating: { title: "Отопление и коммуналка", line: "Ваш годовой расчёт и калькулятор" }
+  questions: { title: "Вопросы и ответы", line: "Ключи, отопление, интернет" }
+  map: { title: "План дома", line: "Найти квартиру или прачечную" }
+  nearby: { title: "Врачи и магазины рядом", line: "А ещё ветеринары и копицентр" }
+  manuals: { title: "Инструкции к технике", line: "Стиральная машина, холодильник" }
+  smart: { title: "Идеи для умного дома", line: "Камеры и датчики на дверь" }
+
+# The building: floors from the ground up, the dye and the place of wings 1 to 9, other places
+floors: ["этаж 0 (по-нашему 1-й)", "этаж 1 (по-нашему 2-й)", "этаж 2 (по-нашему 3-й)", "этаж 3 (по-нашему 4-й)", "этаж 4 (по-нашему 5-й)"]
+wings:
+  - { dye: "шафран", where: "Северо-западный угол, вдоль Adolf-Heyden-Straße" }
+  - { dye: "красная марена", where: "Северная сторона, вдоль Carl-Spindler-Straße" }
+  - { dye: "пурпурная орсейль", where: "Северная сторона, середина и восточная часть, вдоль Carl-Spindler-Straße" }
+  - { dye: "синяя вайда", where: "Северо-восточный угол, с видом на Шпрее" }
+  - { dye: "жёлтая резеда", where: "Во дворе, примыкает к северной стороне" }
+  - { dye: "малахитовый зелёный", where: "Восточная сторона, с видом на Шпрее" }
+  - { dye: "коричневый катеху", where: "Южная сторона, восточная половина, вдоль Henriette-Lustig-Straße" }
+  - { dye: "фуксин", where: "Южная сторона, западная половина, вдоль Henriette-Lustig-Straße" }
+  - { dye: "берлинская лазурь", where: "Юго-западный угол, вдоль Adolf-Heyden-Straße" }
+places: { garage: "гараж", coffee: "Кофе и чай", snacks: "Снеки" }

@@ -1,4 +1,4 @@
-# Heiz- und Nebenkosten
+# Heizkosten
 
 Mit deiner Miete zahlst du jeden Monat etwas im Voraus für Heizung, Wasser und Betriebskosten.
 Einmal im Jahr werden die echten Kosten abgerechnet. Dann bekommst du Geld zurück oder zahlst den Rest nach.

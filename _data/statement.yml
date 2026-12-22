@@ -1,0 +1,30 @@
+# What the lines of the yearly statement are called on paper. Shown next to their names on every page that is not German.
+tax: Grundsteuer
+snow: Eis- und Glättebeseitigung
+street: Straßenreinigung
+waste: Müllentsorgung
+recycling: Recycling
+lifts: Aufzugskosten
+garden: Gartenpflege
+cleaning: Hausreinigung
+caretaker: Hauswart
+lights: Hausbeleuchtung
+yard: Beleuchtung Hof
+pump: Strom Doppelhebeanlage
+insurance: Versicherung
+lifting: Wartung Hebeanlage
+alarms: Wartung RWM
+roof: Dachcheck
+heating_care: Wartung Heizung/TGA
+smoke_vents: Wartung RWA-Anlage
+maintenance: Wartung
+cooling: Kosten Klimaanlage
+heating_base: Heizkosten, 30% Grundkosten
+heating_used: Heizkosten, 70% Verbrauchskosten
+heating_facade: Heizkosten, 100% Heizungskosten
+hot_base: Warmwasserkosten, 30% Grundkosten
+hot_used: Warmwasserkosten, 70% Verbrauchskosten
+water: Kaltwasserkosten
+sewage: Abwasserkosten
+meter_rent: Gerätemiete Kaltwasser
+meter_reading: Verbrauchserfassung KW

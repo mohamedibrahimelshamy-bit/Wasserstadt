@@ -14,10 +14,48 @@ npm run build
 - `building-3d/door.js`: reads door numbers like `1.2.3` (wing.floor.door)
 - `site/site.js`: the menu button, tables and the "Find a door" box on the home page
 - `site/seasons.js`: what moves in each season (snow, rain and fluff in the air, drops on the photo's glass, light and shade that drift)
+- `site/globe.js`: the snow globe on the home page, that turns and can be shaken; built into `assets/js/globe.js`, which is fetched when somebody comes near it
+- `site/voyage.js`: the change from one language to another (see "The languages")
+- `site/words.js`: hands the words of the page's language to the scripts
 - `site/santa.js`, `santa/`: the Santa who flies out of the Christmas photo, until 1 January 2027 (see below)
 
-Text shown by the map (wing descriptions, floor names, entrance addresses) lives in `_data/building.yml`,
-so it can be changed without touching any code.
+What the map says (wings, floors, places) is in `_data/i18n/`, the entrances and wing colours are in
+`_data/building.yml`, so both can be changed without touching any code.
+
+## The languages
+
+English pages are at the top of the site, every other language has a folder with the same pages: `de/`, `tr/`, `uk/`,
+`ar/`, `pl/`, `ru/`, `vi/`, `hi/`, `es/`. Everything around the pages is in `_data/`:
+
+- `languages.yml`: the list of languages, in the order of the language menu
+- `i18n/<code>.yml`: the menu, the buttons, the home page, the 3D map
+- `calculator/<code>.yml`: the bill calculator
+- `statement.yml`: the German names on the yearly statement, shown next to the translation
+
+If a page changes, change it in every language. This shows what a language is missing compared with English (texts,
+headings, links, numbers), and signs on the house front that got too long:
+
+```bash
+pip install pyyaml
+python3 _src/languages/check.py      # all languages, or for example: check.py tr
+```
+
+Please write as you would say it to a neighbour, not word for word. German names people meet on their letters
+and signs (Hausverwaltung, Betriebskosten, Nachzahlung) stay in brackets, so they can be recognised.
+
+To add a language: copy the folder of another one and its two files in `_data/i18n/` and `_data/calculator/`,
+translate them, add a line to `_data/languages.yml`, a scope to `_config.yml` and a `resources/manifest-<code>.json`, and
+make a landmark for it (below). If its letters are not in our fonts, add one to `assets/fonts/` and a line under
+"Languages" in `site.css`. A language written from right to left needs `dir: rtl`; the pages then turn around by themselves.
+
+When somebody changes the language, its landmark flies in, turns around once and says hello, while the new page loads
+behind it; the page opens at the same place where they were reading. The landmarks are modelled in
+`front/landmarks.py`: one function per language, 24 pictures of one turn. People who asked their device for less
+motion simply get the other page.
+
+```bash
+cd _src/front && python landmarks.py tr 520 20 1 0 24 && python landmark_pictures.py out/landmarks ../../assets/img/landmarks
+```
 
 ## The seasons
 
@@ -48,6 +86,23 @@ for s in winter_snow winter_wall winter_glass winter_lights spring_rain summer_l
 The seasons show weather and light rather than drawn things: winter's snow lies on the edges as a
 lit surface, spring is a shower, summer is light, autumn a low sun. Leaves, petals or flowers drawn
 as objects did not hold up at the size they appear, so there are none.
+
+## The house front and the snow globe on the home page
+
+The windows of the house front are the menu of the home page. What is written on the signs, and where each window
+leads, is in `_data/i18n/` and `_data/front.yml`. The front has snow on it in winter, tulips,
+geraniums or pumpkins on the window sills in the other seasons, and lights in the evening in the dark appearance.
+The building in the snow globe has the shape of the 3D map (`building-3d/geometry.js`), seen from 36 sides.
+
+All pictures are modelled and rendered by the scripts in `front/`, with Blender's Python module. They only need
+running again to change a picture (`front/render.sh` says how, and renders all of them):
+
+- `front/toys.py`: materials, trees, snow and the wooden neighbours
+- `front/windows.py`: the eight windows and what goes on behind them
+- `front/street.py`: the street, the roof and the flower boxes, for every season
+- `front/globe.py`: the building from all sides, the glass and the foot of the snow globe
+- `front/landmarks.py`, `front/landmark_pictures.py`: the landmarks of the languages
+- `front/pictures.py`: turns the renders into the files in `assets/img/front/` and `assets/img/globe/`
 
 ## Santa, until 1 January 2027
 

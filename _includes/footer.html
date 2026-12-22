@@ -1,11 +1,14 @@
 <footer class="site-footer">
   <div class="dye-strip" aria-hidden="true">{% for w in site.data.building.wings %}<i style="--c: {{ w.color }}"></i>{% endfor %}</div>
   <div class="footer-inner">
-    <p class="footer-brand">{% include symbol.html class="symbol-s" %}<span>Wasserstadt Spindlersfeld</span></p>
+    <p class="footer-brand">{% include symbol.html class="symbol-s" %}<span lang="de">Wasserstadt Spindlersfeld</span></p>
     <div class="footer-text">
       <p>{{ t.footer_history }}</p>
       <p>{{ t.footer_contribute }}</p>
+      {%- if t.translation_note %}
+      <p>{{ t.translation_note }}</p>
+      {%- endif %}
     </div>
   </div>
-  <p class="footer-mark" aria-hidden="true" data-text="Spindlersfeld">Spindlersfeld</p>
+  <p class="footer-mark" lang="de" dir="ltr" aria-hidden="true" data-text="Spindlersfeld">Spindlersfeld</p>
 </footer>
