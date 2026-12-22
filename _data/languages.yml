@@ -3,9 +3,9 @@
 # name: what the language calls itself. numbers: how the calculator writes numbers.
 # dir: rtl for languages written from right to left. fonts: files to load first (assets/fonts/), if not our usual DIN.
 # landmark, place: what is shown for a moment when somebody changes to this language,
-# assets/img/landmarks/<code>.webp and <code>-turn.webp (made by _src/front/landmarks.py).
+# assets/img/landmarks/<code>.webp and <code>-large.webp, assets/film/landmarks/<code>.* (made by _src/front/landmarks.py).
 # lift: how far up the small picture moves, in % of its height, to sit in the middle of the round button
-# (landmark_pictures.py works it out).
+# (film_files.py works it out).
 - { code: de, name: Deutsch, numbers: de-DE, lift: 7, landmark: Brandenburger Tor, place: Berlin }
 - { code: en, name: English, numbers: en-GB, lift: 2, landmark: Big Ben, place: London }
 - { code: tr, name: Türkçe, numbers: tr-TR, lift: 2, landmark: Galata Kulesi, place: İstanbul, fonts: "barlow-latin-400,barlow-latin-800" }

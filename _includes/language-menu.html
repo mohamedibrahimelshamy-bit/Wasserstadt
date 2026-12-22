@@ -1,8 +1,9 @@
 {%- comment -%}
   The button in the header that shows the current language, and the panel to change it. Every language has a small
-  landmark (_data/languages.yml). A change is a short trip there: _includes/voyage.html and _src/site/voyage.js.
+  landmark (_data/languages.yml), which stands still as long as there is no film of it in assets/film/landmarks/. A change is a short trip there: _includes/voyage.html and _src/site/voyage.js.
 {%- endcomment -%}
 {%- assign marks = '/assets/img/landmarks/' | relative_url -%}
+{%- assign turns = site.static_files | where_exp: 'f', "f.path contains '/assets/film/landmarks/'" | map: 'name' | join: ' ' -%}
 <details class="lang-menu" data-close="{{ t.close }}">
   <summary class="lang-button" aria-label="{{ t.language }}: {{ t.name }}"><img src="{{ marks }}{{ lang }}.webp" width="34" height="34" alt="" style="--lift: {{ here.lift | default: 0 }}"><span aria-hidden="true">{{ lang | upcase }}</span></summary>
   <nav class="lang-panel" aria-labelledby="lang-label">
@@ -11,7 +12,7 @@
       {%- for l in site.data.languages %}
       {%- if l.code == site.lang %}{% assign there = path %}{% else %}{% assign there = '/' | append: l.code | append: path %}{% endif %}
       {%- assign w = site.data.i18n[l.code] %}
-      <li><a href="{{ there | relative_url }}" hreflang="{{ l.code }}" lang="{{ l.code }}" dir="{{ l.dir | default: 'ltr' }}"{% if l.code == lang %} aria-current="true"{% endif %} data-turn="{{ marks }}{{ l.code }}-turn.webp" data-hello="{{ w.hello | escape }}" data-place="{{ l.landmark | escape }} · {{ l.place | escape }}"><img src="{{ marks }}{{ l.code }}.webp" width="96" height="96" alt="" loading="lazy" style="--lift: {{ l.lift | default: 0 }}"><b>{{ l.name }}</b></a></li>
+      <li><a href="{{ there | relative_url }}" hreflang="{{ l.code }}" lang="{{ l.code }}" dir="{{ l.dir | default: 'ltr' }}"{% if l.code == lang %} aria-current="true"{% endif %} {%- assign turn = l.code | append: '.mp4' %}{% if turns contains turn %} data-turn="{{ '/assets/film/landmarks/' | relative_url }}{{ l.code }}"{% endif %} data-large="{{ marks }}{{ l.code }}-large.webp" data-hello="{{ w.hello | escape }}" data-place="{{ l.landmark | escape }} · {{ l.place | escape }}"><img src="{{ marks }}{{ l.code }}.webp" width="96" height="96" alt="" loading="lazy" style="--lift: {{ l.lift | default: 0 }}"><b>{{ l.name }}</b></a></li>
       {%- endfor %}
     </ul>
   </nav>

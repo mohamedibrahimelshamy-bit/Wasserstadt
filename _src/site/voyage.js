@@ -3,7 +3,8 @@
 // is fetched behind it. The new page shows the same picture at once (_includes/voyage.html), then the landmark flies up
 // into the language button and the page opens. A tap or Escape cuts it short. With reduced motion, or without this
 // script, the links simply lead to the other page.
-const FRAMES = 24, COLS = 6; // assets/img/landmarks/<code>-turn.webp, made by _src/front/landmarks.py
+// The turn is a film with 60 pictures a second (assets/film/landmarks, made by _src/front/landmarks.py).
+import { clearFilm } from './film.js';
 const html = document.documentElement;
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms) => new Promise((ok) => { setTimeout(ok, ms); });
@@ -29,15 +30,6 @@ function goTo({ open, mark, end }) {
   else if (e) window.scrollTo({ top: window.scrollY + e.getBoundingClientRect().top - mark.top, behavior: 'instant' });
 }
 
-// The landmark turns around once and slows down until it stands as it started
-function turn(toy, ms) {
-  const from = performance.now();
-  (function step(now) {
-    const x = Math.min(1, Math.max(0, now - from) / ms), k = Math.round(FRAMES * (1 - (1 - x) ** 2.6)) % FRAMES;
-    toy.style.backgroundPosition = `${(k % COLS) / (COLS - 1) * 100}% ${Math.floor(k / COLS) / (FRAMES / COLS - 1) * 100}%`;
-    if (x < 1) requestAnimationFrame(step);
-  })(from);
-}
 // The way between a small picture (in the panel, in the button) and the landmark's place on the open sky
 function between(toy, small) {
   const a = small.getBoundingClientRect(), b = toy.getBoundingClientRect();
@@ -57,11 +49,12 @@ const hurry = () => new Promise((ok) => {
 const warmed = new Map();
 function warm(a) { // as soon as a finger or the mouse is on a language
   if (!warmed.has(a)) {
-    const picture = new Image();
-    picture.src = a.dataset.turn;
+    const picture = new Image(), film = a.dataset.turn ? clearFilm(a.dataset.turn) : null;
+    picture.src = a.dataset.large;
     warmed.set(a, {
       page: fetch(a.href).then((r) => r.text()).catch(() => {}),
       picture: picture.decode().catch(() => {}),
+      film,
       font: document.fonts.load(`800 48px ${getComputedStyle(a).fontFamily}`, a.dataset.hello).catch(() => {}),
     });
   }
@@ -79,10 +72,17 @@ async function depart(a) {
   html.dataset.voyage = 'depart';
   sky.animate({ clipPath: opening(small) }, { duration: 620, easing: 'cubic-bezier(0.5, 0.05, 0.3, 1)' });
   toy.animate({ transform: [between(toy, small), 'none'] }, { duration: 820, easing: 'cubic-bezier(0.3, 0.7, 0.2, 1)' });
-  Promise.race([ready.picture, wait(900)]).then(() => turn(toy, 1450));
+  // it turns as soon as the film is there; if that takes too long, it stays as it is
+  const { film } = ready;
+  const turned = !film ? wait(1500) : Promise.race([film.ready, wait(1000).then(() => 'late')]).then((trouble) => {
+    if (trouble === 'late' || trouble === 'error') return wait(500);
+    film.canvas.className = 'voyage-turn';
+    toy.append(film.canvas);
+    return Promise.race([film.play(() => { toy.style.backgroundImage = 'none'; }), wait(2600)]);
+  });
   const quick = hurry();
   quick.then(() => { v.quick = true; });
-  await Promise.race([Promise.all([wait(1500), Promise.race([ready.page, wait(5000)])]), quick]);
+  await Promise.race([Promise.all([wait(1500), turned, Promise.race([ready.page, wait(5000)])]), quick]);
   save();
   window.location.assign(url);
 }
@@ -95,7 +95,7 @@ export async function arrive() {
   const small = document.querySelector('.lang-button img');
   const done = () => { trip.remove(); delete html.dataset.voyage; };
   if (calm()) { done(); return; }
-  if (!v.quick) await Promise.race([Promise.all([wait(420), Promise.race([document.fonts.ready, wait(1500)])]), hurry()]);
+  if (!v.quick) await Promise.race([Promise.all([wait(280), Promise.race([document.fonts.ready, wait(1500)])]), hurry()]);
   if (!trip.isConnected) return;
   goTo(v.read); // the fonts may have moved things
   html.dataset.voyage = 'leave';
@@ -118,7 +118,7 @@ function hint(menu) {
   tip.className = 'lang-hint';
   tip.innerHTML = '<a><img width="40" height="40" alt=""><b></b></a><button type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
   const link = tip.querySelector('a'), close = tip.querySelector('button');
-  for (const name of ['href', 'hreflang', 'lang', 'dir', 'data-hello', 'data-place', 'data-turn']) link.setAttribute(name, a.getAttribute(name));
+  for (const name of ['href', 'hreflang', 'lang', 'dir', 'data-hello', 'data-place', 'data-turn', 'data-large']) if (a.hasAttribute(name)) link.setAttribute(name, a.getAttribute(name));
   link.querySelector('img').src = a.querySelector('img').src;
   link.querySelector('img').style.cssText = a.querySelector('img').style.cssText;
   link.querySelector('b').textContent = a.textContent.trim();

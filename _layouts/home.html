@@ -113,11 +113,13 @@ layout: default
   <section class="front" aria-labelledby="front-title">
     <h2 class="sr-only" id="front-title">{{ t.sections_label }}</h2>
     <div class="front-roof" aria-hidden="true"></div>
-    <nav class="front-wall" aria-labelledby="front-title">
+    {%- comment %} the films behind the eight windows: by day and by night, .mp4 and .webm {% endcomment %}
+    {%- assign films = site.static_files | where_exp: 'f', "f.path contains '/assets/film/windows/'" %}
+    <nav class="front-wall" aria-labelledby="front-title"{% if films.size == 32 %} data-films="{{ '/assets/film/' | relative_url }}"{% endif %} data-pictures="{{ '/assets/img/front/' | relative_url }}">
       {%- assign pic = '/assets/img/front/' | relative_url %}
       {%- for w in site.data.front %}
       {%- assign sign = t.windows[w.picture] %}
-      <a class="window" href="{{ lp | append: w.url | relative_url }}" style="--day: url('{{ pic }}{{ w.picture }}-day.webp'); --night: url('{{ pic }}{{ w.picture }}-night.webp'); --winter-day: url('{{ pic }}{{ w.picture }}-winter-day.webp'); --winter-night: url('{{ pic }}{{ w.picture }}-winter-night.webp')"><span class="window-sign"><b>{{ sign.title }}</b> <span>{{ sign.line }}</span></span></a>
+      <a class="window" href="{{ lp | append: w.url | relative_url }}" data-film="{{ w.picture }}" style="--day: url('{{ pic }}{{ w.picture }}-day.webp'); --night: url('{{ pic }}{{ w.picture }}-night.webp'); --winter-day: url('{{ pic }}{{ w.picture }}-winter-day.webp'); --winter-night: url('{{ pic }}{{ w.picture }}-winter-night.webp')"><span class="window-room"></span><span class="window-sign"><b>{{ sign.title }}</b> <span>{{ sign.line }}</span></span></a>
       {%- endfor %}
     </nav>
     <div class="front-street" role="img" aria-label="{{ t.street_alt }}"></div>

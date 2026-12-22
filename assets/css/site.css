@@ -456,7 +456,8 @@ html:not(.js) :is(.theme-menu, .nav-settings) { display: none; } /* the switch n
 .voyage { position: fixed; inset: 0; z-index: 100; overflow: hidden; color: #2a2320; cursor: progress; -webkit-user-select: none; user-select: none; }
 .voyage-sky { position: absolute; inset: 0; background: linear-gradient(var(--sky, #cfe2f3), #fdf6ea 78%); }
 .voyage-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
-.voyage-toy { width: min(74vw, 50vh, 480px); aspect-ratio: 1; background: 0 0 / 600% 400% no-repeat; will-change: transform; }
+.voyage-toy { width: min(74vw, 50vh, 480px); aspect-ratio: 1; background: center / 100% no-repeat; will-change: transform; }
+.voyage-turn { display: block; width: 100%; height: 100%; }
 .voyage p { margin: 0; }
 .voyage-hello { margin-top: 0.1em !important; font: 800 clamp(2.25rem, 1.2rem + 5vw, 4.75rem)/1.12 var(--font-display); letter-spacing: -0.015em; text-wrap: balance; }
 .voyage-hello span { display: inline-block; }
@@ -855,10 +856,17 @@ a.fact:hover .fact-act { background: var(--brick); color: var(--on-brick); }
 .front { --n: 2; position: relative; z-index: 2; margin-top: calc(-0.17 * 100vw / var(--n)); font-family: var(--font); }
 .front-roof { aspect-ratio: calc(2.4 * var(--n)) / 1.32; background: var(--front-roof) 0 0 / calc(100% / var(--n)) 100% repeat-x; }
 .front-wall { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-top: calc(-1px - 0.5vw / var(--n)); background: var(--front-brick); }
-.window { position: relative; display: block; container-type: inline-size; aspect-ratio: 2.4 / 3.3; overflow: hidden; background: var(--front-brick) var(--day) center / 100.6% 100.4%; color: #24190f; text-decoration: none; }
+.window { position: relative; isolation: isolate; display: block; container-type: inline-size; aspect-ratio: 2.4 / 3.3; overflow: hidden; background: var(--front-brick); color: #24190f; text-decoration: none; }
 /* what stands on the window sill */
 .window::before { content: ""; position: absolute; left: 0; right: 0; top: 52.73%; height: 23.64%; background: var(--front-sill, none) center / 100% 100% no-repeat; }
 .window:nth-child(2n)::before { transform: scaleX(-1); }
+/* the picture, a little larger than its place so that no gap shows between two windows; and the film behind the glass
+   (_src/site/windows.js), cut to the arch: both in one box, so that they lie exactly on each other */
+.window-room { position: absolute; z-index: -1; inset: -0.2% -0.3%; background: var(--day) 0 0 / 100% 100% no-repeat; }
+.window-film, .window-snow { position: absolute; left: 21.528%; width: 56.944%; display: block; pointer-events: none; }
+.window-film { top: 13.636%; height: 55.556%; object-fit: fill; clip-path: inset(0.9% 0.4% 0.3% round 50% 50% 0 0 / 37.3% 37.3% 0 0); opacity: 0; transition: opacity 0.25s; }
+.window-film.is-on { opacity: 1; }
+.window-snow { top: 61.869%; height: 7.323%; }
 /* the light goes up a little in the window you point at */
 .window::after { content: ""; position: absolute; inset: 0; background: radial-gradient(48% 36% at 50% 40%, rgba(255, 226, 160, 0.95), transparent); mix-blend-mode: soft-light; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
 .window:is(:hover, :focus-visible)::after { opacity: 1; }
