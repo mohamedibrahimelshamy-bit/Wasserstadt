@@ -1,7 +1,9 @@
 # Ten landmarks as wooden toys on a turntable, one for each language of the site (_data/languages.yml): they show up for
 # a moment when somebody changes the language.   python landmarks.py <codes or all> <px> <samples> <threads> [first last]
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from toys import *
-FRAMES=24; cos,sin,pi=math.cos,math.sin,math.pi
+FRAMES=108; cos,sin,pi=math.cos,math.sin,math.pi  # one turn: 1.8 seconds, 60 pictures a second
+def turned(x,r=.22):  # how much of the turn is done: it starts softly and comes to rest slowly
+    return x-r/pi*sin(pi*x/r) if x<r else x+(1-r)/pi*sin(pi*(x-r)/(1-r))
 GOLD=lambda: mat('#e2b13c',.22,metal=1); ST=lambda c,**k: mat(c,.62,coat=.08,**k); GLASS=lambda: mat('#2f4358',.2,coat=.6); LEAF='#3f7d4a'
 def foot(top='#8fb96a',rim='#8a5636'):  # the round wooden stand
     lathe([(1.27,-.17),(1.33,-.155),(1.345,-.10),(1.32,-.05),(1.27,-.03),(1.2,-.03)],(0,0,0),mat(rim,.4,coat=.35,bump=.1,bscale=9),seg=96,smooth=50); torus(1.325,.013,(0,0,-.1),GOLD())
@@ -240,4 +242,6 @@ if __name__=='__main__':
         for o in list(C.scene.collection.objects):
             if o is not piv and o.parent is None: o.parent=piv
         world('#e9eef7',.95); lamp('SUN',(0,0,9),3.1,'#fff0db',.12,rot=(.80,-.35,.3)); lamp('AREA',(-4,-5,3),90,'#ffe2bd',3,rot=(1.15,0,-.68)); camera((0,-12,3.7),(0,0,1.07),130); START=math.radians({'ru':0}.get(code,-14))
-        for k in range(a,b): piv.rotation_euler=(0,0,START+2*pi*k/FRAMES); render(f'out/landmarks/{code}-{k:02d}.png',px,px,spp,True,threads=thr)
+        for k in range(a,b):
+            to=f'out/landmarks/{code}-{k:03d}.png'
+            if not os.path.exists(to): piv.rotation_euler=(0,0,START+2*pi*turned(k/FRAMES)); render(to,px,px,spp,True,threads=thr)

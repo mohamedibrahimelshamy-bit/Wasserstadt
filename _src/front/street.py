@@ -37,11 +37,11 @@ def snowy_roof(night):
         if L: lathe([(.001,-L),(.012,-L*.5),(.024,0),(.01,.02)],(x,-.43,.735),mat('#e4f2ff',.06,alpha=.55,coat=1),seg=12)
     n=10
     for k in range(-n*2,n*2+1): x=k*TW/n; ball(.026,(x,-.27,.60-.05*abs(math.sin(math.pi*k/2+.0))),mat(['#ffcf7d','#ffcf7d'][k%2],.4,emit=26 if night else 8),seg=12)
-def door(x, y, z=0, w=.62, h=1.02, col='#2b5a49', number='13'):
+def door(x, y, z=0, w=.62, h=1.02, col='#2b5a49', season='winter'):
     F=mat('#e9dfce',.8); r=w/2; W.arch_ring(r,r+.09,y-.07,y+.05,F,h0=h-r,sill=z); o=bpy.context.scene.collection.objects[-1]; o.location.x=x
     bm=bmesh.new(); pts=[(-r,z)]+[(-r*math.cos(math.pi*k/30),z+h-r+r*math.sin(math.pi*k/30)) for k in range(31)]+[(r,z)]; f=bm.faces.new([bm.verts.new((a,y+.02,b)) for a,b in pts]); obj(bm,mat(col,.4,coat=.3),(x,0,0),smooth=None)
     for s in(-1,1): box((w*.36,.03,h*.34),(x+s*w*.22,y,z+h*.24),mat(col,.35,coat=.4),.02); box((w*.36,.03,h*.24),(x+s*w*.22,y,z+h*.58),mat('#ffdc96',.3,emit=1.8),.01)
-    box((.012,.035,h*.93),(x,y,z+h*.46),mat('#1c3a30',.5),0); ball(.022,(x+.045,y-.035,z+h*.43),mat('#e2b74c',.25,metal=1)); torus(.1,.032,(x-.0,y-.05,z+h*.72),mat('#2f6b45',.8,bump=1.5,bscale=30),rot=(math.pi/2,0,0)); [ball(.016,(x+.1*math.cos(a),y-.085,z+h*.72+.1*math.sin(a)),mat('#d3343a',.35,coat=.5),seg=10) for a in(0,1.2,2.4,3.6,4.9)]
+    box((.012,.035,h*.93),(x,y,z+h*.46),mat('#1c3a30',.5),0); ball(.022,(x+.045,y-.035,z+h*.43),mat('#e2b74c',.25,metal=1)); torus(.1,.032,(x-.0,y-.05,z+h*.72),mat('#2f6b45',.8,bump=1.5,bscale=30),rot=(math.pi/2,0,0)); [ball(.016 if season=='winter' else .024,(x+.1*math.cos(a),y-.085,z+h*.72+.1*math.sin(a)),mat(c,.35 if season=='winter' else .6,coat=.5 if season=='winter' else 0),scale=(1,1 if season=='winter' else .6,1),seg=10) for a,c in zip((0,1.2,2.4,3.6,4.9),{'winter':('#d3343a',)*5,'spring':('#f3b6cf','#fff6e8','#f3b6cf','#fff6e8','#e98bb0'),'summer':('#f2c230','#fff6e8','#f2c230','#f08a3c','#fff6e8'),'autumn':('#e8892b','#b5532a','#f2c230','#e8892b','#b5532a')}[season])]
     box((w+.5,.3,.07),(x,y-.15,z-.03),mat('#c9c1b4',.8,bump=.3),.012)
 def leafy(loc,h,cols,seed=0,spread=1,blossom=None):  # a round tree
     g=group(loc); rnd=random.Random(seed); tube([(0,0,0),(.02*h,0,h*.25),(0,0,h*.55)],h*.035,mat('#6b4a30',.85,bump=.5),parent=g); [tube([(0,0,h*.36),(s*.1*h,.02,h*.5),(s*.19*h,0,h*.62)],h*.018,mat('#6b4a30',.85),parent=g) for s in(-1,1)]
@@ -113,7 +113,7 @@ def ground(season,night):
     w=season=='winter'; top=22*BH; dr=.62; hole=lambda x,z:(abs(x)<dr and z<1.15) or (x*x+(z-1.15)**2<dr*dr and z>=1.15)
     cel=[s*x for x in(2.0,3.6,5.2,6.8,8.4) for s in(-1,1)]; wall(-10.4,10.4,-2,22,[hole]+[(lambda cx:(lambda x,z:abs(x-cx)<.42 and .28<z<.86))(cx) for cx in cel])
     for cx in cel: box((.8,.05,.55),(cx,.05,.57),mat('#ffd48a',.4,emit=3.2 if night else 1.3),0); [box((.022,.03,.55),(cx+k*.16,-.03,.57),mat('#2f3a38',.4,metal=.4),.004) for k in range(-2,3)]; box((.96,.16,.07),(cx,-.06,.26),mat('#cfc6b8',.8),.01); w and snow(.98,.17,.055,(cx,-.06,.292),seed=cx)
-    door(0,.0,.12,w=1.16,h=1.62,col='#2b5a49'); [box((2.1+.3*k,.42+.3*k,.09),(0,-.2-.12*k,.09-.075*k),mat('#c9c1b4',.8,bump=.3),.015) for k in range(2)]
+    door(0,.0,.12,w=1.16,h=1.62,col='#2b5a49',season=season); [box((2.1+.3*k,.42+.3*k,.09),(0,-.2-.12*k,.09-.075*k),mat('#c9c1b4',.8,bump=.3),.015) for k in range(2)]
     for s in(-1,1): lathe([(.02,0),(.075,.03),(.09,.19),(.1,.2),(.02,.29)],(s*.92,-.16,1.28),mat('#ffdf9e',.3,emit=9 if night else 4),seg=6,smooth=10); box((.03,.16,.03),(s*.92,-.08,1.6),mat('#24352f',.45,metal=.3),.006); lamp('POINT',(s*.92,-.34,1.4),9 if night else 2,'#ffc27a',.08)
     for x in(-1.75,-7.45,5.35): street_lamp((x,-.85,.03),2.05); lamp('POINT',(x,-1.1,1.9),16 if night else 3,'#ffc27a',.12)
     [bin_(x,-.5,c,.03,1.3) for x,c in((-3.72,'#3b4a9c'),(-3.2,'#e2a41f'),(-2.68,'#7a5230'))]; surface(season); green(season); people(season)

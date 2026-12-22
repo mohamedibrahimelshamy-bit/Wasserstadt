@@ -92,13 +92,20 @@ def tree(loc, h=1.2, m='#23563a', snowy=True, lights=False, seed=0, parent=None,
     if star: ball(h*.05, (0,0,h*1.02), mat('#ffd56b', .3, emit=9), parent=g)
     return g
 SKIN = ['#f2c9a5', '#e0a878', '#a9704a', '#f6d7bd', '#7a4a30', '#d39a6b']
+RIG = {}  # what can move: the name of a figure -> its joints (used by windows.py for the short films)
+def joint(g, p, parts):  # a turning point at p for some parts of g, which stay where they are
+    e = bpy.data.objects.new('j', None); C.scene.collection.objects.link(e); e.location = p; e.parent = g; e.rotation_mode = 'QUATERNION'
+    for o in parts: o.parent = e; o.matrix_parent_inverse = Matrix.Translation(-Vector(p))
+    return e
+def reach(x, lift, fwd):  # the way an arm points: x is -1 (left in the picture) or 1
+    a, f = math.radians(lift), math.radians(fwd); return Vector((x*math.sin(a)*math.cos(f), -math.sin(f), -math.cos(a)*math.cos(f)))
 def neighbour(loc, h=1, coat='#C8463D', skin=0, hair='#4a2f20', style='short', hat=None, scarf=None, rot=0, parent=None, arms=((25,0),(25,0)), glasses=False, apron=None, smile=1, beard=None):
     """A wooden peg doll, looking towards -y. arms: ((lift, forward), (lift, forward)) in degrees, left and right."""
     g = group(loc, math.radians(rot), h, parent); S = mat(SKIN[skin] if isinstance(skin, int) else skin, .42, sss=.15, coat=.1); K = mat(coat, .55, bump=.12, bscale=40, coat=.05)
     lathe([(.17,0),(.195,.012),(.205,.05),(.2,.18),(.178,.34),(.145,.48),(.105,.565),(.05,.6)], (0,0,0), K, parent=g, smooth=60)
-    ball(.185, (0,0,.735), S, parent=g)
+    body = set(g.children); ball(.185, (0,0,.735), S, parent=g); eyes = []
     for x in (-1, 1):
-        ball(.017, (x*.062, -.172, .755), mat('#1d1613', .2), scale=(1,.6,1.25), seg=16, parent=g)
+        eyes.append(ball(.017, (x*.062, -.172, .755), mat('#1d1613', .2), scale=(1,.6,1.25), seg=16, parent=g))
         ball(.034, (x*.108, -.146, .70), mat('#ef8f7c', .6), scale=(1,.3,.75), seg=16, parent=g, rot=(0,0,x*.62))
     ball(.02, (0,-.19,.722), S, seg=16, parent=g)
     if smile: tube([(-.042,-.178,.688), (0,-.188,.672), (.042,-.178,.688)], .0055, mat('#8c3b30', .5), parent=g)
@@ -115,25 +122,26 @@ def neighbour(loc, h=1, coat='#C8463D', skin=0, hair='#4a2f20', style='short', h
         tube([(-.02,-.192,.757),(0,-.196,.762),(.02,-.192,.757)], .005, mat('#2b2b2b', .3), parent=g)
     if hat:
         W = mat(hat, .9, bump=1, bscale=45, sheen=.5); lathe([(.196,.0),(.207,.03),(.2,.09),(.165,.17),(.1,.225),(.02,.245)], (0,.012,.79), W, parent=g, smooth=180, rot=(-.12,0,0)); torus(.198, .032, (0,.012,.81), mat('#f6efe2', .95, bump=1, bscale=45), parent=g, rot=(-.12,0,0)); ball(.058, (0,.045,1.055), mat('#f6efe2', .95, bump=1.5, bscale=40), parent=g)
+    head = joint(g, (0,0,.61), [o for o in g.children if o not in body]); limbs = []
     if scarf:
         W = mat(scarf, .9, bump=1, bscale=45, sheen=.5); torus(.118, .045, (0,0,.575), W, parent=g); tube([(.07,-.12,.56),(.1,-.18,.47),(.095,-.205,.36)], .036, W, parent=g)
     if apron: lathe([(.172,.05),(.21,.06),(.207,.18),(.186,.33),(.17,.36)], (0,-.006,0), mat(apron, .7), parent=g, seg=40)
     for x, (lift, fwd) in zip((-1, 1), arms):
-        a, f = math.radians(lift), math.radians(fwd); d = Vector((x*math.sin(a)*math.cos(f), -math.sin(f), -math.cos(a)*math.cos(f))); p0 = Vector((x*.135, 0, .5)); p1 = p0+d*.13+Vector((x*.012,0,0)); p2 = p0+d*.27
-        tube([p0, p1, p2], .043, K, parent=g); ball(.05, p2+d*.02, S if not hat else mat(scarf or hat, .9, bump=.6), parent=g, seg=20)
-    return g
+        d = reach(x, lift, fwd); p0 = Vector((x*.135, 0, .5)); p1 = p0+d*.13+Vector((x*.012,0,0)); p2 = p0+d*.27
+        limbs.append((joint(g, p0, [tube([p0, p1, p2], .043, K, parent=g), ball(.05, p2+d*.02, S if not hat else mat(scarf or hat, .9, bump=.6), parent=g, seg=20)]), x, d))
+    RIG[g.name] = {'head': head, 'arms': limbs, 'eyes': eyes}; return g
 def cat(loc, col='#d98a3d', rot=0, scale=1, parent=None, sleep=True):
     g = group(loc, math.radians(rot), scale, parent); F = mat(col, .85, bump=.7, bscale=40, sheen=.4); W = mat('#fbf3e6', .85)
     if sleep:
-        ball(.2, (0,0,.1), F, scale=(1.25,.8,.62), parent=g); ball(.105, (-.2,-.05,.13), F, scale=(1,.95,.88), parent=g)
+        ball(.2, (0,0,.1), F, scale=(1.25,.8,.62), parent=g); body = set(g.children); ball(.105, (-.2,-.05,.13), F, scale=(1,.95,.88), parent=g)
         for x in (-1,1): lathe([(.036,0),(.02,.035),(.002,.07)], (-.2+x*.055,-.04,.2), F, parent=g, seg=12, rot=(0,x*.2,0))
         for x in (-1,1): tube([(-.2+x*.04-.018,-.148,.135),(-.2+x*.04,-.153,.127),(-.2+x*.04+.018,-.148,.135)], .004, mat('#2a1a12',.5), parent=g)
-        ball(.012, (-.2,-.153,.112), mat('#e08a80',.5), parent=g, seg=10); tube([(.22,.0,.06),(.24,-.12,.05),(.1,-.19,.05),(-.05,-.17,.05)], .032, F, parent=g)
+        ball(.012, (-.2,-.153,.112), mat('#e08a80',.5), parent=g, seg=10); head = joint(g, (-.12,-.02,.1), [o for o in g.children if o not in body]); tail = joint(g, (.22,0,.06), [tube([(.22,.0,.06),(.24,-.12,.05),(.1,-.19,.05),(-.05,-.17,.05)], .032, F, parent=g)]); eyes = []
     else:
-        lathe([(.11,0),(.135,.05),(.12,.16),(.08,.27),(.05,.31)], (0,0,0), F, parent=g, smooth=180); ball(.1, (0,-.02,.36), F, parent=g)
-        for x in (-1,1): lathe([(.036,0),(.02,.04),(.002,.075)], (x*.055,-.01,.43), F, parent=g, seg=12, rot=(0,x*.2,0)); ball(.013, (x*.038,-.108,.375), mat('#1c140f',.2), parent=g, seg=12); ball(.035, (x*.05,-.1,.02), W, parent=g, seg=14)
-        ball(.035, (0,-.1,.34), W, scale=(1.2,.7,.8), parent=g, seg=14); ball(.011, (0,-.128,.352), mat('#e08a80',.5), parent=g, seg=10); tube([(.1,.05,.03),(.22,.02,.05),(.25,-.05,.16),(.2,-.03,.24)], .026, F, parent=g)
-    return g
+        lathe([(.11,0),(.135,.05),(.12,.16),(.08,.27),(.05,.31)], (0,0,0), F, parent=g, smooth=180); [ball(.035, (x*.05,-.1,.02), W, parent=g, seg=14) for x in (-1,1)]; body = set(g.children); ball(.1, (0,-.02,.36), F, parent=g); eyes = []
+        for x in (-1,1): lathe([(.036,0),(.02,.04),(.002,.075)], (x*.055,-.01,.43), F, parent=g, seg=12, rot=(0,x*.2,0)); eyes.append(ball(.013, (x*.038,-.108,.375), mat('#1c140f',.2), parent=g, seg=12))
+        ball(.035, (0,-.1,.34), W, scale=(1.2,.7,.8), parent=g, seg=14); ball(.011, (0,-.128,.352), mat('#e08a80',.5), parent=g, seg=10); head = joint(g, (0,-.01,.29), [o for o in g.children if o not in body]); tail = joint(g, (.1,.05,.03), [tube([(.1,.05,.03),(.22,.02,.05),(.25,-.05,.16),(.2,-.03,.24)], .026, F, parent=g)])
+    RIG[g.name] = {'head': head, 'tail': tail, 'eyes': eyes, 'arms': []}; return g
 def lamp(kind, loc, energy, color='#ffb765', size=.3, rot=(0,0,0), sizey=None):
     l = bpy.data.lights.new('l', kind); l.energy = energy; l.color = lin(color)[:3]
     if kind == 'AREA': l.size = size; (sizey and (setattr(l, 'shape', 'RECTANGLE'), setattr(l, 'size_y', sizey)))
@@ -146,8 +154,8 @@ def camera(loc, look, lens=50, ortho=None):
     c = bpy.data.cameras.new('c'); o = bpy.data.objects.new('c', c); C.scene.collection.objects.link(o); o.location = loc; o.rotation_euler = (Vector(look)-Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); c.lens = lens
     if ortho: c.type = 'ORTHO'; c.ortho_scale = ortho
     C.scene.camera = o; return o
-def render(path, w, h, samples=96, transparent=False, exposure=0, look='AgX - Medium High Contrast', threads=0):
-    s = C.scene; s.render.engine = 'CYCLES'; s.cycles.samples = samples; s.cycles.use_adaptive_sampling = True; s.cycles.adaptive_threshold = .02; s.cycles.use_denoising = True; s.cycles.max_bounces = 7; s.cycles.sample_clamp_indirect = 6; s.cycles.caustics_reflective = s.cycles.caustics_refractive = False
+def render(path, w, h, samples=96, transparent=False, exposure=0, look='AgX - Medium High Contrast', threads=0, denoise=True):
+    s = C.scene; s.render.engine = 'CYCLES'; s.cycles.samples = samples; s.cycles.use_adaptive_sampling = True; s.cycles.adaptive_threshold = .02; s.cycles.use_denoising = denoise; s.cycles.max_bounces = 7; s.cycles.sample_clamp_indirect = 6; s.cycles.caustics_reflective = s.cycles.caustics_refractive = False
     s.render.resolution_x, s.render.resolution_y = w, h; s.render.resolution_percentage = 100; s.render.film_transparent = transparent; s.render.image_settings.file_format = 'PNG'; s.render.image_settings.color_mode = 'RGBA' if transparent else 'RGB'
     s.view_settings.view_transform = 'AgX'; s.view_settings.look = look; s.view_settings.exposure = exposure
     if threads: s.render.threads_mode = 'FIXED'; s.render.threads = threads
